@@ -3,7 +3,7 @@
   "private": true,
   "description": "App portátil do Squad Tracker para Windows (Tauri). Abre o site publicado numa janela própria.",
   "scripts": {
-    "icons": "tauri icon ../site/public/icon-512.png",
+    "icons": "tauri icon icon-source.png",
     "build": "tauri build --no-bundle"
   },
   "devDependencies": {

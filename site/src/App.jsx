@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { loadSquad, ago, actLabel, go } from './data.js';
+import { LOGO_PATH } from './logo.js';
 import Background from './Background.jsx';
 import PlayerCard from './PlayerCard.jsx';
 import LockPanel from './LockPanel.jsx';
@@ -150,7 +151,7 @@ export default function App() {
 
       <header className="topbar">
         <motion.a href="#/" className="brand" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease: EASE }}>
-          <span className="brand-mark" aria-hidden="true" />
+          <svg className="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><path d={LOGO_PATH} /></svg>
           <span className="brand-name">SQUAD<span>//</span>TRACKER</span>
         </motion.a>
         <nav className="topnav" aria-label="Telas">
