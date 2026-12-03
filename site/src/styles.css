@@ -149,6 +149,7 @@ button { font: inherit; color: inherit; }
   mask-image: linear-gradient(180deg, #000 72%, transparent 96%);
   transition: filter 0.4s;
 }
+.pcard-art.is-idle { aspect-ratio: 792 / 720; height: auto; }
 .pcard-btn:hover .pcard-art { filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 22px color-mix(in srgb, var(--pc) 45%, transparent)); }
 
 .pcard-top { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; transform: translateZ(30px); }

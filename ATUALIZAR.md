@@ -77,3 +77,13 @@ As metas da tela Evolução partem de um retrato dos números salvo em `squad-da
 
 - `node tools/snapshot-goals.mjs` só cria o retrato se ainda não existir um para o ato atual.
 - Ato novo ou metas batidas: `node tools/snapshot-goals.mjs --novo` recomeça as metas com os números de hoje.
+
+## Animações dos cards
+
+Os cards da tela inicial mostram o agente escolhido por cada um (`card` em `PLAYERS`, no `site/src/data.js`), animado em loop.
+
+1. Coloque o vídeo com fundo verde em `Assets/Agents Pose - card/<Agente>.mp4` (720x720; essa pasta fica fora do git).
+2. Rode `python tools/key-idle.py <Agente>`. Ele precisa do ffmpeg e de numpy, scipy e Pillow. O script tira o fundo, emenda o fim do vídeo no começo e grava `site/public/assets/agents/idle/<agente>.webm` e `.webp`.
+3. Inclua o nome do agente na lista `IDLE` do `site/src/data.js` e troque o `card` do jogador.
+
+No Safari, e para quem ativou "reduzir movimento", o card mostra a imagem parada.

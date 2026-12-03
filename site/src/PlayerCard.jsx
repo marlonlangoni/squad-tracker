@@ -6,6 +6,11 @@ import { CountUp, Corners } from './ui.jsx';
 const EASE = [0.16, 1, 0.3, 1];
 const SPRING = { stiffness: 220, damping: 22, mass: 0.6 };
 
+// Vídeo com transparência (WebM VP9) não funciona no Safari: lá, e para quem pede menos movimento, fica a imagem parada.
+const canIdle = typeof window !== 'undefined'
+  && !/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent)
+  && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
   const ref = useRef(null);
   const mx = useMotionValue(0), my = useMotionValue(0);
@@ -26,14 +31,20 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
   };
   const reset = () => { mx.set(0); my.set(0); onHover(null); };
 
-  const d = p.d;
+  const d = p.d, ag = p.card || p.main;
+  const idle = asset.idle(ag.n);
+  const artProps = {
+    className: 'pcard-art' + (idle ? ' is-idle' : ''), draggable: 'false', style: { x: artX, y: artY },
+    initial: { opacity: 0, scale: 1.08 }, animate: { opacity: 1, scale: 1 },
+    transition: { delay: 0.7 + index * 0.13, duration: 1.2, ease: EASE },
+  };
   const mmrUp = d.mmr.verdict === 'acima', mmrDown = d.mmr.verdict === 'abaixo';
 
   return (
     <motion.div
       role="listitem"
       className={'pcard' + (locked ? ' is-locked' : '') + (dim ? ' is-dim' : '')}
-      style={{ '--pc': p.color, '--ac': p.main.c }}
+      style={{ '--pc': p.color, '--ac': ag.c }}
       initial={{ opacity: 0, y: 60, clipPath: 'inset(100% 0 0 0)' }}
       animate={{ opacity: 1, y: 0, clipPath: 'inset(-40% -10% 0 -10%)' }}
       transition={{ delay: 0.45 + index * 0.13, duration: 1, ease: EASE }}
@@ -57,27 +68,20 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
       >
         <span className="pcard-frame">
           <span className="pcard-glow" />
-          <span className="pcard-agentname" aria-hidden="true">{p.main.n}</span>
+          <span className="pcard-agentname" aria-hidden="true">{ag.n}</span>
           <motion.span className="pcard-glare" style={{ left: glareX }} aria-hidden="true" />
           <Corners />
         </span>
 
-        <motion.img
-          className="pcard-art"
-          src={asset.pose(p.main.n)}
-          alt=""
-          draggable="false"
-          style={{ x: artX, y: artY }}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.7 + index * 0.13, duration: 1.2, ease: EASE }}
-        />
+        {idle && canIdle
+          ? <motion.video {...artProps} src={idle} poster={asset.idlePoster(ag.n)} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          : <motion.img {...artProps} src={idle ? asset.idlePoster(ag.n) : asset.pose(ag.n)} alt="" />}
 
         <span className="pcard-top">
           <span className="pcard-slot">0{index + 1}</span>
           <span className="pcard-role">
-            <img src={asset.role(p.main.r)} alt="" />
-            {p.main.n} · {ROLES_PT[p.main.r] || p.main.r}
+            <img src={asset.role(ag.r)} alt="" />
+            {ag.n} · {ROLES_PT[ag.r] || ag.r}
           </span>
         </span>
 
