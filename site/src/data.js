@@ -2,10 +2,14 @@
 const BASE = import.meta.env.BASE_URL;
 
 export const PLAYERS = [
-  { id: 'l4', name: 'Marlon', nick: 'L4ngoni', tag: '1989', color: '#ff8a3d' },
-  { id: 'mt', name: 'Henrique', nick: 'Mattin', tag: '1993', color: '#4fb3ff' },
-  { id: 'sd', name: 'Douglas', nick: 'Snoop Dogglas', tag: '2908', color: '#c084fc' },
+  // card: agente que aparece no card da tela inicial (escolha de cada um, não precisa ser o mais jogado).
+  { id: 'l4', name: 'Marlon', nick: 'L4ngoni', tag: '1989', color: '#ff8a3d', card: { n: 'Sova', r: 'Initiator' } },
+  { id: 'mt', name: 'Henrique', nick: 'Mattin', tag: '1993', color: '#4fb3ff', card: { n: 'Astra', r: 'Controller', c: '#9a6bff' } },
+  { id: 'sd', name: 'Douglas', nick: 'Snoop Dogglas', tag: '2908', color: '#c084fc', card: { n: 'Raze', r: 'Duelist' } },
 ];
+
+// Agentes com animação parada ("idle") para o card, geradas por tools/key-idle.py.
+const IDLE = ['sova', 'astra', 'raze'];
 
 export const slug = n => {
   const s = String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -19,6 +23,8 @@ export const asset = {
   role: r => `${BASE}assets/roles/${slug(r)}.webp`,
   rank: r => `${BASE}assets/ranks/${slug(r)}.webp`,
   map: m => `${BASE}assets/maps/${slug(m)}.webp`,
+  idle: a => (IDLE.includes(slug(a)) ? `${BASE}assets/agents/idle/${slug(a)}.webm` : null),
+  idlePoster: a => `${BASE}assets/agents/idle/${slug(a)}.webp`,
   mapThumb: m => `${BASE}assets/maps/thumb/${slug(m)}.webp`,
   weapon: w => `${BASE}assets/weapons/${slug(w)}.webp`,
 };
@@ -254,7 +260,8 @@ export async function loadSquad() {
     const p = j.players[meta.id];
     const d = derive(p, j.act);
     const main = p.agents[0];
-    return { ...meta, ...p, d, main, photo: photos.includes(meta.id), read: j.reads?.[meta.id], bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
+    const card = meta.card ? { ...main, ...p.agents.find(a => a.n === meta.card.n), ...meta.card } : main;
+    return { ...meta, ...p, d, main, card, photo: photos.includes(meta.id), read: j.reads?.[meta.id], bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
   });
   if (!players.some(p => p.d.trn != null)) dropTrackerScore();
 
