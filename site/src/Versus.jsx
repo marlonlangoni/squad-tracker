@@ -8,25 +8,25 @@ const EASE = [0.16, 1, 0.3, 1];
 function Fighter({ p, side, others, onPick }) {
   const dir = side === 'a' ? -1 : 1;
   return (
-    <div className={'fighter ' + side} style={{ '--pc': p.color, '--ac': p.main.c }}>
+    <div className={'fighter ' + side} style={{ '--pc': p.color, '--ac': p.card.c }}>
       <AnimatePresence mode="wait">
         <motion.div key={p.id} className="fighter-in"
           initial={{ opacity: 0, x: 80 * dir }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 40 * dir, transition: { duration: 0.25 } }}
           transition={{ duration: 0.8, ease: EASE }}>
           <span className="fighter-glow" aria-hidden="true" />
-          <span className="fighter-agent" aria-hidden="true">{p.main.n}</span>
-          <img className="fighter-art" src={asset.pose(p.main.n)} alt="" draggable="false" />
+          <span className="fighter-agent" aria-hidden="true">{p.card.n}</span>
+          <img className="fighter-art" src={asset.pose(p.card.n)} alt="" draggable="false" />
           <div className="fighter-info">
             <span className="fighter-rank"><img src={asset.rank(p.rank)} alt="" />{rankPT(p.rank)}</span>
             <b className="fighter-nick">{p.nick}</b>
-            <span className="fighter-name">{p.name} · {p.main.n}</span>
+            <span className="fighter-name">{p.name} · {p.card.n}</span>
           </div>
         </motion.div>
       </AnimatePresence>
       <div className="fighter-pick" role="group" aria-label={`Trocar jogador do lado ${side === 'a' ? 'esquerdo' : 'direito'}`}>
         {others.map(o => (
           <button key={o.id} type="button" onClick={() => onPick(o.id)} style={{ '--pc': o.color }} title={`Trocar por ${o.nick}`}>
-            <img src={asset.portrait(o.main.n)} alt="" /><span>{o.nick}</span>
+            <img src={asset.portrait(o.card.n)} alt="" /><span>{o.nick}</span>
           </button>
         ))}
       </div>

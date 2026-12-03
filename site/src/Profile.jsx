@@ -23,10 +23,10 @@ function PanelHead({ title, hint }) {
 function Hero({ p, squad }) {
   const d = p.d;
   return (
-    <section className="hero" style={{ '--ac': p.main.c }}>
+    <section className="hero" style={{ '--ac': p.card.c }}>
       <div className="hero-bg" style={{ backgroundImage: `url(${asset.map(p.bestMap.n)})` }} />
-      <span className="hero-agentname" aria-hidden="true">{p.main.n}</span>
-      <motion.img className="hero-art" src={asset.pose(p.main.n)} alt="" draggable="false"
+      <span className="hero-agentname" aria-hidden="true">{p.card.n}</span>
+      <motion.img className="hero-art" src={asset.pose(p.card.n)} alt="" draggable="false"
         initial={{ opacity: 0, x: 60, scale: 1.05 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 1.1, ease: EASE, delay: 0.15 }} />
       <Corners />
 
@@ -35,7 +35,7 @@ function Hero({ p, squad }) {
           <a href="#/" className="switch-back" aria-label="Voltar para o squad">←</a>
           {squad.players.map(o => (
             <a key={o.id} href={`#/perfil/${o.id}`} className={'switch' + (o.id === p.id ? ' on' : '')} style={{ '--pc': o.color }} aria-current={o.id === p.id ? 'page' : undefined}>
-              <img src={asset.portrait(o.main.n)} alt="" />
+              <img src={asset.portrait(o.card.n)} alt="" />
               <span>{o.nick}</span>
             </a>
           ))}

@@ -99,7 +99,7 @@ function Form({ p }) {
   return (
     <div className="form-row" style={{ '--pc': p.color }}>
       <div className="form-id">
-        <img src={asset.portrait(p.main.n)} alt="" />
+        <img src={asset.portrait(p.card.n)} alt="" />
         <div><b>{p.nick}</b><small>{f.wins}V em {f.n} · {f.streak > 1 ? `${f.streak} ${f.streakRes === 'w' ? 'vitórias' : 'derrotas'} seguidas` : f.streakRes === 'w' ? 'venceu a última' : 'perdeu a última'}</small></div>
       </div>
       <motion.div className="form-dots" initial="h" whileInView="s" viewport={{ once: true }} variants={{ s: { transition: { staggerChildren: 0.035 } } }}>
@@ -138,7 +138,7 @@ function Goals({ p, setAt }) {
   return (
     <Reveal className="goals" >
       <header className="goals-h" style={{ '--pc': p.color }}>
-        <img src={asset.portrait(p.main.n)} alt="" />
+        <img src={asset.portrait(p.card.n)} alt="" />
         <div><small>Metas de</small><h3>{p.nick}</h3></div>
       </header>
       <div className="goal-list">
