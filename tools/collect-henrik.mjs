@@ -384,14 +384,20 @@ for (const [id, a] of Object.entries(accounts)) {
   }
 }
 
-// 2b) RR ganho ou perdido em cada partida. A API só guarda as mais recentes; no cache elas ficam para sempre.
+// 2b) RR ganho ou perdido em cada partida. No cache ele fica para sempre. São duas fontes:
+//   ao vivo (v2/mmr-history): vem da Riot, só as últimas 20 partidas. É a que vale.
+//   arquivo (v1/stored-mmr-history): vai mais longe, mas pode passar dias sem receber partida nova, sem dar erro.
+//   Serve só para preencher o que ainda está vazio.
 let rrSet = 0;
 for (const [id, a] of Object.entries(accounts)) {
-  let hist = [];
-  try { hist = (await get(`/valorant/v1/stored-mmr-history/${a.region}/${riotPath(a.riot)}`)).data || []; }
-  catch (e) { console.log(`   aviso: histórico de RR de ${id} falhou: ${e.message}`); }
+  let live = [], stored = [];
+  try { live = (await get(`/valorant/v2/mmr-history/${a.region}/${PLATFORM}/${riotPath(a.riot)}`)).data?.history || []; }
+  catch (e) { console.log(`   aviso: histórico de RR ao vivo de ${id} falhou: ${e.message}`); }
+  try { stored = (await get(`/valorant/v1/stored-mmr-history/${a.region}/${riotPath(a.riot)}`)).data || []; }
+  catch (e) { console.log(`   aviso: arquivo de RR de ${id} falhou: ${e.message}`); }
+  const hist = [...live.map(h => ({ ...h, change: h.last_change, live: true })), ...stored.map(h => ({ ...h, change: h.last_mmr_change }))];
   // Partidas do ato que estão no histórico de RR mas não vieram nas listas de partidas.
-  const missing = hist.filter(h => h.season?.id === season && h.match_id && !cache.matches[h.match_id]?.p[id]).map(h => h.match_id);
+  const missing = [...new Set(hist.filter(h => h.season?.id === season && h.match_id && !cache.matches[h.match_id]?.p[id]).map(h => h.match_id))];
   if (missing.length) console.log(`${id}: baixando ${missing.length} partidas que só apareceram no histórico de RR`);
   for (const mid of missing) {
     if (cache.matches[mid]?.p[id]) continue;
@@ -400,9 +406,14 @@ for (const [id, a] of Object.entries(accounts)) {
   }
   for (const h of hist) {
     const s = cache.matches[h.match_id]?.p[id];
-    if (!s || typeof h.last_mmr_change !== 'number') continue;
-    if (s.rr !== h.last_mmr_change || s.elo !== h.elo) { s.rr = h.last_mmr_change; s.elo = h.elo; rrSet++; }
+    if (!s || typeof h.change !== 'number') continue;
+    if (!h.live && s.rr != null) continue;
+    if (s.rr !== h.change || s.elo !== h.elo) { s.rr = h.change; s.elo = h.elo; rrSet++; }
   }
+  // Sem isto a falta de RR passa despercebida: a coleta termina com sucesso e só a coluna do site fica vazia.
+  const last = Object.values(cache.matches).filter(m => m.season === season && m.p[id]).sort((x, y) => String(y.at).localeCompare(String(x.at))).slice(0, 20);
+  const noRR = last.filter(m => m.p[id].rr == null).length;
+  if (noRR) console.log(`   aviso: ${noRR} das últimas ${last.length} partidas de ${id} estão sem RR`);
 }
 if (rrSet) console.log(`RR por partida: ${rrSet} partidas atualizadas`);
 
