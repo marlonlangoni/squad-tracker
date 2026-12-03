@@ -264,7 +264,8 @@ function groupStats(ms, keyOf) {
 /* ---------------- papéis e cores dos agentes ---------------- */
 async function agentInfo(names, existing) {
   const info = {};
-  for (const p of Object.values(existing?.players || {})) for (const a of p.agents || []) if (a.r) info[a.n] = { r: a.r, c: a.c };
+  // Só aceita função com nome (o Tracker.gg já mandou id numérico no lugar, e ele virava uma função à parte).
+  for (const p of Object.values(existing?.players || {})) for (const a of p.agents || []) if (typeof a.r === 'string' && a.r) info[a.n] = { r: a.r, c: a.c };
   if (names.every(n => info[n])) return info;
   try {
     const j = await (await fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true')).json();
@@ -457,7 +458,7 @@ for (const [id, a] of Object.entries(accounts)) {
     // Mesmo pico que o site já mostra: mantém o ato de lá (as duas fontes às vezes discordam de qual ato foi).
     peakAct: existing?.players?.[id]?.peak === mmr.peak?.tier?.name && existing?.players?.[id]?.peakAct ? existing.players[id].peakAct : actName(mmr.peak?.season?.short),
     s, agentCount,
-    agents: ag.slice(0, 6).map(x => ({ n: x.n, r: x.r || agents[x.n]?.r, c: x.c || agents[x.n]?.c, m: x.m, wr: x.wr, kd: x.kd, adr: x.adr, acs: x.acs })),
+    agents: ag.slice(0, 6).map(x => ({ n: x.n, r: (typeof x.r === 'string' && x.r) || agents[x.n]?.r, c: x.c || agents[x.n]?.c, m: x.m, wr: x.wr, kd: x.kd, adr: x.adr, acs: x.acs })),
     roles: roles.map(x => ({ n: x.n, m: x.m, wr: x.wr, kd: x.kd })),
   };
 
@@ -497,7 +498,7 @@ for (const [id, a] of Object.entries(accounts)) {
     maps: [...maps.values()].sort((x, y) => y.wr - x.wr).map(({ n, wr, w, l }) => ({ n, wr, w, l })),
     weapons: [...wpn.values()].sort((x, y) => y.k - x.k).slice(0, 3),
     recent: all.slice(0, 20).map(({ s: x, m }) => [m.map, x.us, x.them, ord(x.place), x.k, x.d, x.a,
-      Math.round(div(x.dmg - x.dmgIn, x.rounds)), Math.round(div(x.hs, x.hs + x.bs + x.ls) * 100), Math.round(div(x.score, x.rounds)), x.rr ?? null]),
+      Math.round(div(x.dmg - x.dmgIn, x.rounds)), Math.round(div(x.hs, x.hs + x.bs + x.ls) * 100), Math.round(div(x.score, x.rounds)), x.rr ?? null, x.agent || null]),
   });
   console.log(`${id}: ${mmr.current?.tier?.name}, ${V(s.matchesPlayed)} partidas no ato (${fresh.ms.length} da HenrikDev), K/D ${V(s.kDRatio)}`);
 }

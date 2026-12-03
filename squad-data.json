@@ -1,20 +1,20 @@
 {
- "updatedAt": "2026-12-03T15:32:22+00:00",
+ "updatedAt": "2026-12-03T15:40:19-03:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
- "readsAt": "2026-11-25",
+ "readsAt": "2026-12-03",
  "reads": {
   "l4": {
-   "role": "Motor do time",
-   "text": "Maior Tracker Score do trio (690) e melhor saldo de dano (DDΔ +17,3 por round, top 20%). K/D de 1,13 (top 21%) e quem mais vence clutches: 70 no ato, com 67% dos 1v1. Ainda fez um Ace no Corrode nesta semana. O ponto a lapidar segue sendo a mira: 21,5% de headshot, 9 pontos abaixo do Henrique. Rende menos no ataque (K/D 1,08) do que na defesa (1,18) e jogou 18 agentes no ato. Sova (50 partidas, 56% WR) e Sage (82% WR) são onde mais ganha, e Controlador é a função mais fraca (46% WR)."
+   "role": "Iniciador e motor do time",
+   "text": "Maior dano do trio (ADR 148, saldo de +21 por round) e o melhor K/D (1,17). Ganha 69% dos 1v1 e já são 117 clutches no ato. Sova é a casa dele: 84 partidas, 62% de vitória e as 5 últimas vencidas com K/D 1,74. É a melhor fase do ato: 8V-1D nas últimas 10. O que melhorar: o headshot de 21,5%, 9 pontos abaixo do Henrique, e as mortes de abertura na defesa, que subiram de 8% para 12% dos rounds nas últimas 20. Controlador segue sendo a função mais fraca (44% de vitória), e Omen e Phoenix somam 9V-16D e −72 RR desde 8/11. Ganha 16 RR por vitória e perde 21, então precisa vencer mais de 57% para subir."
   },
   "mt": {
-   "role": "A mira do trio",
-   "text": "Headshot de 30,8% (top 11%) e uma das menores taxas de first death: joga disciplinado e quase não entrega round de graça. É quem mais troca companheiros e mais dá assistência (0,30 por round). O dano continua sendo o ponto fraco: ADR de 137,9 e ACS de 206 ficam abaixo da média do elo (bottom 43% e 38%). Controlador é a melhor função (59% WR; Miks 63% em 27 partidas) e Sentinela a pior (41%). Nas últimas 8 partidas o K/D caiu para 0,96."
+   "role": "Controlador e a mira do trio",
+   "text": "Melhor headshot do trio (30,6%) e quem menos morre na abertura (5,6% dos rounds): joga disciplinado e quase não entrega round. Também é quem mais dá assistência e mais vinga companheiro. Controlador é a função dele: 82 partidas e 58,5% de vitória, e com Astra foram 9V-4D e +77 RR. Está a 9 RR da Platina 3. O ponto fraco é o impacto: nas últimas 10 venceu 8, mas com ACS 181, ADR 120 e 7º lugar médio no placar, e o headshot caiu para 25,6% nas últimas 20. Iso, Veto e Sova somam 16V-20D e −131 RR desde 8/11; Gekko (7V-2D, K/D 1,46) e Omen (K/D 1,27) são onde ele mais rende."
   },
   "sd": {
-   "role": "Entrada agressiva",
-   "text": "O que mais abre round matando (0,137 First Blood por round), e o Round Win % está no top 24%: o time ganha rounds com ele criando espaço de Raze (46 partidas, 58,7% WR). O outro lado da moeda é que ele morre primeiro em 17% dos rounds (20% no ataque) e perde mais duelos de abertura do que ganha (ESR 44%). KAST de 63,3% (bottom 6%) e K/D de 0,79 (bottom 9%). Fase recente fraca: 9V-11D e K/D 0,75 nas últimas 20. Jogando com o Marlon, a dupla vence 58,5%."
+   "role": "Duelista de entrada",
+   "text": "Quem mais abre round matando (0,13 First Blood por round) e quem mais tem a morte trocada pelo time: cria o espaço que o trio usa. Raze é o agente dele: 89 partidas, 59,6% de vitória e +109 RR desde 8/11. O problema está no ataque: morre primeiro em 21% desses rounds e perde mais aberturas do que ganha (ESR 42%). Nas últimas 10, K/D 0,53 no ataque contra 1,22 na defesa. K/D 0,77, KAST 63% e headshot de 16% são os menores do trio, e Reyna (2V-6D, −62 RR) não está dando certo. Com o Marlon e o Henrique vence 61%; jogando sozinho, 50%. Entrar com a utilitária da Raze, logo depois da flecha ou do drone do Sova, deve cortar as mortes secas."
   }
  },
  "teammates": {
@@ -277,7 +277,8 @@
      -8,
      46,
      155,
-     13
+     13,
+     "Sova"
     ],
     [
      "Haven",
@@ -290,7 +291,8 @@
      103,
      27,
      279,
-     18
+     18,
+     "Sova"
     ],
     [
      "Lotus",
@@ -303,7 +305,8 @@
      78,
      26,
      287,
-     15
+     15,
+     "Sova"
     ],
     [
      "Corrode",
@@ -316,7 +319,8 @@
      55,
      28,
      287,
-     15
+     15,
+     "Sova"
     ],
     [
      "Haven",
@@ -329,7 +333,8 @@
      56,
      12,
      232,
-     13
+     13,
+     "Sova"
     ],
     [
      "Summit",
@@ -342,7 +347,8 @@
      73,
      35,
      255,
-     12
+     12,
+     "Sova"
     ],
     [
      "Summit",
@@ -355,7 +361,8 @@
      5,
      17,
      208,
-     13
+     13,
+     "Hush"
     ],
     [
      "Haven",
@@ -368,7 +375,8 @@
      -7,
      20,
      163,
-     -25
+     -25,
+     "Sova"
     ],
     [
      "Lotus",
@@ -381,7 +389,8 @@
      36,
      13,
      240,
-     0
+     0,
+     "Sova"
     ],
     [
      "Lotus",
@@ -394,7 +403,8 @@
      62,
      26,
      265,
-     14
+     14,
+     "Sova"
     ],
     [
      "Abyss",
@@ -407,7 +417,8 @@
      77,
      34,
      242,
-     17
+     17,
+     "Sova"
     ],
     [
      "Summit",
@@ -420,7 +431,8 @@
      -43,
      29,
      217,
-     -24
+     -24,
+     "Phoenix"
     ],
     [
      "Summit",
@@ -433,7 +445,8 @@
      5,
      16,
      189,
-     14
+     14,
+     "Skye"
     ],
     [
      "Corrode",
@@ -446,7 +459,8 @@
      -16,
      18,
      212,
-     -21
+     -21,
+     "Phoenix"
     ],
     [
      "Lotus",
@@ -459,7 +473,8 @@
      42,
      29,
      270,
-     14
+     14,
+     "Hush"
     ],
     [
      "Lotus",
@@ -472,7 +487,8 @@
      10,
      22,
      229,
-     -22
+     -22,
+     "Sova"
     ],
     [
      "Corrode",
@@ -485,7 +501,8 @@
      -14,
      26,
      225,
-     -19
+     -19,
+     "Omen"
     ],
     [
      "Bind",
@@ -498,7 +515,8 @@
      112,
      44,
      344,
-     21
+     21,
+     "Omen"
     ],
     [
      "Sunset",
@@ -511,7 +529,8 @@
      -26,
      17,
      156,
-     -23
+     -23,
+     "Sova"
     ],
     [
      "Haven",
@@ -524,7 +543,8 @@
      32,
      25,
      229,
-     14
+     14,
+     "Sova"
     ]
    ],
    "history": [
@@ -757,7 +777,7 @@
     },
     {
      "n": "Astra",
-     "r": 266,
+     "r": "Controller",
      "c": "#26146C",
      "m": 12,
      "wr": 66.7,
@@ -769,8 +789,8 @@
    "roles": [
     {
      "n": "Controller",
-     "m": 70,
-     "wr": 57.1,
+     "m": 82,
+     "wr": 58.5,
      "kd": 1.15
     },
     {
@@ -790,12 +810,6 @@
      "m": 27,
      "wr": 51.9,
      "kd": 1.07
-    },
-    {
-     "n": 266,
-     "m": 12,
-     "wr": 66.7,
-     "kd": 1.17
     }
    ],
    "maps": [
@@ -877,7 +891,8 @@
      -13,
      18,
      166,
-     15
+     15,
+     "Astra"
     ],
     [
      "Haven",
@@ -890,7 +905,8 @@
      66,
      35,
      139,
-     20
+     20,
+     "Astra"
     ],
     [
      "Lotus",
@@ -903,7 +919,8 @@
      25,
      22,
      198,
-     15
+     15,
+     "Astra"
     ],
     [
      "Corrode",
@@ -916,7 +933,8 @@
      12,
      23,
      209,
-     17
+     17,
+     "Astra"
     ],
     [
      "Haven",
@@ -929,7 +947,8 @@
      -5,
      16,
      139,
-     14
+     14,
+     "Killjoy"
     ],
     [
      "Summit",
@@ -942,7 +961,8 @@
      12,
      25,
      161,
-     12
+     12,
+     "Killjoy"
     ],
     [
      "Summit",
@@ -955,7 +975,8 @@
      0,
      22,
      142,
-     15
+     15,
+     "Astra"
     ],
     [
      "Haven",
@@ -968,7 +989,8 @@
      34,
      37,
      255,
-     -17
+     -17,
+     "Astra"
     ],
     [
      "Lotus",
@@ -981,7 +1003,8 @@
      -26,
      21,
      193,
-     0
+     0,
+     "Astra"
     ],
     [
      "Lotus",
@@ -994,7 +1017,8 @@
      8,
      26,
      171,
-     15
+     15,
+     "Astra"
     ],
     [
      "Abyss",
@@ -1007,7 +1031,8 @@
      42,
      33,
      182,
-     19
+     19,
+     "Astra"
     ],
     [
      "Abyss",
@@ -1020,7 +1045,8 @@
      -3,
      27,
      201,
-     -22
+     -22,
+     "Astra"
     ],
     [
      "Haven",
@@ -1033,7 +1059,8 @@
      67,
      29,
      310,
-     -14
+     -14,
+     "Breach"
     ],
     [
      "Summit",
@@ -1046,7 +1073,8 @@
      -80,
      26,
      135,
-     -24
+     -24,
+     "Miks"
     ],
     [
      "Summit",
@@ -1059,7 +1087,8 @@
      51,
      25,
      263,
-     18
+     18,
+     "Iso"
     ],
     [
      "Corrode",
@@ -1072,7 +1101,8 @@
      -3,
      29,
      202,
-     -21
+     -21,
+     "Omen"
     ],
     [
      "Lotus",
@@ -1085,7 +1115,8 @@
      2,
      24,
      203,
-     15
+     15,
+     "Breach"
     ],
     [
      "Lotus",
@@ -1098,7 +1129,8 @@
      -20,
      19,
      156,
-     -23
+     -23,
+     "Veto"
     ],
     [
      "Sunset",
@@ -1111,7 +1143,8 @@
      -6,
      27,
      198,
-     -23
+     -23,
+     "Miks"
     ],
     [
      "Sunset",
@@ -1124,7 +1157,8 @@
      -27,
      36,
      180,
-     null
+     null,
+     "Miks"
     ]
    ],
    "history": [
@@ -1516,7 +1550,8 @@
      -45,
      14,
      162,
-     15
+     15,
+     "Raze"
     ],
     [
      "Haven",
@@ -1529,7 +1564,8 @@
      -34,
      21,
      187,
-     19
+     19,
+     "Raze"
     ],
     [
      "Lotus",
@@ -1542,7 +1578,8 @@
      15,
      18,
      211,
-     17
+     17,
+     "Raze"
     ],
     [
      "Corrode",
@@ -1555,7 +1592,8 @@
      -1,
      20,
      210,
-     17
+     17,
+     "Raze"
     ],
     [
      "Corrode",
@@ -1568,7 +1606,8 @@
      -41,
      8,
      163,
-     -20
+     -20,
+     "Reyna"
     ],
     [
      "Lotus",
@@ -1581,7 +1620,8 @@
      19,
      48,
      153,
-     17
+     17,
+     "Chamber"
     ],
     [
      "Abyss",
@@ -1594,7 +1634,8 @@
      62,
      19,
      251,
-     20
+     20,
+     "Omen"
     ],
     [
      "Haven",
@@ -1607,7 +1648,8 @@
      59,
      15,
      276,
-     19
+     19,
+     "Raze"
     ],
     [
      "Summit",
@@ -1620,7 +1662,8 @@
      -20,
      13,
      190,
-     16
+     16,
+     "Raze"
     ],
     [
      "Haven",
@@ -1633,7 +1676,8 @@
      -63,
      7,
      118,
-     -24
+     -24,
+     "Raze"
     ],
     [
      "Lotus",
@@ -1646,7 +1690,8 @@
      -30,
      14,
      187,
-     1
+     1,
+     "Reyna"
     ],
     [
      "Lotus",
@@ -1659,7 +1704,8 @@
      15,
      13,
      253,
-     21
+     21,
+     "Raze"
     ],
     [
      "Abyss",
@@ -1672,7 +1718,8 @@
      33,
      11,
      241,
-     19
+     19,
+     "Raze"
     ],
     [
      "Abyss",
@@ -1685,7 +1732,8 @@
      -54,
      15,
      105,
-     -29
+     -29,
+     "Sova"
     ],
     [
      "Haven",
@@ -1698,7 +1746,8 @@
      -64,
      11,
      134,
-     -24
+     -24,
+     "Raze"
     ],
     [
      "Summit",
@@ -1711,7 +1760,8 @@
      -85,
      2,
      117,
-     -25
+     -25,
+     "Raze"
     ],
     [
      "Summit",
@@ -1724,7 +1774,8 @@
      33,
      30,
      234,
-     16
+     16,
+     "Vyse"
     ],
     [
      "Corrode",
@@ -1737,7 +1788,8 @@
      -50,
      9,
      145,
-     -22
+     -22,
+     "Raze"
     ],
     [
      "Lotus",
@@ -1750,7 +1802,8 @@
      -34,
      16,
      165,
-     11
+     11,
+     "Raze"
     ],
     [
      "Lotus",
@@ -1763,7 +1816,8 @@
      7,
      16,
      237,
-     -15
+     -15,
+     "Raze"
     ]
    ],
    "history": [

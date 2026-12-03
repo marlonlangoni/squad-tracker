@@ -283,7 +283,7 @@ export async function loadSquad() {
 
 /* ---------- forma recente (últimas partidas da página do Tracker) ---------- */
 function recentForm(p) {
-  const rows = (p.recent || []).map(r => ({ map: r[0], us: r[1], them: r[2], place: r[3], k: r[4], dth: r[5], a: r[6], dd: r[7], hs: r[8], acs: r[9] }))
+  const rows = (p.recent || []).map(r => ({ map: r[0], us: r[1], them: r[2], place: r[3], k: r[4], dth: r[5], a: r[6], dd: r[7], hs: r[8], acs: r[9], agent: r[11] || null }))
     .map(r => ({ ...r, res: r.us > r.them ? 'w' : r.us < r.them ? 'l' : 't' }));
   if (!rows.length) return null;
   const sum = f => rows.reduce((a, r) => a + f(r), 0);
@@ -297,7 +297,20 @@ function recentForm(p) {
     dd: sum(r => r.dd) / rows.length,
     acs: sum(r => r.acs) / rows.length,
     streak: first === 't' ? 0 : streak, streakRes: first,
+    best5: bestAgent(rows.slice(0, 5), p.agents),
   };
+}
+
+// Agente com o maior ACS médio nas últimas 5 partidas (empate: K/D). Precisa saber o agente de cada uma.
+function bestAgent(rows, known = []) {
+  if (rows.length < 5 || rows.some(r => !r.agent)) return null;
+  const g = {};
+  for (const r of rows) {
+    const o = (g[r.agent] ||= { n: r.agent, m: 0, w: 0, l: 0, k: 0, d: 0, acs: 0 });
+    o.m++; o.w += r.res === 'w'; o.l += r.res === 'l'; o.k += r.k; o.d += r.dth; o.acs += r.acs;
+  }
+  const list = Object.values(g).map(o => ({ ...o, acs: o.acs / o.m, kd: o.k / Math.max(1, o.d), r: known.find(a => a.n === o.n)?.r || null }));
+  return list.sort((a, b) => b.acs - a.acs || b.kd - a.kd)[0];
 }
 
 /* ---------- metas ---------- */

@@ -60,8 +60,21 @@ function Hero({ p, squad }) {
           <img src={asset.role(p.main.r)} alt="" />
           <span>Agente principal: <b>{p.main.n}</b> · {ROLES_PT[p.main.r]} · {p.main.m} partidas</span>
         </div>
+        {p.form?.best5 && <BestRecent b={p.form.best5} />}
       </div>
     </section>
+  );
+}
+
+function BestRecent({ b }) {
+  return (
+    <div className="hero-best" title="Agente com o maior ACS médio nas últimas 5 partidas ranqueadas">
+      <img src={asset.portrait(b.n)} alt="" />
+      <span>
+        <small>Melhor nas últimas 5 ranqueadas</small>
+        <span><b>{b.n}</b>{b.r ? ` · ${ROLES_PT[b.r] || b.r}` : ''} · {b.m === 1 ? '1 partida' : `${b.m} partidas`} · {b.w}V {b.l}D · K/D {fmt(b.kd, 2)} · ACS {fmt(b.acs, 0)}</span>
+      </span>
+    </div>
   );
 }
 
@@ -354,7 +367,7 @@ function Spark({ values, color }) {
 }
 
 function Matches({ p }) {
-  const rows = (p.recent || []).map(r => ({ map: r[0], us: r[1], them: r[2], place: r[3], k: r[4], dd: r[5], a: r[6], ddd: r[7], hs: r[8], acs: r[9], rr: r[10] ?? null }))
+  const rows = (p.recent || []).map(r => ({ map: r[0], us: r[1], them: r[2], place: r[3], k: r[4], dd: r[5], a: r[6], ddd: r[7], hs: r[8], acs: r[9], rr: r[10] ?? null, agent: r[11] || null }))
     .map(r => ({ ...r, res: r.us > r.them ? 'w' : r.us < r.them ? 'l' : 't' }));
   const wins = rows.filter(r => r.res === 'w').length;
   const avg = rows.reduce((a, r) => a + r.acs, 0) / (rows.length || 1);
@@ -368,7 +381,7 @@ function Matches({ p }) {
       <div className="match-list">
         {rows.map((r, i) => (
           <motion.div key={i} className={'match ' + r.res} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.5, ease: EASE, delay: (i % 6) * 0.04 }}>
-            <span className="match-map" style={{ backgroundImage: `url(${asset.mapThumb(r.map)})` }}><b>{r.map}</b></span>
+            <span className="match-map" style={{ backgroundImage: `url(${asset.mapThumb(r.map)})` }}>{r.agent && <img className="match-agent" src={asset.portrait(r.agent)} alt={r.agent} title={r.agent} loading="lazy" />}<b>{r.map}</b></span>
             <span className="match-score"><b>{r.us}</b><i>:</i><b>{r.them}</b></span>
             <span className={'match-place' + (r.place === 'MVP' ? ' mvp' : '')}>{r.place === 'MVP' ? 'MVP' : r.place.replace('th', 'º').replace('nd', 'º').replace('rd', 'º').replace('st', 'º')}</span>
             <span className="match-kda"><small>K / D / A</small><b>{r.k} / {r.dd} / {r.a}</b></span>
