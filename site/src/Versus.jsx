@@ -1,7 +1,8 @@
-import { useMemo, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useMemo, useState, useCallback, useRef } from 'react';
+import { motion, AnimatePresence, useAnimate } from 'motion/react';
 import { asset, rankPT, METRICS, VS_GROUPS, cmp, fmt, go } from './data.js';
 import { CountUp, Corners } from './ui.jsx';
+import VsClash from './VsClash.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -61,6 +62,12 @@ export default function Versus({ squad, aId, bId }) {
   const b = players.find(p => p.id === bId && p.id !== a.id) || players.find(p => p.id !== a.id);
   const [shown, setShown] = useState(() => new Set());
   const [run, setRun] = useState(0);
+  const logoRef = useRef(null);
+  const [stage, animateStage] = useAnimate();
+  // No choque dos raios o palco treme rapidinho.
+  const shake = useCallback(() => {
+    if (stage.current) animateStage(stage.current, { x: [0, -7, 6, -4, 3, -1, 0], y: [0, 3, -3, 2, -1, 0, 0] }, { duration: 0.38, ease: 'easeOut' });
+  }, [stage, animateStage]);
 
   const keys = useMemo(() => VS_GROUPS.flatMap(g => g.keys), []);
   const results = useMemo(() => Object.fromEntries(keys.map(k => [k, cmp(k, a, b)])), [keys, a, b]);
@@ -93,11 +100,12 @@ export default function Versus({ squad, aId, bId }) {
         <p className="eyebrow"><span className="eyebrow-line" /> Versus 1×1 · métrica por métrica</p>
       </div>
 
-      <section className="vs-stage">
+      <section className="vs-stage" ref={stage}>
         <Corners />
+        <VsClash key={a.id + b.id + run} ca={a.color} cb={b.color} centerRef={logoRef} onHit={shake} />
         <Fighter p={a} side="a" others={players.filter(p => p.id !== a.id)} onPick={id => pick('a', id)} />
         <div className="vs-mid">
-          <motion.span className="vs-logo" key={a.id + b.id} initial={{ scale: 2.4, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.35 }}>VS</motion.span>
+          <motion.span ref={logoRef} className="vs-logo" key={a.id + b.id} initial={{ scale: 2.4, opacity: 0, rotate: -8 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.55 }}>VS</motion.span>
           <div className="vs-score" aria-live="polite">
             <b style={{ color: a.color }}>{live.a}</b><i>×</i><b style={{ color: b.color }}>{live.b}</b>
           </div>
