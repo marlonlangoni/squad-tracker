@@ -20,6 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A ponta atual do branch, não o commit da hora do disparo: quando duas coletas se encontram,
+          # a segunda espera a primeira (concurrency) e precisa partir do que a primeira publicou.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -54,6 +58,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add squad-data.json match-cache.json
           git commit -m "Dados de $(TZ=America/Sao_Paulo date +%Y-%m-%d) (HenrikDev)"
-          git push
+          # Se um PR de código entrou no meio da coleta, junta e tenta de novo. Se entraram outros dados, dá conflito
+          # e a execução falha sem publicar; a próxima coleta busca tudo de novo.
+          git push || { git pull --rebase && git push; }
           # push feito pelo próprio workflow não dispara outro workflow; chama o deploy na mão
           gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"
