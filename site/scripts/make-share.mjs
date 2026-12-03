@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { LOGO_PATH } from '../src/logo.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.resolve(here, '../public');
@@ -11,6 +12,8 @@ const data = JSON.parse(fs.readFileSync(path.resolve(here, '../../squad-data.jso
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const TIER_PT = { Iron: 'Ferro', Bronze: 'Bronze', Silver: 'Prata', Gold: 'Ouro', Platinum: 'Platina', Diamond: 'Diamante', Ascendant: 'Ascendente', Immortal: 'Imortal', Radiant: 'Radiante' };
 const rankPT = r => { const [t, d] = r.split(' '); return (TIER_PT[t] || t) + (d ? ' ' + d : ''); };
+// Os números vêm como valor puro (HenrikDev) ou como [valor, percentil] (Tracker.gg).
+const V = x => (Array.isArray(x) ? x[0] : x);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const P = [
@@ -33,7 +36,7 @@ const cards = P.map((p, i) => {
       <rect x="${x}" y="${cardY}" width="60" height="4" fill="${p.color}"/>
       <text x="${x + 24}" y="${cardY + 150}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-style="italic" font-size="${Math.min(44, Math.floor((colW - 48) / (p.nick.length * 0.76)))}" fill="#ece8e1">${esc(p.nick.toUpperCase())}</text>
       <text x="${x + 24}" y="${cardY + 190}" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="${p.color}">${esc(rankPT(pl.rank).toUpperCase())}</text>
-      <text x="${x + 24}" y="${cardY + 224}" font-family="Arial, sans-serif" font-size="20" fill="#9aa1b2">K/D ${(+pl.s.kDRatio[0]).toFixed(2).replace('.', ',')}  ·  ${Math.round(pl.s.matchesWinPct[0])}% vitórias</text>
+      <text x="${x + 24}" y="${cardY + 224}" font-family="Arial, sans-serif" font-size="20" fill="#9aa1b2">K/D ${(+V(pl.s.kDRatio)).toFixed(2).replace('.', ',')}  ·  ${Math.round(V(pl.s.matchesWinPct))}% vitórias</text>
     </g>`;
 }).join('');
 
@@ -45,8 +48,7 @@ const overlay = Buffer.from(`
   </defs>
   <rect width="${W}" height="${H}" fill="url(#g)"/>
   <rect width="${W}" height="${H}" fill="url(#grid)"/>
-  <polygon points="${x0 + 18},64 ${x0 + 36},82 ${x0 + 18},100 ${x0},82" fill="#ff4655"/>
-  <polygon points="${x0 + 18},76 ${x0 + 24},82 ${x0 + 18},88 ${x0 + 12},82" fill="#0b0f1a"/>
+  <path d="${LOGO_PATH}" fill="#ff4655" transform="translate(${x0 - 2} 60) scale(0.42)"/>
   <text x="${x0 + 52}" y="92" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="6" fill="#ece8e1">SQUAD<tspan fill="#ff4655">//</tspan>TRACKER</text>
   <text x="${x0}" y="200" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-style="italic" font-size="72" fill="#ece8e1">QUEM MANDA NO SQUAD?</text>
   <text x="${x0}" y="250" font-family="Arial, sans-serif" font-size="26" fill="#9aa1b2">Perfis, versus 1×1, ranking e metas · Valorant competitivo · ${esc(data.act)}</text>
@@ -62,14 +64,15 @@ await sharp(bg).composite([{ input: overlay }, ...icons]).png({ compressionLevel
 console.log('og.png gerado');
 
 /* ---------- ícones do app ---------- */
-const logo = size => Buffer.from(`
+// k = tamanho da marca no quadro. O ícone de 512 é "maskable" (Android corta em círculo): a marca precisa caber
+// no círculo central de 80%, por isso ela fica menor nele.
+const logo = (size, k) => Buffer.from(`
 <svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
   <rect width="100" height="100" fill="#0b0f1a"/>
-  <polygon points="50,14 86,50 50,86 14,50" fill="#ff4655"/>
-  <polygon points="50,36 64,50 50,64 36,50" fill="#0b0f1a"/>
+  <path d="${LOGO_PATH}" fill="#ff4655" transform="translate(50 52) scale(${k}) translate(-50 -50)"/>
 </svg>`);
-for (const [name, size] of [['icon-192.png', 192], ['icon-512.png', 512], ['apple-touch-icon.png', 180]]) {
-  await sharp(logo(size)).png().toFile(path.join(PUB, name));
+for (const [name, size, k] of [['icon-192.png', 192, 0.78], ['icon-512.png', 512, 0.66], ['apple-touch-icon.png', 180, 0.74]]) {
+  await sharp(logo(size, k)).png().toFile(path.join(PUB, name));
 }
 fs.writeFileSync(path.join(PUB, 'manifest.webmanifest'), JSON.stringify({
   name: 'Squad Tracker', short_name: 'Squad', start_url: './', scope: './', display: 'standalone',

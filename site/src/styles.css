@@ -83,8 +83,7 @@ button { font: inherit; color: inherit; }
   padding: 22px clamp(16px, 4vw, 48px);
 }
 .brand { display: flex; align-items: center; gap: 12px; }
-.brand-mark { width: 22px; height: 22px; background: var(--red); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); position: relative; }
-.brand-mark::after { content: ''; position: absolute; inset: 7px; background: var(--bg); clip-path: inherit; }
+.brand-mark { width: 28px; height: 28px; flex: none; fill: var(--red); }
 .brand-name { font-family: var(--hud); font-weight: 700; letter-spacing: 0.22em; font-size: 14px; }
 .brand-name span { color: var(--red); margin: 0 2px; }
 .topbar-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; }
