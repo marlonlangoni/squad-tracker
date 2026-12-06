@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T02:01:32+00:00",
+ "updatedAt": "2026-12-06T02:31:28+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-03",
@@ -30,10 +30,10 @@
    {
     "nick": "Snoop Dogglas",
     "tag": "2908",
-    "m": 99,
-    "kd": 0.73,
+    "m": 100,
+    "kd": 0.74,
     "place": 7.1,
-    "wr": 62.1
+    "wr": 62.4
    }
   ]
  },
@@ -45,66 +45,66 @@
    "level": 391,
    "playtime": 112,
    "s": {
-    "matchesPlayed": 190,
-    "matchesWon": 108,
+    "matchesPlayed": 191,
+    "matchesWon": 109,
     "matchesLost": 77,
     "matchesTied": 5,
     "mVPs": 32,
-    "roundsPlayed": 4027,
-    "kills": 3109,
-    "deaths": 2679,
-    "assists": 1125,
-    "dealtHeadshots": 1973,
-    "dealtBodyshots": 6802,
+    "roundsPlayed": 4046,
+    "kills": 3119,
+    "deaths": 2690,
+    "assists": 1130,
+    "dealtHeadshots": 1982,
+    "dealtBodyshots": 6813,
     "dealtLegshots": 444,
     "firstBloods": 380,
     "firstDeaths": 291,
-    "survived": 1360,
-    "traded": 306,
-    "tradesAvenger": 326,
-    "flawless": 146,
+    "survived": 1368,
+    "traded": 307,
+    "tradesAvenger": 327,
+    "flawless": 149,
     "aces": 4,
     "clutches": 121,
-    "clutchesLost": 482,
+    "clutchesLost": 484,
     "kills3K": 183,
     "kills4K": 49,
     "kills5K": 5,
     "clutches1v1": 74,
     "clutchesLost1v1": 32,
     "clutches1v2": 30,
-    "clutchesLost1v2": 100,
+    "clutchesLost1v2": 102,
     "clutches1v3": 13,
     "clutchesLost1v3": 140,
     "clutches1v4": 3,
     "clutchesLost1v4": 141,
     "clutches1v5": 0,
     "clutchesLost1v5": 69,
-    "scorePerRound": 222.343,
-    "damagePerRound": 147.525,
-    "damageDeltaPerRound": 20.04,
-    "kAST": 71.545,
-    "roundsWinPct": 52.049,
-    "plantsPerRound": 0.247,
+    "scorePerRound": 222.01,
+    "damagePerRound": 147.346,
+    "damageDeltaPerRound": 20.003,
+    "kAST": 71.555,
+    "roundsWinPct": 52.126,
+    "plantsPerRound": 0.248,
     "attackKDRatio": 1.109,
-    "attackRoundsWinPct": 53.265,
-    "attackDamagePerRound": 141.97,
-    "attackKAST": 71.365,
-    "attackFirstBloodsPerRound": 0.077,
-    "attackFirstDeathsPerRound": 0.065,
-    "defenseKDRatio": 1.214,
-    "defenseRoundsWinPct": 50.791,
-    "defenseDamagePerRound": 154.106,
+    "attackRoundsWinPct": 53.332,
+    "attackDamagePerRound": 141.825,
+    "attackKAST": 71.385,
+    "attackFirstBloodsPerRound": 0.076,
+    "attackFirstDeathsPerRound": 0.064,
+    "defenseKDRatio": 1.212,
+    "defenseRoundsWinPct": 50.869,
+    "defenseDamagePerRound": 153.861,
     "defenseKAST": 71.745,
-    "defenseFirstBloodsPerRound": 0.113,
+    "defenseFirstBloodsPerRound": 0.112,
     "defenseFirstDeathsPerRound": 0.08,
-    "matchesWinPct": 56.842,
+    "matchesWinPct": 57.068,
     "mostKillsInMatch": 33,
-    "killsPerRound": 0.772,
+    "killsPerRound": 0.771,
     "deathsPerRound": 0.665,
     "assistsPerRound": 0.279,
-    "kDRatio": 1.161,
+    "kDRatio": 1.159,
     "kDARatio": 1.58,
-    "headshotsPercentage": 21.401,
+    "headshotsPercentage": 21.453,
     "firstBloodsPerRound": 0.094,
     "firstDeathsPerRound": 0.072,
     "esr": 0.566
@@ -115,11 +115,11 @@
      "n": "Sova",
      "r": "Initiator",
      "c": "#2688FF",
-     "m": 91,
-     "wr": 60.5,
+     "m": 92,
+     "wr": 60.9,
      "kd": 1.22,
-     "adr": 145.2,
-     "acs": 218.2
+     "adr": 144.9,
+     "acs": 217.5
     },
     {
      "n": "Phoenix",
@@ -175,8 +175,8 @@
    "roles": [
     {
      "n": "Initiator",
-     "m": 99,
-     "wr": 59.6,
+     "m": 100,
+     "wr": 60,
      "kd": 1.19
     },
     {
@@ -207,8 +207,8 @@
     },
     {
      "n": "Bind",
-     "wr": 66.7,
-     "w": 14,
+     "wr": 68.2,
+     "w": 15,
      "l": 7
     },
     {
@@ -248,7 +248,7 @@
      "h": 32,
      "b": 65,
      "l": 3,
-     "k": 1262
+     "k": 1269
     },
     {
      "n": "Phantom",
@@ -262,10 +262,24 @@
      "h": 24,
      "b": 73,
      "l": 3,
-     "k": 294
+     "k": 295
     }
    ],
    "recent": [
+    [
+     "Bind",
+     13,
+     6,
+     "9th",
+     10,
+     11,
+     5,
+     12,
+     45,
+     151,
+     12,
+     "Sova"
+    ],
     [
      "Abyss",
      15,
@@ -531,20 +545,6 @@
      208,
      13,
      "Hush"
-    ],
-    [
-     "Haven",
-     11,
-     13,
-     "9th",
-     15,
-     17,
-     3,
-     -7,
-     20,
-     163,
-     -25,
-     "Sova"
     ]
    ],
    "history": [
@@ -646,15 +646,15 @@
     [
      "V26: A6",
      "Diamond 2",
-     56.8
+     57.1
     ]
    ],
    "rr": {
     "w": 15.6,
     "l": 21.5,
-    "nw": 53,
+    "nw": 54,
     "nl": 35,
-    "now": 63
+    "now": 75
    }
   },
   "mt": {
@@ -1317,35 +1317,35 @@
    }
   },
   "sd": {
-   "rank": "Platinum 2",
-   "peak": "Platinum 2",
-   "peakAct": "V26: ACT VI",
+   "rank": "Platinum 3",
+   "peak": "Platinum 3",
+   "peakAct": "V26: A6",
    "level": 506,
-   "playtime": 82,
+   "playtime": 83,
    "s": {
-    "matchesPlayed": 139,
-    "matchesWon": 78,
+    "matchesPlayed": 140,
+    "matchesWon": 79,
     "matchesLost": 55,
     "matchesTied": 6,
     "mVPs": 5,
-    "roundsPlayed": 2947,
-    "kills": 1764,
-    "deaths": 2321,
-    "assists": 788,
-    "dealtHeadshots": 1133,
-    "dealtBodyshots": 5327,
-    "dealtLegshots": 546,
-    "firstBloods": 378,
-    "firstDeaths": 525,
-    "survived": 647,
-    "traded": 261,
-    "tradesAvenger": 141,
-    "flawless": 115,
+    "roundsPlayed": 2966,
+    "kills": 1780,
+    "deaths": 2333,
+    "assists": 790,
+    "dealtHeadshots": 1140,
+    "dealtBodyshots": 5365,
+    "dealtLegshots": 548,
+    "firstBloods": 381,
+    "firstDeaths": 529,
+    "survived": 654,
+    "traded": 262,
+    "tradesAvenger": 142,
+    "flawless": 118,
     "aces": 2,
     "clutches": 34,
     "clutchesLost": 199,
-    "kills3K": 82,
-    "kills4K": 11,
+    "kills3K": 83,
+    "kills4K": 12,
     "kills5K": 2,
     "clutches1v1": 23,
     "clutchesLost1v1": 12,
@@ -1357,32 +1357,32 @@
     "clutchesLost1v4": 62,
     "clutches1v5": 0,
     "clutchesLost1v5": 31,
-    "scorePerRound": 185.587,
-    "damagePerRound": 125.432,
-    "damageDeltaPerRound": -19.127,
-    "kAST": 62.432,
-    "roundsWinPct": 52.257,
+    "scorePerRound": 185.758,
+    "damagePerRound": 125.388,
+    "damageDeltaPerRound": -19.044,
+    "kAST": 62.47,
+    "roundsWinPct": 52.36,
     "plantsPerRound": 0.027,
-    "attackKDRatio": 0.687,
-    "attackRoundsWinPct": 52.123,
-    "attackDamagePerRound": 118.06,
-    "attackKAST": 60.154,
-    "attackFirstBloodsPerRound": 0.129,
-    "attackFirstDeathsPerRound": 0.211,
-    "defenseKDRatio": 0.848,
-    "defenseRoundsWinPct": 52.388,
-    "defenseDamagePerRound": 133.074,
-    "defenseKAST": 64.88,
-    "defenseFirstBloodsPerRound": 0.128,
-    "defenseFirstDeathsPerRound": 0.143,
-    "matchesWinPct": 56.115,
+    "attackKDRatio": 0.689,
+    "attackRoundsWinPct": 52.225,
+    "attackDamagePerRound": 118.044,
+    "attackKAST": 60.14,
+    "attackFirstBloodsPerRound": 0.128,
+    "attackFirstDeathsPerRound": 0.212,
+    "defenseKDRatio": 0.853,
+    "defenseRoundsWinPct": 52.498,
+    "defenseDamagePerRound": 133.002,
+    "defenseKAST": 64.996,
+    "defenseFirstBloodsPerRound": 0.129,
+    "defenseFirstDeathsPerRound": 0.142,
+    "matchesWinPct": 56.429,
     "mostKillsInMatch": 25,
-    "killsPerRound": 0.599,
-    "deathsPerRound": 0.788,
-    "assistsPerRound": 0.267,
-    "kDRatio": 0.76,
-    "kDARatio": 1.1,
-    "headshotsPercentage": 16.172,
+    "killsPerRound": 0.6,
+    "deathsPerRound": 0.787,
+    "assistsPerRound": 0.266,
+    "kDRatio": 0.763,
+    "kDARatio": 1.102,
+    "headshotsPercentage": 16.163,
     "firstBloodsPerRound": 0.128,
     "firstDeathsPerRound": 0.178,
     "esr": 0.419
@@ -1393,11 +1393,11 @@
      "n": "Raze",
      "r": "Duelist",
      "c": "#FF5589",
-     "m": 94,
-     "wr": 60.7,
-     "kd": 0.78,
-     "adr": 133.1,
-     "acs": 197.3
+     "m": 95,
+     "wr": 61.1,
+     "kd": 0.79,
+     "adr": 133,
+     "acs": 197.4
     },
     {
      "n": "Vyse",
@@ -1453,8 +1453,8 @@
    "roles": [
     {
      "n": "Duelist",
-     "m": 108,
-     "wr": 57.4,
+     "m": 109,
+     "wr": 57.8,
      "kd": 0.77
     },
     {
@@ -1479,8 +1479,8 @@
    "maps": [
     {
      "n": "Bind",
-     "wr": 66.7,
-     "w": 8,
+     "wr": 69.2,
+     "w": 9,
      "l": 4
     },
     {
@@ -1533,17 +1533,31 @@
      "h": 22,
      "b": 69,
      "l": 9,
-     "k": 317
+     "k": 323
     },
     {
      "n": "Ghost",
      "h": 35,
      "b": 59,
      "l": 6,
-     "k": 155
+     "k": 158
     }
    ],
    "recent": [
+    [
+     "Bind",
+     13,
+     6,
+     "4th",
+     16,
+     12,
+     2,
+     -6,
+     15,
+     212,
+     19,
+     "Raze"
+    ],
     [
      "Abyss",
      15,
@@ -1809,20 +1823,6 @@
      190,
      16,
      "Raze"
-    ],
-    [
-     "Haven",
-     11,
-     13,
-     "10th",
-     6,
-     22,
-     8,
-     -63,
-     7,
-     118,
-     -24,
-     "Raze"
     ]
    ],
    "history": [
@@ -1988,16 +1988,16 @@
     ],
     [
      "V26: A6",
-     "Platinum 2",
-     56.1
+     "Platinum 3",
+     56.4
     ]
    ],
    "rr": {
     "w": 17.4,
     "l": 20.9,
-    "nw": 37,
+    "nw": 38,
     "nl": 22,
-    "now": 98
+    "now": 17
    }
   }
  },
