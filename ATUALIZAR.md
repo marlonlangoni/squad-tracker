@@ -87,3 +87,14 @@ Os cards da tela inicial mostram o agente escolhido por cada um (`card` em `PLAY
 3. Inclua o nome do agente na lista `IDLE` do `site/src/data.js` e troque o `card` do jogador.
 
 No Safari, e para quem ativou "reduzir movimento", o card mostra a imagem parada.
+
+## Lineups (aba "Lineups")
+
+`lineups.json` (na raiz) tem os lineups da comunidade do Tracker.gg, só dos agentes do squad. No build ele é copiado para `site/public/`, igual ao `squad-data.json`. Os vídeos não ficam aqui: o app embute o player do Cloudflare Stream do Tracker.gg (`iframe.videodelivery.net/<id>`). Se um dia eles bloquearem embeds, a aba para de tocar os vídeos.
+
+A coleta é manual, pelo navegador integrado (o Tracker.gg bloqueia acesso direto por script). Para atualizar:
+
+1. Para cada agente (em minúsculas: `sova`, `omen`, `astra`, `raze`, `killjoy`, `gekko`, `miks`, `chamber`, `sage`, `vyse`, `phoenix`, `iso`, `reyna`), abra `https://tracker.gg/valorant/guides/clips?agent=<agente>`, espere a lista carregar e leia `window.__INITIAL_STATE__.guides` (a lista completa fica em `guideLists`, no máximo ~500 por agente). Guarde cada agente já enxuto no `localStorage` da página.
+2. Junte tudo em `{collectedAt, source, agents: {agente: total}, items: [...]}`. Cada item: `i` (8 primeiros caracteres do id), `u` (urlSlug), `t` (título), `d` (descrição), `v` (videoUrl), `a` (agente), `ab` (habilidade), `m` (mapa), `s` (lado), `sc` (score), `vw` (views), `dt` (data AAAA-MM-DD), `by` (autor, vazio se anônimo), `loc` (posição no mapa).
+3. Para tirar o arquivo do navegador sem passar os dados pela conversa: o download não funciona no navegador integrado; o que funciona é um botão na página que copia o JSON (`document.execCommand('copy')` num textarea), clicado com a ferramenta de clique. Depois, no PowerShell, salve `Get-Clipboard -Raw` em `lineups.json` (UTF-8 sem BOM). Guarde e devolva o clipboard da pessoa.
+4. Limpe o `localStorage` da página, rode `npm run build` em `site/` e publique.

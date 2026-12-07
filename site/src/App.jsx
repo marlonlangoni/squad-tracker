@@ -10,6 +10,7 @@ import Profile from './Profile.jsx';
 import Versus from './Versus.jsx';
 import Ranking from './Ranking.jsx';
 import Evolucao from './Evolucao.jsx';
+import Lineups from './Lineups.jsx';
 import { TipLayer, GlossaryDrawer } from './Glossary.jsx';
 import { useInstall, InstallButton, InstallDrawer } from './Install.jsx';
 
@@ -33,7 +34,7 @@ async function reloadIfNewVersion() {
 }
 
 // Rotas por hash (funciona no GitHub Pages sem configuração):
-// #/  ·  #/perfil/<id>  ·  #/versus/<a>/<b>  ·  #/ranking  ·  #/evolucao
+// #/  ·  #/perfil/<id>  ·  #/versus/<a>/<b>  ·  #/ranking  ·  #/evolucao  ·  #/lineups
 function parseHash() {
   const h = location.hash;
   let m = /^#\/perfil\/(\w+)/.exec(h);
@@ -42,6 +43,7 @@ function parseHash() {
   if (m) return { page: 'versus', a: m[1] || 'l4', b: m[2] || 'mt' };
   if (/^#\/ranking/.test(h)) return { page: 'ranking' };
   if (/^#\/evolucao/.test(h)) return { page: 'evolucao' };
+  if (/^#\/lineups/.test(h)) return { page: 'lineups' };
   return { page: 'select' };
 }
 
@@ -51,6 +53,7 @@ const NAV = [
   ['versus', '#/versus', 'Versus'],
   ['ranking', '#/ranking', 'Ranking'],
   ['evolucao', '#/evolucao', 'Evolução'],
+  ['lineups', '#/lineups', 'Lineups'],
 ];
 
 export default function App() {
@@ -210,6 +213,8 @@ export default function App() {
           <Ranking key="ranking" squad={squad} />
         ) : squad && routeKey === 'evolucao' ? (
           <Evolucao key="evolucao" squad={squad} />
+        ) : squad && routeKey === 'lineups' ? (
+          <Lineups key="lineups" squad={squad} />
         ) : squad ? (
           <motion.main key="404" className="state-msg">Jogador não encontrado. <a href="#/">Voltar</a></motion.main>
         ) : null}

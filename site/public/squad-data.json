@@ -1,20 +1,20 @@
 {
- "updatedAt": "2026-12-07T17:48:11-03:00",
+ "updatedAt": "2026-12-07T17:48:46-03:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
- "readsAt": "2026-12-03",
+ "readsAt": "2026-12-07",
  "reads": {
   "l4": {
    "role": "Iniciador e motor do time",
-   "text": "Maior dano do trio (ADR 148, saldo de +21 por round) e o melhor K/D (1,17). Ganha 69% dos 1v1 e já são 117 clutches no ato. Sova é a casa dele: 84 partidas, 62% de vitória e as 5 últimas vencidas com K/D 1,74. É a melhor fase do ato: 8V-1D nas últimas 10. O que melhorar: o headshot de 21,5%, 9 pontos abaixo do Henrique, e as mortes de abertura na defesa, que subiram de 8% para 12% dos rounds nas últimas 20. Controlador segue sendo a função mais fraca (44% de vitória), e Omen e Phoenix somam 9V-16D e −72 RR desde 8/11. Ganha 16 RR por vitória e perde 21, então precisa vencer mais de 57% para subir."
+   "text": "Segue com o maior dano do trio (ADR 148, saldo de +20 por round, top 16%) e o melhor K/D (1,17, top 17%). Ganha 70% dos 1v1 e já são 126 clutches e 34 MVPs no ato. Sova continua sendo a casa dele: 100 partidas e 61% de vitória; como iniciador vence 60%, contra 50% de controlador e 54% de duelista. Está com 91 RR no Diamante 2, a 9 do Diamante 3. Nas últimas 10 foram 6V-4D com ACS 224 e dois MVPs. O que melhorar: o headshot de 21,5% (top 47%), 9 pontos abaixo do Henrique, e as mortes de abertura na defesa (7,8% dos rounds, contra 6,2% no ataque). Phoenix (43% de vitória em 21 partidas) e Omen (47%) puxam para baixo. Ganha 15 RR por vitória e perde 22, então precisa vencer uns 59% para subir."
   },
   "mt": {
    "role": "Controlador e a mira do trio",
-   "text": "Melhor headshot do trio (30,6%) e quem menos morre na abertura (5,6% dos rounds): joga disciplinado e quase não entrega round. Também é quem mais dá assistência e mais vinga companheiro. Controlador é a função dele: 82 partidas e 58,5% de vitória, e com Astra foram 9V-4D e +77 RR. Está a 9 RR da Platina 3. O ponto fraco é o impacto: nas últimas 10 venceu 8, mas com ACS 181, ADR 120 e 7º lugar médio no placar, e o headshot caiu para 25,6% nas últimas 20. Iso, Veto e Sova somam 16V-20D e −131 RR desde 8/11; Gekko (7V-2D, K/D 1,46) e Omen (K/D 1,27) são onde ele mais rende."
+   "text": "Subiu para a Platina 3 e está com 18 RR. Tem o melhor headshot do trio (30,5%, top 12%) e quem menos morre na abertura (5,6% dos rounds): joga disciplinado e quase não entrega round. Controlador é a função dele: 89 partidas e 57% de vitória, com Miks (48 partidas, 58%) como principal. Onde mais rende é com Gekko (68% de vitória, K/D 1,30), Killjoy (71%, K/D 1,28) e Omen (K/D 1,27, ACS 239). O ponto fraco continua sendo o impacto: ACS 204 (top 66%) e ADR 137 (top 60%), e nas últimas 10 ficou em 5V-5D com 7º lugar médio no placar. Ganha 17 RR por vitória e perde 21, então precisa vencer uns 56% para subir."
   },
   "sd": {
    "role": "Duelista de entrada",
-   "text": "Quem mais abre round matando (0,13 First Blood por round) e quem mais tem a morte trocada pelo time: cria o espaço que o trio usa. Raze é o agente dele: 89 partidas, 59,6% de vitória e +109 RR desde 8/11. O problema está no ataque: morre primeiro em 21% desses rounds e perde mais aberturas do que ganha (ESR 42%). Nas últimas 10, K/D 0,53 no ataque contra 1,22 na defesa. K/D 0,77, KAST 63% e headshot de 16% são os menores do trio, e Reyna (2V-6D, −62 RR) não está dando certo. Com o Marlon e o Henrique vence 61%; jogando sozinho, 50%. Entrar com a utilitária da Raze, logo depois da flecha ou do drone do Sova, deve cortar as mortes secas."
+   "text": "Subiu para a Platina 3, o pico dele, e vem de 7V-3D nas últimas 10. Quem mais abre round matando (0,13 First Blood por round) e cria o espaço que o trio usa. Raze é o agente dele: 100 partidas e 60% de vitória. O problema segue no ataque: morre primeiro em 21% desses rounds (14% na defesa) e perde mais aberturas do que ganha (ESR 42%). K/D 0,75, KAST 62% e headshot de 16% são os menores do trio, e nas últimas 10 o K/D caiu para 0,69 com ACS 154, mesmo vencendo. Reyna (2V-8D) não está dando certo. Com o Marlon vence 62%. Entrar com a utilitária da Raze logo depois da flecha ou do drone do Sova deve cortar as mortes secas no ataque."
   }
  },
  "teammates": {
