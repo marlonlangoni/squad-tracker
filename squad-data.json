@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T02:01:33+00:00",
+ "updatedAt": "2026-12-13T02:31:36+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-10",
@@ -39,72 +39,72 @@
  },
  "players": {
   "l4": {
-   "rank": "Diamond 2",
+   "rank": "Diamond 1",
    "peak": "Diamond 3",
    "peakAct": "V26: ACT VI",
    "level": 395,
    "playtime": 132,
    "s": {
-    "matchesPlayed": 222,
+    "matchesPlayed": 223,
     "matchesWon": 124,
-    "matchesLost": 91,
+    "matchesLost": 92,
     "matchesTied": 7,
     "mVPs": 35,
-    "roundsPlayed": 4728,
-    "kills": 3623,
-    "deaths": 3153,
-    "assists": 1314,
-    "dealtHeadshots": 2328,
-    "dealtBodyshots": 7934,
-    "dealtLegshots": 512,
-    "firstBloods": 434,
+    "roundsPlayed": 4747,
+    "kills": 3638,
+    "deaths": 3165,
+    "assists": 1319,
+    "dealtHeadshots": 2341,
+    "dealtBodyshots": 7967,
+    "dealtLegshots": 513,
+    "firstBloods": 435,
     "firstDeaths": 337,
-    "survived": 1588,
-    "traded": 355,
+    "survived": 1595,
+    "traded": 356,
     "tradesAvenger": 384,
     "flawless": 177,
     "aces": 4,
-    "clutches": 137,
-    "clutchesLost": 590,
-    "kills3K": 212,
+    "clutches": 138,
+    "clutchesLost": 596,
+    "kills3K": 213,
     "kills4K": 55,
     "kills5K": 5,
     "clutches1v1": 82,
     "clutchesLost1v1": 35,
-    "clutches1v2": 33,
-    "clutchesLost1v2": 119,
+    "clutches1v2": 34,
+    "clutchesLost1v2": 121,
     "clutches1v3": 17,
-    "clutchesLost1v3": 171,
+    "clutchesLost1v3": 172,
     "clutches1v4": 3,
-    "clutchesLost1v4": 179,
+    "clutchesLost1v4": 180,
     "clutches1v5": 0,
-    "clutchesLost1v5": 86,
-    "scorePerRound": 220.641,
-    "damagePerRound": 146.507,
-    "damageDeltaPerRound": 18.652,
-    "kAST": 71.472,
-    "roundsWinPct": 51.692,
+    "clutchesLost1v5": 88,
+    "scorePerRound": 220.615,
+    "damagePerRound": 146.535,
+    "damageDeltaPerRound": 18.702,
+    "kAST": 71.46,
+    "roundsWinPct": 51.611,
     "plantsPerRound": 0.259,
     "attackKDRatio": 1.078,
-    "attackRoundsWinPct": 52.11,
-    "attackDamagePerRound": 137.977,
-    "attackKAST": 70.572,
+    "attackRoundsWinPct": 52.029,
+    "attackDamagePerRound": 138.033,
+    "attackKAST": 70.478,
     "attackFirstBloodsPerRound": 0.073,
-    "attackFirstDeathsPerRound": 0.066,
+    "attackFirstDeathsPerRound": 0.065,
     "defenseKDRatio": 1.224,
-    "defenseRoundsWinPct": 51.231,
-    "defenseDamagePerRound": 156.046,
-    "defenseKAST": 72.353,
+    "defenseRoundsWinPct": 51.145,
+    "defenseDamagePerRound": 156.008,
+    "defenseKAST": 72.403,
     "defenseFirstBloodsPerRound": 0.111,
-    "defenseFirstDeathsPerRound": 0.078,
-    "matchesWinPct": 55.856,
+    "defenseFirstDeathsPerRound": 0.077,
+    "matchesWinPct": 55.605,
     "mostKillsInMatch": 33,
     "killsPerRound": 0.766,
     "deathsPerRound": 0.667,
     "assistsPerRound": 0.278,
     "kDRatio": 1.149,
     "kDARatio": 1.566,
-    "headshotsPercentage": 21.608,
+    "headshotsPercentage": 21.634,
     "firstBloodsPerRound": 0.092,
     "firstDeathsPerRound": 0.071,
     "esr": 0.563
@@ -115,8 +115,8 @@
      "n": "Sova",
      "r": "Initiator",
      "c": "#2688FF",
-     "m": 109,
-     "wr": 59.6,
+     "m": 110,
+     "wr": 59,
      "kd": 1.2,
      "adr": 144.8,
      "acs": 216.8
@@ -175,8 +175,8 @@
    "roles": [
     {
      "n": "Initiator",
-     "m": 118,
-     "wr": 58.5,
+     "m": 119,
+     "wr": 58,
      "kd": 1.18
     },
     {
@@ -207,9 +207,9 @@
     },
     {
      "n": "Lotus",
-     "wr": 68.8,
+     "wr": 66.7,
      "w": 22,
-     "l": 8
+     "l": 9
     },
     {
      "n": "Sunset",
@@ -248,14 +248,14 @@
      "h": 32,
      "b": 65,
      "l": 3,
-     "k": 1552
+     "k": 1562
     },
     {
      "n": "Phantom",
      "h": 28,
      "b": 68,
      "l": 4,
-     "k": 521
+     "k": 524
     },
     {
      "n": "Bulldog",
@@ -266,6 +266,20 @@
     }
    ],
    "recent": [
+    [
+     "Lotus",
+     6,
+     13,
+     "4th",
+     15,
+     12,
+     5,
+     31,
+     28,
+     214,
+     -23,
+     "Sova"
+    ],
     [
      "Summit",
      10,
@@ -531,20 +545,6 @@
      122,
      -27,
      "Sova"
-    ],
-    [
-     "Summit",
-     10,
-     13,
-     "6th",
-     18,
-     17,
-     6,
-     -9,
-     25,
-     203,
-     -23,
-     "Sage"
     ]
    ],
    "history": [
@@ -645,16 +645,16 @@
     ],
     [
      "V26: A6",
-     "Diamond 2",
-     55.9
+     "Diamond 1",
+     55.6
     ]
    ],
    "rr": {
     "w": 15.2,
     "l": 22.4,
     "nw": 69,
-    "nl": 49,
-    "now": 0
+    "nl": 50,
+    "now": 77
    }
   },
   "mt": {
