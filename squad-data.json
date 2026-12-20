@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T07:01:43+00:00",
+ "updatedAt": "2026-12-20T22:31:38+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-19",
@@ -45,69 +45,69 @@
    "level": 399,
    "playtime": 151,
    "s": {
-    "matchesPlayed": 258,
+    "matchesPlayed": 259,
     "matchesWon": 140,
-    "matchesLost": 111,
+    "matchesLost": 112,
     "matchesTied": 7,
     "mVPs": 40,
-    "roundsPlayed": 5467,
-    "kills": 4217,
-    "deaths": 3682,
-    "assists": 1505,
-    "dealtHeadshots": 2765,
-    "dealtBodyshots": 9431,
-    "dealtLegshots": 610,
-    "firstBloods": 504,
+    "roundsPlayed": 5485,
+    "kills": 4227,
+    "deaths": 3698,
+    "assists": 1510,
+    "dealtHeadshots": 2782,
+    "dealtBodyshots": 9461,
+    "dealtLegshots": 611,
+    "firstBloods": 506,
     "firstDeaths": 408,
-    "survived": 1801,
-    "traded": 415,
-    "tradesAvenger": 432,
-    "flawless": 206,
+    "survived": 1803,
+    "traded": 416,
+    "tradesAvenger": 433,
+    "flawless": 207,
     "aces": 5,
     "clutches": 153,
-    "clutchesLost": 673,
-    "kills3K": 252,
+    "clutchesLost": 679,
+    "kills3K": 253,
     "kills4K": 62,
     "kills5K": 6,
     "clutches1v1": 92,
     "clutchesLost1v1": 42,
     "clutches1v2": 36,
-    "clutchesLost1v2": 135,
+    "clutchesLost1v2": 137,
     "clutches1v3": 19,
-    "clutchesLost1v3": 189,
+    "clutchesLost1v3": 191,
     "clutches1v4": 4,
-    "clutchesLost1v4": 207,
+    "clutchesLost1v4": 209,
     "clutches1v5": 0,
     "clutchesLost1v5": 100,
-    "scorePerRound": 221.682,
-    "damagePerRound": 146.708,
-    "damageDeltaPerRound": 17.187,
-    "kAST": 71.388,
-    "roundsWinPct": 51.363,
-    "plantsPerRound": 0.236,
-    "attackKDRatio": 1.084,
-    "attackRoundsWinPct": 51.549,
-    "attackDamagePerRound": 139.669,
-    "attackKAST": 70.25,
+    "scorePerRound": 221.56,
+    "damagePerRound": 146.601,
+    "damageDeltaPerRound": 16.982,
+    "kAST": 71.318,
+    "roundsWinPct": 51.286,
+    "plantsPerRound": 0.235,
+    "attackKDRatio": 1.081,
+    "attackRoundsWinPct": 51.406,
+    "attackDamagePerRound": 139.496,
+    "attackKAST": 70.204,
     "attackFirstBloodsPerRound": 0.074,
     "attackFirstDeathsPerRound": 0.075,
-    "defenseKDRatio": 1.212,
-    "defenseRoundsWinPct": 51.214,
-    "defenseDamagePerRound": 154.263,
-    "defenseKAST": 72.57,
+    "defenseKDRatio": 1.211,
+    "defenseRoundsWinPct": 51.177,
+    "defenseDamagePerRound": 154.24,
+    "defenseKAST": 72.469,
     "defenseFirstBloodsPerRound": 0.111,
-    "defenseFirstDeathsPerRound": 0.074,
-    "matchesWinPct": 54.264,
+    "defenseFirstDeathsPerRound": 0.073,
+    "matchesWinPct": 54.054,
     "mostKillsInMatch": 33,
     "killsPerRound": 0.771,
-    "deathsPerRound": 0.673,
+    "deathsPerRound": 0.674,
     "assistsPerRound": 0.275,
-    "kDRatio": 1.145,
-    "kDARatio": 1.554,
-    "headshotsPercentage": 21.591,
+    "kDRatio": 1.143,
+    "kDARatio": 1.551,
+    "headshotsPercentage": 21.643,
     "firstBloodsPerRound": 0.092,
-    "firstDeathsPerRound": 0.075,
-    "esr": 0.553
+    "firstDeathsPerRound": 0.074,
+    "esr": 0.554
    },
    "agentCount": 22,
    "agents": [
@@ -135,11 +135,11 @@
      "n": "Omen",
      "r": "Controller",
      "c": "#8980EB",
-     "m": 24,
-     "wr": 54.1,
-     "kd": 1.21,
-     "adr": 149.2,
-     "acs": 229.8
+     "m": 25,
+     "wr": 52,
+     "kd": 1.18,
+     "adr": 147.7,
+     "acs": 227.8
     },
     {
      "n": "Neon",
@@ -193,9 +193,9 @@
     },
     {
      "n": "Controller",
-     "m": 27,
-     "wr": 55.6,
-     "kd": 1.17
+     "m": 28,
+     "wr": 53.6,
+     "kd": 1.15
     }
    ],
    "maps": [
@@ -225,9 +225,9 @@
     },
     {
      "n": "Summit",
-     "wr": 55,
+     "wr": 53.7,
      "w": 22,
-     "l": 17
+     "l": 18
     },
     {
      "n": "Abyss",
@@ -248,7 +248,7 @@
      "h": 32,
      "b": 65,
      "l": 3,
-     "k": 1814
+     "k": 1817
     },
     {
      "n": "Phantom",
@@ -262,10 +262,24 @@
      "h": 25,
      "b": 70,
      "l": 4,
-     "k": 400
+     "k": 402
     }
    ],
    "recent": [
+    [
+     "Summit",
+     5,
+     13,
+     "7th",
+     10,
+     16,
+     5,
+     -45,
+     35,
+     185,
+     -25,
+     "Omen"
+    ],
     [
      "Summit",
      6,
@@ -531,20 +545,6 @@
      218,
      -19,
      "Neon"
-    ],
-    [
-     "Summit",
-     8,
-     13,
-     "4th",
-     17,
-     16,
-     7,
-     14,
-     17,
-     225,
-     -19,
-     "Omen"
     ]
    ],
    "history": [
@@ -646,15 +646,15 @@
     [
      "V26: A6",
      "Diamond 1",
-     54.3
+     54.1
     ]
    ],
    "rr": {
     "w": 15.6,
-    "l": 22,
+    "l": 22.1,
     "nw": 85,
-    "nl": 69,
-    "now": 34
+    "nl": 70,
+    "now": 9
    }
   },
   "mt": {
