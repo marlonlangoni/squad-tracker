@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T06:01:37+00:00",
+ "updatedAt": "2026-12-20T07:01:43+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-19",
@@ -664,69 +664,69 @@
    "level": 406,
    "playtime": 152,
    "s": {
-    "matchesPlayed": 258,
+    "matchesPlayed": 259,
     "matchesWon": 137,
-    "matchesLost": 114,
+    "matchesLost": 115,
     "matchesTied": 7,
     "mVPs": 26,
-    "roundsPlayed": 5481,
-    "kills": 3925,
-    "deaths": 3662,
-    "assists": 1676,
-    "dealtHeadshots": 3322,
-    "dealtBodyshots": 6884,
-    "dealtLegshots": 354,
-    "firstBloods": 334,
-    "firstDeaths": 282,
-    "survived": 1831,
-    "traded": 411,
+    "roundsPlayed": 5504,
+    "kills": 3940,
+    "deaths": 3678,
+    "assists": 1682,
+    "dealtHeadshots": 3340,
+    "dealtBodyshots": 6898,
+    "dealtLegshots": 355,
+    "firstBloods": 336,
+    "firstDeaths": 283,
+    "survived": 1838,
+    "traded": 413,
     "tradesAvenger": 557,
     "flawless": 197,
     "aces": 6,
-    "clutches": 151,
-    "clutchesLost": 703,
-    "kills3K": 205,
+    "clutches": 152,
+    "clutchesLost": 704,
+    "kills3K": 206,
     "kills4K": 52,
     "kills5K": 8,
-    "clutches1v1": 82,
+    "clutches1v1": 83,
     "clutchesLost1v1": 53,
     "clutches1v2": 46,
     "clutchesLost1v2": 132,
     "clutches1v3": 15,
-    "clutchesLost1v3": 231,
+    "clutchesLost1v3": 232,
     "clutches1v4": 5,
     "clutchesLost1v4": 186,
     "clutches1v5": 1,
     "clutchesLost1v5": 101,
-    "scorePerRound": 200.31,
-    "damagePerRound": 134.193,
-    "damageDeltaPerRound": 7.894,
-    "kAST": 71.36,
-    "roundsWinPct": 51.14,
-    "plantsPerRound": 0.292,
-    "attackKDRatio": 1.06,
-    "attackRoundsWinPct": 51.118,
-    "attackDamagePerRound": 131.158,
-    "attackKAST": 71.207,
+    "scorePerRound": 200.308,
+    "damagePerRound": 134.172,
+    "damageDeltaPerRound": 7.86,
+    "kAST": 71.353,
+    "roundsWinPct": 51.108,
+    "plantsPerRound": 0.291,
+    "attackKDRatio": 1.058,
+    "attackRoundsWinPct": 51.043,
+    "attackDamagePerRound": 131.034,
+    "attackKAST": 71.188,
     "attackFirstBloodsPerRound": 0.051,
     "attackFirstDeathsPerRound": 0.048,
-    "defenseKDRatio": 1.085,
-    "defenseRoundsWinPct": 51.202,
-    "defenseDamagePerRound": 137.284,
-    "defenseKAST": 71.502,
-    "defenseFirstBloodsPerRound": 0.071,
+    "defenseKDRatio": 1.086,
+    "defenseRoundsWinPct": 51.217,
+    "defenseDamagePerRound": 137.393,
+    "defenseKAST": 71.506,
+    "defenseFirstBloodsPerRound": 0.072,
     "defenseFirstDeathsPerRound": 0.055,
-    "matchesWinPct": 53.101,
+    "matchesWinPct": 52.896,
     "mostKillsInMatch": 34,
     "killsPerRound": 0.716,
     "deathsPerRound": 0.668,
     "assistsPerRound": 0.306,
-    "kDRatio": 1.072,
+    "kDRatio": 1.071,
     "kDARatio": 1.529,
-    "headshotsPercentage": 31.458,
+    "headshotsPercentage": 31.53,
     "firstBloodsPerRound": 0.061,
     "firstDeathsPerRound": 0.051,
-    "esr": 0.542
+    "esr": 0.543
    },
    "agentCount": 17,
    "agents": [
@@ -800,8 +800,8 @@
     },
     {
      "n": "Initiator",
-     "m": 77,
-     "wr": 48.1,
+     "m": 78,
+     "wr": 47.4,
      "kd": 1.02
     },
     {
@@ -826,9 +826,9 @@
     },
     {
      "n": "Lotus",
-     "wr": 62.5,
+     "wr": 61,
      "w": 25,
-     "l": 13
+     "l": 14
     },
     {
      "n": "Haven",
@@ -867,24 +867,38 @@
      "h": 42,
      "b": 55,
      "l": 3,
-     "k": 1851
+     "k": 1859
     },
     {
      "n": "Phantom",
      "h": 37,
      "b": 60,
      "l": 3,
-     "k": 952
+     "k": 954
     },
     {
      "n": "Classic",
      "h": 43,
      "b": 56,
      "l": 1,
-     "k": 277
+     "k": 278
     }
    ],
    "recent": [
+    [
+     "Lotus",
+     10,
+     13,
+     "4th",
+     15,
+     16,
+     6,
+     0,
+     55,
+     200,
+     -19,
+     "Breach"
+    ],
     [
      "Summit",
      11,
@@ -1150,20 +1164,6 @@
      278,
      -16,
      "Sova"
-    ],
-    [
-     "Lotus",
-     11,
-     13,
-     "4th",
-     23,
-     16,
-     8,
-     13,
-     34,
-     265,
-     -17,
-     "Miks"
     ]
    ],
    "history": [
@@ -1305,15 +1305,15 @@
     [
      "V26: A6",
      "Platinum 3",
-     53.1
+     52.9
     ]
    ],
    "rr": {
     "w": 16.7,
     "l": 20.5,
     "nw": 83,
-    "nl": 70,
-    "now": 53
+    "nl": 71,
+    "now": 34
    }
   },
   "sd": {
