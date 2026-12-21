@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T00:31:56+00:00",
+ "updatedAt": "2026-12-21T01:31:49+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-19",
@@ -43,29 +43,29 @@
    "peak": "Diamond 3",
    "peakAct": "V26: ACT VI",
    "level": 399,
-   "playtime": 153,
+   "playtime": 154,
    "s": {
-    "matchesPlayed": 262,
+    "matchesPlayed": 263,
     "matchesWon": 141,
-    "matchesLost": 114,
+    "matchesLost": 115,
     "matchesTied": 7,
     "mVPs": 40,
-    "roundsPlayed": 5547,
-    "kills": 4274,
-    "deaths": 3745,
-    "assists": 1524,
-    "dealtHeadshots": 2813,
-    "dealtBodyshots": 9602,
-    "dealtLegshots": 619,
-    "firstBloods": 512,
-    "firstDeaths": 413,
-    "survived": 1819,
-    "traded": 426,
-    "tradesAvenger": 437,
+    "roundsPlayed": 5571,
+    "kills": 4290,
+    "deaths": 3764,
+    "assists": 1529,
+    "dealtHeadshots": 2827,
+    "dealtBodyshots": 9638,
+    "dealtLegshots": 623,
+    "firstBloods": 514,
+    "firstDeaths": 415,
+    "survived": 1824,
+    "traded": 429,
+    "tradesAvenger": 439,
     "flawless": 211,
     "aces": 5,
     "clutches": 153,
-    "clutchesLost": 688,
+    "clutchesLost": 690,
     "kills3K": 255,
     "kills4K": 62,
     "kills5K": 6,
@@ -76,38 +76,38 @@
     "clutches1v3": 19,
     "clutchesLost1v3": 193,
     "clutches1v4": 4,
-    "clutchesLost1v4": 212,
+    "clutchesLost1v4": 213,
     "clutches1v5": 0,
-    "clutchesLost1v5": 101,
-    "scorePerRound": 221.561,
-    "damagePerRound": 146.571,
-    "damageDeltaPerRound": 16.888,
-    "kAST": 71.332,
-    "roundsWinPct": 51.199,
-    "plantsPerRound": 0.235,
-    "attackKDRatio": 1.081,
-    "attackRoundsWinPct": 51.276,
-    "attackDamagePerRound": 139.538,
-    "attackKAST": 70.259,
+    "clutchesLost1v5": 102,
+    "scorePerRound": 221.452,
+    "damagePerRound": 146.476,
+    "damageDeltaPerRound": 16.736,
+    "kAST": 71.312,
+    "roundsWinPct": 51.176,
+    "plantsPerRound": 0.234,
+    "attackKDRatio": 1.078,
+    "attackRoundsWinPct": 51.2,
+    "attackDamagePerRound": 139.312,
+    "attackKAST": 70.21,
     "attackFirstBloodsPerRound": 0.074,
     "attackFirstDeathsPerRound": 0.075,
-    "defenseKDRatio": 1.208,
-    "defenseRoundsWinPct": 51.115,
-    "defenseDamagePerRound": 154.128,
-    "defenseKAST": 72.444,
+    "defenseKDRatio": 1.209,
+    "defenseRoundsWinPct": 51.147,
+    "defenseDamagePerRound": 154.161,
+    "defenseKAST": 72.455,
     "defenseFirstBloodsPerRound": 0.111,
     "defenseFirstDeathsPerRound": 0.074,
-    "matchesWinPct": 53.817,
+    "matchesWinPct": 53.612,
     "mostKillsInMatch": 33,
-    "killsPerRound": 0.771,
-    "deathsPerRound": 0.675,
-    "assistsPerRound": 0.275,
-    "kDRatio": 1.141,
-    "kDARatio": 1.548,
-    "headshotsPercentage": 21.582,
+    "killsPerRound": 0.77,
+    "deathsPerRound": 0.676,
+    "assistsPerRound": 0.274,
+    "kDRatio": 1.14,
+    "kDARatio": 1.546,
+    "headshotsPercentage": 21.6,
     "firstBloodsPerRound": 0.092,
     "firstDeathsPerRound": 0.074,
-    "esr": 0.554
+    "esr": 0.553
    },
    "agentCount": 22,
    "agents": [
@@ -145,11 +145,11 @@
      "n": "Neon",
      "r": "Duelist",
      "c": "#2952A5",
-     "m": 18,
-     "wr": 50,
-     "kd": 1.19,
-     "adr": 154,
-     "acs": 242.3
+     "m": 19,
+     "wr": 47.4,
+     "kd": 1.17,
+     "adr": 152.3,
+     "acs": 239.8
     },
     {
      "n": "Hush",
@@ -181,9 +181,9 @@
     },
     {
      "n": "Duelist",
-     "m": 73,
-     "wr": 49.3,
-     "kd": 1.11
+     "m": 74,
+     "wr": 48.6,
+     "kd": 1.1
     },
     {
      "n": "Sentinel",
@@ -219,9 +219,9 @@
     },
     {
      "n": "Sunset",
-     "wr": 56.8,
+     "wr": 55.3,
      "w": 21,
-     "l": 16
+     "l": 17
     },
     {
      "n": "Summit",
@@ -248,14 +248,14 @@
      "h": 32,
      "b": 65,
      "l": 3,
-     "k": 1844
+     "k": 1853
     },
     {
      "n": "Phantom",
      "h": 28,
      "b": 68,
      "l": 4,
-     "k": 666
+     "k": 667
     },
     {
      "n": "Bulldog",
@@ -266,6 +266,20 @@
     }
    ],
    "recent": [
+    [
+     "Sunset",
+     11,
+     13,
+     "6th",
+     16,
+     19,
+     5,
+     -18,
+     26,
+     196,
+     -22,
+     "Neon"
+    ],
     [
      "Corrode",
      6,
@@ -531,20 +545,6 @@
      140,
      15,
      "Omen"
-    ],
-    [
-     "Abyss",
-     10,
-     13,
-     "3rd",
-     25,
-     17,
-     6,
-     -7,
-     35,
-     305,
-     -17,
-     "Phoenix"
     ]
    ],
    "history": [
@@ -646,14 +646,14 @@
     [
      "V26: A6",
      "Diamond 1",
-     53.8
+     53.6
     ]
    ],
    "rr": {
     "w": 15.5,
     "l": 22,
     "nw": 86,
-    "nl": 72,
+    "nl": 73,
     "now": 0
    }
   },
