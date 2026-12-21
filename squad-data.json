@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T00:02:05+00:00",
+ "updatedAt": "2026-12-21T00:31:56+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-19",
@@ -45,66 +45,66 @@
    "level": 399,
    "playtime": 153,
    "s": {
-    "matchesPlayed": 261,
+    "matchesPlayed": 262,
     "matchesWon": 141,
-    "matchesLost": 113,
+    "matchesLost": 114,
     "matchesTied": 7,
     "mVPs": 40,
-    "roundsPlayed": 5528,
-    "kills": 4260,
-    "deaths": 3729,
-    "assists": 1521,
-    "dealtHeadshots": 2802,
-    "dealtBodyshots": 9569,
+    "roundsPlayed": 5547,
+    "kills": 4274,
+    "deaths": 3745,
+    "assists": 1524,
+    "dealtHeadshots": 2813,
+    "dealtBodyshots": 9602,
     "dealtLegshots": 619,
-    "firstBloods": 510,
-    "firstDeaths": 411,
-    "survived": 1816,
-    "traded": 424,
-    "tradesAvenger": 436,
-    "flawless": 210,
+    "firstBloods": 512,
+    "firstDeaths": 413,
+    "survived": 1819,
+    "traded": 426,
+    "tradesAvenger": 437,
+    "flawless": 211,
     "aces": 5,
     "clutches": 153,
-    "clutchesLost": 684,
-    "kills3K": 254,
+    "clutchesLost": 688,
+    "kills3K": 255,
     "kills4K": 62,
     "kills5K": 6,
     "clutches1v1": 92,
     "clutchesLost1v1": 42,
     "clutches1v2": 36,
-    "clutchesLost1v2": 139,
+    "clutchesLost1v2": 140,
     "clutches1v3": 19,
-    "clutchesLost1v3": 192,
+    "clutchesLost1v3": 193,
     "clutches1v4": 4,
-    "clutchesLost1v4": 210,
+    "clutchesLost1v4": 212,
     "clutches1v5": 0,
     "clutchesLost1v5": 101,
-    "scorePerRound": 221.6,
-    "damagePerRound": 146.61,
-    "damageDeltaPerRound": 17,
-    "kAST": 71.36,
-    "roundsWinPct": 51.267,
+    "scorePerRound": 221.561,
+    "damagePerRound": 146.571,
+    "damageDeltaPerRound": 16.888,
+    "kAST": 71.332,
+    "roundsWinPct": 51.199,
     "plantsPerRound": 0.235,
-    "attackKDRatio": 1.082,
-    "attackRoundsWinPct": 51.392,
-    "attackDamagePerRound": 139.583,
-    "attackKAST": 70.293,
+    "attackKDRatio": 1.081,
+    "attackRoundsWinPct": 51.276,
+    "attackDamagePerRound": 139.538,
+    "attackKAST": 70.259,
     "attackFirstBloodsPerRound": 0.074,
     "attackFirstDeathsPerRound": 0.075,
     "defenseKDRatio": 1.208,
-    "defenseRoundsWinPct": 51.151,
-    "defenseDamagePerRound": 154.164,
-    "defenseKAST": 72.464,
+    "defenseRoundsWinPct": 51.115,
+    "defenseDamagePerRound": 154.128,
+    "defenseKAST": 72.444,
     "defenseFirstBloodsPerRound": 0.111,
-    "defenseFirstDeathsPerRound": 0.073,
-    "matchesWinPct": 54.023,
+    "defenseFirstDeathsPerRound": 0.074,
+    "matchesWinPct": 53.817,
     "mostKillsInMatch": 33,
     "killsPerRound": 0.771,
     "deathsPerRound": 0.675,
     "assistsPerRound": 0.275,
-    "kDRatio": 1.142,
-    "kDARatio": 1.55,
-    "headshotsPercentage": 21.57,
+    "kDRatio": 1.141,
+    "kDARatio": 1.548,
+    "headshotsPercentage": 21.582,
     "firstBloodsPerRound": 0.092,
     "firstDeathsPerRound": 0.074,
     "esr": 0.554
@@ -175,8 +175,8 @@
    "roles": [
     {
      "n": "Initiator",
-     "m": 122,
-     "wr": 57.4,
+     "m": 123,
+     "wr": 56.9,
      "kd": 1.16
     },
     {
@@ -237,9 +237,9 @@
     },
     {
      "n": "Corrode",
-     "wr": 41.7,
+     "wr": 40.5,
      "w": 15,
-     "l": 20
+     "l": 21
     }
    ],
    "weapons": [
@@ -248,7 +248,7 @@
      "h": 32,
      "b": 65,
      "l": 3,
-     "k": 1838
+     "k": 1844
     },
     {
      "n": "Phantom",
@@ -262,10 +262,24 @@
      "h": 25,
      "b": 70,
      "l": 4,
-     "k": 403
+     "k": 406
     }
    ],
    "recent": [
+    [
+     "Corrode",
+     6,
+     13,
+     "6th",
+     14,
+     16,
+     3,
+     -16,
+     25,
+     210,
+     -22,
+     "KAY/O"
+    ],
     [
      "Corrode",
      8,
@@ -531,20 +545,6 @@
      305,
      -17,
      "Phoenix"
-    ],
-    [
-     "Bind",
-     13,
-     10,
-     "6th",
-     18,
-     16,
-     14,
-     -6,
-     35,
-     200,
-     16,
-     "Omen"
     ]
    ],
    "history": [
@@ -646,15 +646,15 @@
     [
      "V26: A6",
      "Diamond 1",
-     54
+     53.8
     ]
    ],
    "rr": {
     "w": 15.5,
     "l": 22,
     "nw": 86,
-    "nl": 71,
-    "now": 4
+    "nl": 72,
+    "now": 0
    }
   },
   "mt": {
