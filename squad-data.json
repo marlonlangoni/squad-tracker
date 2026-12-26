@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T02:31:57+00:00",
+ "updatedAt": "2026-12-26T02:01:43+00:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
  "readsAt": "2026-12-19",
@@ -43,70 +43,70 @@
    "peak": "Diamond 3",
    "peakAct": "V26: ACT VI",
    "level": 399,
-   "playtime": 155,
+   "playtime": 156,
    "s": {
-    "matchesPlayed": 265,
+    "matchesPlayed": 266,
     "matchesWon": 141,
-    "matchesLost": 117,
+    "matchesLost": 118,
     "matchesTied": 7,
     "mVPs": 40,
-    "roundsPlayed": 5613,
-    "kills": 4311,
-    "deaths": 3788,
-    "assists": 1536,
-    "dealtHeadshots": 2841,
-    "dealtBodyshots": 9713,
-    "dealtLegshots": 628,
-    "firstBloods": 518,
-    "firstDeaths": 418,
-    "survived": 1842,
-    "traded": 430,
-    "tradesAvenger": 440,
+    "roundsPlayed": 5635,
+    "kills": 4327,
+    "deaths": 3802,
+    "assists": 1541,
+    "dealtHeadshots": 2850,
+    "dealtBodyshots": 9740,
+    "dealtLegshots": 630,
+    "firstBloods": 520,
+    "firstDeaths": 420,
+    "survived": 1850,
+    "traded": 431,
+    "tradesAvenger": 444,
     "flawless": 215,
     "aces": 5,
     "clutches": 154,
-    "clutchesLost": 701,
-    "kills3K": 256,
+    "clutchesLost": 705,
+    "kills3K": 258,
     "kills4K": 62,
     "kills5K": 6,
     "clutches1v1": 93,
-    "clutchesLost1v1": 43,
+    "clutchesLost1v1": 44,
     "clutches1v2": 36,
     "clutchesLost1v2": 143,
     "clutches1v3": 19,
-    "clutchesLost1v3": 197,
+    "clutchesLost1v3": 198,
     "clutches1v4": 4,
     "clutchesLost1v4": 216,
     "clutches1v5": 0,
-    "clutchesLost1v5": 102,
-    "scorePerRound": 220.936,
-    "damagePerRound": 146.14,
-    "damageDeltaPerRound": 16.664,
-    "kAST": 71.313,
-    "roundsWinPct": 51.078,
+    "clutchesLost1v5": 104,
+    "scorePerRound": 220.876,
+    "damagePerRound": 146.108,
+    "damageDeltaPerRound": 16.723,
+    "kAST": 71.265,
+    "roundsWinPct": 51.039,
     "plantsPerRound": 0.232,
-    "attackKDRatio": 1.074,
-    "attackRoundsWinPct": 51.096,
-    "attackDamagePerRound": 138.772,
-    "attackKAST": 70.255,
+    "attackKDRatio": 1.073,
+    "attackRoundsWinPct": 51.051,
+    "attackDamagePerRound": 138.596,
+    "attackKAST": 70.217,
     "attackFirstBloodsPerRound": 0.073,
     "attackFirstDeathsPerRound": 0.075,
-    "defenseKDRatio": 1.207,
-    "defenseRoundsWinPct": 51.034,
-    "defenseDamagePerRound": 154.004,
-    "defenseKAST": 72.408,
+    "defenseKDRatio": 1.209,
+    "defenseRoundsWinPct": 50.996,
+    "defenseDamagePerRound": 154.098,
+    "defenseKAST": 72.354,
     "defenseFirstBloodsPerRound": 0.111,
-    "defenseFirstDeathsPerRound": 0.073,
-    "matchesWinPct": 53.208,
+    "defenseFirstDeathsPerRound": 0.074,
+    "matchesWinPct": 53.008,
     "mostKillsInMatch": 33,
     "killsPerRound": 0.768,
     "deathsPerRound": 0.675,
-    "assistsPerRound": 0.274,
+    "assistsPerRound": 0.273,
     "kDRatio": 1.138,
-    "kDARatio": 1.544,
-    "headshotsPercentage": 21.552,
+    "kDARatio": 1.543,
+    "headshotsPercentage": 21.558,
     "firstBloodsPerRound": 0.092,
-    "firstDeathsPerRound": 0.074,
+    "firstDeathsPerRound": 0.075,
     "esr": 0.553
    },
    "agentCount": 22,
@@ -115,11 +115,11 @@
      "n": "Sova",
      "r": "Initiator",
      "c": "#2688FF",
-     "m": 112,
-     "wr": 59,
+     "m": 113,
+     "wr": 58.4,
      "kd": 1.2,
-     "adr": 144.4,
-     "acs": 216.4
+     "adr": 144.3,
+     "acs": 216.3
     },
     {
      "n": "Phoenix",
@@ -175,8 +175,8 @@
    "roles": [
     {
      "n": "Initiator",
-     "m": 123,
-     "wr": 56.9,
+     "m": 124,
+     "wr": 56.4,
      "kd": 1.16
     },
     {
@@ -231,9 +231,9 @@
     },
     {
      "n": "Abyss",
-     "wr": 41.7,
+     "wr": 40.5,
      "w": 15,
-     "l": 20
+     "l": 21
     },
     {
      "n": "Corrode",
@@ -248,7 +248,7 @@
      "h": 32,
      "b": 65,
      "l": 3,
-     "k": 1855
+     "k": 1868
     },
     {
      "n": "Phantom",
@@ -266,6 +266,20 @@
     }
    ],
    "recent": [
+    [
+     "Abyss",
+     9,
+     13,
+     "5th",
+     16,
+     14,
+     5,
+     32,
+     24,
+     206,
+     -21,
+     "Sova"
+    ],
     [
      "Abyss",
      8,
@@ -531,20 +545,6 @@
      287,
      -21,
      "Neon"
-    ],
-    [
-     "Bind",
-     13,
-     7,
-     "3rd",
-     18,
-     13,
-     7,
-     25,
-     29,
-     244,
-     17,
-     "Hush"
     ]
    ],
    "history": [
@@ -646,22 +646,22 @@
     [
      "V26: A6",
      "Platinum 3",
-     53.2
+     53
     ]
    ],
    "rr": {
     "w": 15.5,
     "l": 22,
     "nw": 86,
-    "nl": 75,
-    "now": 77
+    "nl": 76,
+    "now": 56
    }
   },
   "mt": {
    "rank": "Platinum 3",
    "peak": "Diamond 2",
    "peakAct": "V25: ACT VI",
-   "level": 406,
+   "level": 407,
    "playtime": 153,
    "s": {
     "matchesPlayed": 261,
