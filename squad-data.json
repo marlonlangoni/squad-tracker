@@ -1,16 +1,16 @@
 {
- "updatedAt": "2026-12-29T03:31:38+00:00",
+ "updatedAt": "2026-12-29T20:42:57-03:00",
  "act": "V26: A6",
  "seasonId": "d816f426-48ea-f052-117f-9697a155b319",
- "readsAt": "2026-12-28",
+ "readsAt": "2026-12-29",
  "reads": {
   "l4": {
    "role": "Iniciador e motor do time",
-   "text": "Caiu para Platina 3 depois de uma sequência ruim: das 27 partidas novas venceu 10 e perdeu 17, e o ato está em 281 partidas e 53,4% de vitória. Mesmo assim segue com o melhor K/D do trio (1,14, top 21%), o maior saldo de dano (+17 por round, top 20%) e o maior Tracker Score (703). Já são 161 clutches e 42 MVPs, com dois MVPs nas últimas 20 (30 abates na Bind e 26 na Lotus). Sova continua sendo a casa dele: 113 partidas e 58% de vitória. Como iniciador vence 56%, contra 49% de duelista. O que melhorar: o headshot de 21,8% (top 46%), 10 pontos abaixo do Henrique, o Phoenix (39% de vitória em 31 partidas) e a Abyss, pior mapa dele (16V-23D). Nas últimas 10 fechou em 6V-4D, sinal de que a queda está parando."
+   "text": "Segue em Platina 3, mas com só 13 de RR: nas quatro partidas novas foram 3 derrotas e 1 empate, e mais uma derrota pode derrubar o elo. O ato está em 285 partidas e 52,6% de vitória. Continua com o melhor K/D do trio (1,13, top 22%), o maior saldo de dano (+16 por round, top 21%) e o maior Tracker Score (688). Já são 161 clutches e 42 MVPs, dois deles nas últimas 20 (30 abates na Bind e 26 na Lotus). Sova é a casa dele: 114 partidas e 58% de vitória. Como iniciador vence 56%, contra 48% de duelista. O que melhorar: o headshot de 21,8% (top 46%), 10 pontos abaixo do Henrique, o Phoenix (39% de vitória em 31 partidas) e a Abyss, pior mapa dele (16V-24D). Nas últimas 10 ficou em 4V-5D e 1 empate."
   },
   "mt": {
    "role": "Controlador e a mira do trio",
-   "text": "Caiu para Platina 3: das 23 partidas novas venceu 9 e perdeu 14, e o ato está em 276 partidas e 52,9% de vitória. Segue com o melhor headshot do trio (32%, top 9%) e é quem menos morre na abertura (5,1% dos rounds): joga disciplinado e quase não entrega round. Controlador é a função dele, com 115 partidas e 56% de vitória, e Miks (54 partidas, 57%) como principal. Onde mais rende é com Gekko (58% de vitória, K/D 1,17) e Omen (K/D 1,27, ACS 235). O ponto fraco continua sendo o impacto: ACS 200 (top 72%) e ADR 134 (top 67%), e nas últimas 20 teve quatro partidas abaixo de 100 de ACS. Nas últimas 10 ficou em 6V-4D, e Abyss (17V-24D) segue sendo o pior mapa dele."
+   "text": "Caiu para Platina 2, com 77 de RR: nas quatro partidas novas foram 3 derrotas e 1 empate, e duas vitórias já devem bastar para voltar à Platina 3. O ato está em 280 partidas e 52,1% de vitória. Segue com o melhor headshot do trio (32%, top 9%) e é quem menos morre na abertura (5,1% dos rounds): joga disciplinado e quase não entrega round. Controlador é a função dele, com 116 partidas e 55% de vitória, e Miks (54 partidas, 57%) como principal. Onde mais rende é com Omen (60% de vitória, K/D 1,27, ACS 235) e Gekko (58%, K/D 1,17). O ponto fraco continua sendo o impacto: ACS 199 (top 72%) e ADR 134 (top 67%). Sova não está rendendo (42% de vitória em 31 partidas), e Abyss (17V-25D) segue sendo o pior mapa. Nas últimas 10 ficou em 4V-5D e 1 empate."
   },
   "sd": {
    "role": "Duelista de entrada",
@@ -25,7 +25,7 @@
     "m": 255,
     "kd": 1.06,
     "place": 5.5,
-    "wr": 54
+    "wr": 54.3
    },
    {
     "nick": "Snoop Dogglas",
@@ -43,71 +43,103 @@
    "peak": "Diamond 3",
    "peakAct": "V26: ACT VI",
    "level": 402,
-   "playtime": 166,
+   "playtime": 167,
    "s": {
     "matchesPlayed": 285,
-    "matchesWon": 150,
+    "matchesWon": [
+     150,
+     98
+    ],
     "matchesLost": 127,
     "matchesTied": 8,
+    "matchesWinPct": [
+     52.632,
+     65
+    ],
     "mVPs": 42,
     "roundsPlayed": 6041,
-    "kills": 4640,
+    "roundsWinPct": [
+     50.935,
+     65
+    ],
+    "scorePerRound": [
+     221.249,
+     61
+    ],
+    "kills": [
+     4640,
+     98
+    ],
     "deaths": 4105,
     "assists": 1653,
+    "killsPerRound": 0.768,
+    "deathsPerRound": 0.68,
+    "assistsPerRound": 0.274,
+    "kDRatio": [
+     1.13,
+     78
+    ],
+    "kDARatio": 1.332,
+    "damagePerRound": [
+     146.338,
+     62
+    ],
+    "damageDeltaPerRound": [
+     16.053,
+     79
+    ],
+    "headshotsPercentage": [
+     21.802,
+     54
+    ],
     "dealtHeadshots": 3093,
     "dealtBodyshots": 10438,
     "dealtLegshots": 656,
     "firstBloods": 580,
     "firstDeaths": 469,
-    "survived": 1943,
-    "traded": 461,
+    "firstBloodsPerRound": 0.096,
+    "firstDeathsPerRound": 0.078,
+    "survived": 1944,
+    "traded": 460,
     "tradesAvenger": 475,
+    "kAST": [
+     70.88,
+     69
+    ],
+    "mostKillsInMatch": 33,
     "flawless": 235,
+    "thrifty": 76,
     "aces": 5,
     "clutches": 161,
-    "clutchesLost": 753,
+    "clutchesLost": 752,
+    "clutches1v1": 97,
+    "clutches1v2": 39,
+    "clutches1v3": 19,
+    "clutches1v4": 4,
+    "clutches1v5": 0,
+    "clutchesLost1v1": 45,
+    "clutchesLost1v2": 146,
+    "clutchesLost1v3": 218,
+    "clutchesLost1v4": 230,
+    "clutchesLost1v5": 113,
     "kills3K": 279,
     "kills4K": 64,
     "kills5K": 6,
-    "clutches1v1": 97,
-    "clutchesLost1v1": 45,
-    "clutches1v2": 39,
-    "clutchesLost1v2": 147,
-    "clutches1v3": 19,
-    "clutchesLost1v3": 218,
-    "clutches1v4": 4,
-    "clutchesLost1v4": 230,
-    "clutches1v5": 0,
-    "clutchesLost1v5": 113,
-    "scorePerRound": 221.25,
-    "damagePerRound": 146.342,
-    "damageDeltaPerRound": 16.058,
-    "kAST": 70.885,
-    "roundsWinPct": 50.935,
-    "plantsPerRound": 0.224,
-    "attackKDRatio": 1.074,
-    "attackRoundsWinPct": 51.095,
-    "attackDamagePerRound": 139.848,
-    "attackKAST": 69.979,
-    "attackFirstBloodsPerRound": 0.079,
+    "esr": 0.553,
+    "plantsPerRound": 0.225,
+    "attackKDRatio": 1.073,
+    "attackRoundsWinPct": 51.077,
+    "attackDamagePerRound": 139.506,
+    "attackKAST": 69.97,
+    "attackFirstBloodsPerRound": 0.078,
     "attackFirstDeathsPerRound": 0.076,
-    "defenseKDRatio": 1.192,
-    "defenseRoundsWinPct": 50.787,
-    "defenseDamagePerRound": 153.343,
-    "defenseKAST": 71.803,
+    "defenseKDRatio": 1.191,
+    "defenseRoundsWinPct": 50.789,
+    "defenseDamagePerRound": 153.369,
+    "defenseKAST": 71.82,
     "defenseFirstBloodsPerRound": 0.114,
     "defenseFirstDeathsPerRound": 0.079,
-    "matchesWinPct": 52.632,
-    "mostKillsInMatch": 33,
-    "killsPerRound": 0.768,
-    "deathsPerRound": 0.68,
-    "assistsPerRound": 0.274,
-    "kDRatio": 1.13,
-    "kDARatio": 1.533,
-    "headshotsPercentage": 21.802,
-    "firstBloodsPerRound": 0.096,
-    "firstDeathsPerRound": 0.078,
-    "esr": 0.553
+    "trnPerformanceScore": 688
    },
    "agentCount": 23,
    "agents": [
@@ -118,7 +150,7 @@
      "m": 114,
      "wr": 57.9,
      "kd": 1.19,
-     "adr": 143.9,
+     "adr": 144,
      "acs": 215.9
     },
     {
@@ -127,7 +159,7 @@
      "c": "#8980EB",
      "m": 32,
      "wr": 53.1,
-     "kd": 1.17,
+     "kd": 1.16,
      "adr": 148.9,
      "acs": 228.8
     },
@@ -147,9 +179,9 @@
      "c": "#2952A5",
      "m": 21,
      "wr": 42.9,
-     "kd": 1.11,
-     "adr": 150.5,
-     "acs": 237.3
+     "kd": 1.1,
+     "adr": 150.1,
+     "acs": 236.9
     },
     {
      "n": "Chamber",
@@ -162,14 +194,14 @@
      "acs": 235
     },
     {
-     "n": "Raze",
+     "n": "Hush",
      "r": "Duelist",
-     "c": "#FF5589",
-     "m": 14,
-     "wr": 64.3,
-     "kd": 1.08,
-     "adr": 153.4,
-     "acs": 228.3
+     "c": "#f47ac7",
+     "m": 15,
+     "wr": 53.3,
+     "kd": 1.07,
+     "adr": 142.9,
+     "acs": 217.9
     }
    ],
    "roles": [
@@ -180,16 +212,16 @@
      "kd": 1.16
     },
     {
-     "n": "Duelist",
-     "m": 83,
-     "wr": 48.2,
-     "kd": 1.09
-    },
-    {
      "n": "Sentinel",
      "m": 42,
      "wr": 50,
      "kd": 1.13
+    },
+    {
+     "n": "Duelist",
+     "m": 83,
+     "wr": 48.2,
+     "kd": 1.09
     },
     {
      "n": "Controller",
@@ -270,15 +302,13 @@
      "Abyss",
      4,
      13,
-     "7th",
+     "8th",
      8,
      16,
      2,
-     -58,
+     -60,
      20,
-     157,
-     -25,
-     "Sova"
+     157
     ],
     [
      "Sunset",
@@ -290,9 +320,7 @@
      8,
      -12,
      24,
-     208,
-     -20,
-     "Omen"
+     208
     ],
     [
      "Sunset",
@@ -304,9 +332,7 @@
      4,
      -81,
      13,
-     152,
-     -22,
-     "Neon"
+     152
     ],
     [
      "Haven",
@@ -318,23 +344,19 @@
      5,
      -7,
      28,
-     200,
-     0,
-     "Hush"
+     200
     ],
     [
      "Lotus",
      10,
      4,
-     "7th",
+     "5th",
      6,
      10,
      7,
-     -22,
+     -27,
      6,
-     119,
-     17,
-     "Raze"
+     144
     ],
     [
      "Corrode",
@@ -344,11 +366,9 @@
      9,
      9,
      2,
-     -28,
+     -36,
      33,
-     125,
-     15,
-     "Omen"
+     160
     ],
     [
      "Abyss",
@@ -358,53 +378,45 @@
      17,
      10,
      4,
-     54,
+     55,
      35,
-     261,
-     19,
-     "Omen"
+     261
     ],
     [
      "Sunset",
      13,
      7,
-     "5th",
+     "4th",
      16,
      11,
      3,
      39,
      36,
-     222,
-     16,
-     "Yoru"
+     222
     ],
     [
      "Sunset",
      7,
      13,
-     "2nd",
+     "4th",
      16,
      19,
      6,
      29,
      22,
-     281,
-     -20,
-     "Neon"
+     281
     ],
     [
      "Bind",
      8,
      13,
-     "7th",
+     "6th",
      12,
      15,
      5,
      -19,
      13,
-     186,
-     -20,
-     "Chamber"
+     186
     ],
     [
      "Bind",
@@ -416,9 +428,7 @@
      3,
      73,
      29,
-     329,
-     -21,
-     "Hush"
+     329
     ],
     [
      "Corrode",
@@ -430,37 +440,31 @@
      16,
      15,
      50,
-     246,
-     23,
-     "Omen"
+     246
     ],
     [
      "Haven",
      13,
      11,
-     "5th",
+     "9th",
      15,
      19,
      11,
-     -22,
+     -21,
      22,
-     200,
-     13,
-     "Phoenix"
+     200
     ],
     [
      "Abyss",
      8,
      13,
-     "5th",
+     "6th",
      17,
      17,
      7,
      -10,
      16,
-     222,
-     -20,
-     "Omen"
+     222
     ],
     [
      "Abyss",
@@ -472,9 +476,7 @@
      5,
      -55,
      26,
-     188,
-     -22,
-     "Chamber"
+     188
     ],
     [
      "Haven",
@@ -486,9 +488,7 @@
      4,
      44,
      25,
-     263,
-     14,
-     "Phoenix"
+     263
     ],
     [
      "Lotus",
@@ -500,9 +500,7 @@
      2,
      84,
      31,
-     325,
-     15,
-     "Chamber"
+     325
     ],
     [
      "Sunset",
@@ -514,9 +512,7 @@
      7,
      54,
      28,
-     250,
-     -20,
-     "Omen"
+     250
     ],
     [
      "Corrode",
@@ -528,23 +524,19 @@
      11,
      27,
      20,
-     235,
-     15,
-     "Omen"
+     235
     ],
     [
      "Abyss",
      9,
      13,
-     "5th",
+     "3rd",
      16,
      14,
      5,
      32,
      24,
-     206,
-     -21,
-     "Sova"
+     206
     ]
    ],
    "history": [
@@ -645,7 +637,7 @@
     ],
     [
      "V26: A6",
-     "Platinum 3",
+     "Diamond 3",
      52.6
     ]
    ],
@@ -665,68 +657,100 @@
    "playtime": 164,
    "s": {
     "matchesPlayed": 280,
-    "matchesWon": 146,
+    "matchesWon": [
+     146,
+     98
+    ],
     "matchesLost": 126,
     "matchesTied": 8,
+    "matchesWinPct": [
+     52.143,
+     63
+    ],
     "mVPs": 26,
     "roundsPlayed": 5952,
-    "kills": 4228,
+    "roundsWinPct": [
+     50.907,
+     65
+    ],
+    "scorePerRound": [
+     199.227,
+     28
+    ],
+    "kills": [
+     4228,
+     97
+    ],
     "deaths": 3979,
     "assists": 1797,
+    "killsPerRound": 0.71,
+    "deathsPerRound": 0.669,
+    "assistsPerRound": 0.302,
+    "kDRatio": [
+     1.063,
+     67
+    ],
+    "kDARatio": 1.288,
+    "damagePerRound": [
+     133.611,
+     33
+    ],
+    "damageDeltaPerRound": [
+     7.347,
+     65
+    ],
+    "headshotsPercentage": [
+     32.187,
+     91
+    ],
     "dealtHeadshots": 3632,
     "dealtBodyshots": 7272,
     "dealtLegshots": 380,
     "firstBloods": 358,
     "firstDeaths": 302,
-    "survived": 1990,
-    "traded": 447,
+    "firstBloodsPerRound": 0.06,
+    "firstDeathsPerRound": 0.051,
+    "survived": 1991,
+    "traded": 446,
     "tradesAvenger": 589,
+    "kAST": [
+     71.2,
+     72
+    ],
+    "mostKillsInMatch": 34,
     "flawless": 221,
+    "thrifty": 80,
     "aces": 7,
-    "clutches": 163,
-    "clutchesLost": 755,
+    "clutches": 162,
+    "clutchesLost": 756,
+    "clutches1v1": 90,
+    "clutches1v2": 48,
+    "clutches1v3": 16,
+    "clutches1v4": 5,
+    "clutches1v5": 1,
+    "clutchesLost1v1": 57,
+    "clutchesLost1v2": 142,
+    "clutchesLost1v3": 245,
+    "clutchesLost1v4": 204,
+    "clutchesLost1v5": 108,
     "kills3K": 224,
     "kills4K": 54,
     "kills5K": 9,
-    "clutches1v1": 90,
-    "clutchesLost1v1": 57,
-    "clutches1v2": 49,
-    "clutchesLost1v2": 141,
-    "clutches1v3": 16,
-    "clutchesLost1v3": 245,
-    "clutches1v4": 5,
-    "clutchesLost1v4": 204,
-    "clutches1v5": 1,
-    "clutchesLost1v5": 108,
-    "scorePerRound": 199.228,
-    "damagePerRound": 133.615,
-    "damageDeltaPerRound": 7.348,
-    "kAST": 71.222,
-    "roundsWinPct": 50.908,
-    "plantsPerRound": 0.303,
-    "attackKDRatio": 1.051,
-    "attackRoundsWinPct": 50.939,
-    "attackDamagePerRound": 130.395,
-    "attackKAST": 70.966,
+    "esr": 0.542,
+    "plantsPerRound": 0.305,
+    "attackKDRatio": 1.047,
+    "attackRoundsWinPct": 50.922,
+    "attackDamagePerRound": 130.36,
+    "attackKAST": 70.92,
     "attackFirstBloodsPerRound": 0.05,
     "attackFirstDeathsPerRound": 0.047,
-    "defenseKDRatio": 1.078,
-    "defenseRoundsWinPct": 50.89,
-    "defenseDamagePerRound": 137.009,
-    "defenseKAST": 71.506,
+    "defenseKDRatio": 1.079,
+    "defenseRoundsWinPct": 50.892,
+    "defenseDamagePerRound": 136.996,
+    "defenseKAST": 71.5,
     "defenseFirstBloodsPerRound": 0.071,
     "defenseFirstDeathsPerRound": 0.055,
-    "matchesWinPct": 52.143,
-    "mostKillsInMatch": 34,
-    "killsPerRound": 0.71,
-    "deathsPerRound": 0.669,
-    "assistsPerRound": 0.302,
-    "kDRatio": 1.063,
-    "kDARatio": 1.514,
-    "headshotsPercentage": 32.187,
-    "firstBloodsPerRound": 0.06,
-    "firstDeathsPerRound": 0.051,
-    "esr": 0.542
+    "trnPerformanceScore": 564
    },
    "agentCount": 19,
    "agents": [
@@ -767,8 +791,8 @@
      "m": 31,
      "wr": 41.9,
      "kd": 0.91,
-     "adr": 124.8,
-     "acs": 177.7
+     "adr": 124.7,
+     "acs": 177.5
     },
     {
      "n": "Gekko",
@@ -793,28 +817,28 @@
    ],
    "roles": [
     {
+     "n": "Initiator",
+     "m": 91,
+     "wr": 48.4,
+     "kd": 1
+    },
+    {
      "n": "Controller",
      "m": 116,
      "wr": 55.2,
      "kd": 1.11
     },
     {
-     "n": "Initiator",
-     "m": 91,
-     "wr": 48.3,
-     "kd": 1
-    },
-    {
-     "n": "Sentinel",
-     "m": 39,
-     "wr": 53.9,
-     "kd": 1.07
-    },
-    {
      "n": "Duelist",
      "m": 34,
      "wr": 50,
      "kd": 1.08
+    },
+    {
+     "n": "Sentinel",
+     "m": 39,
+     "wr": 53.8,
+     "kd": 1.06
     }
    ],
    "maps": [
@@ -872,14 +896,14 @@
     {
      "n": "Phantom",
      "h": 38,
-     "b": 60,
+     "b": 59,
      "l": 3,
      "k": 995
     },
     {
      "n": "Classic",
      "h": 44,
-     "b": 56,
+     "b": 55,
      "l": 1,
      "k": 291
     }
@@ -893,11 +917,9 @@
      12,
      16,
      2,
-     -21,
+     -19,
      37,
-     200,
-     -23,
-     "Clove"
+     200
     ],
     [
      "Sunset",
@@ -909,9 +931,7 @@
      2,
      -41,
      21,
-     135,
-     -22,
-     "Chamber"
+     135
     ],
     [
      "Sunset",
@@ -923,65 +943,55 @@
      4,
      -52,
      25,
-     117,
-     -25,
-     "Sova"
+     117
     ],
     [
      "Haven",
      14,
      14,
-     "7th",
+     "6th",
      18,
      21,
      10,
-     10,
+     9,
      48,
-     202,
-     0,
-     "Sova"
+     202
     ],
     [
      "Lotus",
      10,
      4,
-     "3rd",
+     "2nd",
      15,
      5,
      7,
-     87,
+     106,
      39,
-     247,
-     21,
-     "Fade"
+     300
     ],
     [
      "Corrode",
      9,
      5,
-     "9th",
+     "7th",
      6,
      9,
      6,
-     -22,
+     -28,
      58,
-     99,
-     13,
-     "Fade"
+     128
     ],
     [
      "Abyss",
      13,
      4,
-     "8th",
+     "5th",
      10,
      9,
      7,
      20,
      54,
-     175,
-     15,
-     "Sova"
+     175
     ],
     [
      "Sunset",
@@ -993,37 +1003,31 @@
      4,
      60,
      54,
-     250,
-     16,
-     "Clove"
+     250
     ],
     [
      "Sunset",
      7,
      13,
-     "8th",
+     "7th",
      11,
      16,
      4,
      -49,
      44,
-     159,
-     -25,
-     "Iso"
+     159
     ],
     [
      "Bind",
      8,
      13,
-     "9th",
+     "7th",
      12,
      13,
      4,
      -11,
      56,
-     166,
-     -22,
-     "Fade"
+     166
     ],
     [
      "Bind",
@@ -1033,11 +1037,9 @@
      27,
      14,
      3,
-     81,
-     29,
-     313,
-     -20,
-     "Raze"
+     80,
+     30,
+     313
     ],
     [
      "Corrode",
@@ -1049,23 +1051,19 @@
      13,
      -36,
      29,
-     110,
-     16,
-     "Fade"
+     110
     ],
     [
      "Haven",
      13,
      11,
-     "6th",
+     "5th",
      17,
      15,
      4,
-     29,
+     27,
      51,
-     194,
-     13,
-     "Sova"
+     194
     ],
     [
      "Abyss",
@@ -1075,53 +1073,45 @@
      4,
      17,
      8,
-     -65,
+     -66,
      19,
-     85,
-     -26,
-     "Sova"
+     85
     ],
     [
      "Abyss",
      8,
      13,
-     "3rd",
+     "2nd",
      22,
      11,
      7,
      54,
      41,
-     275,
-     -17,
-     "Sova"
+     275
     ],
     [
      "Haven",
      13,
      9,
-     "8th",
+     "7th",
      13,
      13,
      4,
      16,
      44,
-     164,
-     12,
-     "Sova"
+     164
     ],
     [
      "Lotus",
      13,
      10,
-     "3rd",
+     "5th",
      18,
      16,
      6,
-     26,
-     30,
-     235,
-     15,
-     "Raze"
+     25,
+     32,
+     235
     ],
     [
      "Sunset",
@@ -1133,9 +1123,7 @@
      7,
      -45,
      44,
-     150,
-     -23,
-     "Gekko"
+     150
     ],
     [
      "Corrode",
@@ -1147,23 +1135,19 @@
      4,
      39,
      58,
-     242,
-     16,
-     "Fade"
+     242
     ],
     [
      "Abyss",
      8,
      13,
-     "8th",
+     "9th",
      7,
      16,
      7,
      -43,
      52,
-     113,
-     -24,
-     "Astra"
+     113
     ]
    ],
    "history": [
@@ -1304,7 +1288,7 @@
     ],
     [
      "V26: A6",
-     "Platinum 2",
+     "Diamond 1",
      52.1
     ]
    ],
@@ -1326,7 +1310,7 @@
     "matchesPlayed": 185,
     "matchesWon": [
      104,
-     94
+     95
     ],
     "matchesLost": 74,
     "matchesTied": 7,
@@ -1346,7 +1330,7 @@
     ],
     "kills": [
      2333,
-     88
+     87
     ],
     "deaths": 3106,
     "assists": 1036,
@@ -1484,15 +1468,15 @@
    ],
    "roles": [
     {
-     "n": "Duelist",
-     "m": 144,
-     "wr": 56.3,
-     "kd": 0.75
-    },
-    {
      "n": "Sentinel",
      "m": 31,
      "wr": 54.8,
+     "kd": 0.75
+    },
+    {
+     "n": "Duelist",
+     "m": 144,
+     "wr": 56.3,
      "kd": 0.75
     },
     {
@@ -1580,29 +1564,25 @@
      "Bind",
      8,
      13,
-     "8th",
+     "10th",
      10,
      20,
      3,
      -43,
      22,
-     160,
-     -24,
-     "Raze"
+     160
     ],
     [
      "Lotus",
      5,
      13,
-     "4th",
+     "9th",
      10,
      16,
      1,
      -25,
      23,
-     183,
-     -22,
-     "Chamber"
+     183
     ],
     [
      "Bind",
@@ -1612,11 +1592,9 @@
      11,
      14,
      3,
-     -20,
-     8,
-     178,
-     14,
-     "Raze"
+     -21,
+     9,
+     178
     ],
     [
      "Lotus",
@@ -1628,23 +1606,19 @@
      1,
      -92,
      11,
-     109,
-     -24,
-     "Raze"
+     109
     ],
     [
      "Haven",
      13,
      8,
-     "9th",
+     "8th",
      11,
      15,
      3,
      -15,
      39,
-     135,
-     14,
-     "Chamber"
+     135
     ],
     [
      "Abyss",
@@ -1654,25 +1628,21 @@
      10,
      18,
      3,
-     -58,
+     -59,
      8,
-     135,
-     -21,
-     "Raze"
+     135
     ],
     [
      "Bind",
      13,
      10,
-     "8th",
+     "9th",
      10,
      19,
      6,
-     -38,
+     -41,
      7,
-     150,
-     14,
-     "Raze"
+     150
     ],
     [
      "Sunset",
@@ -1684,9 +1654,7 @@
      7,
      -34,
      17,
-     137,
-     18,
-     "Raze"
+     137
     ],
     [
      "Corrode",
@@ -1698,9 +1666,7 @@
      2,
      5,
      17,
-     186,
-     18,
-     "Vyse"
+     186
     ],
     [
      "Lotus",
@@ -1712,23 +1678,19 @@
      8,
      20,
      16,
-     197,
-     19,
-     "Raze"
+     197
     ],
     [
      "Haven",
      11,
      13,
-     "9th",
+     "10th",
      12,
      22,
      3,
      -53,
      11,
-     162,
-     -21,
-     "Raze"
+     162
     ],
     [
      "Lotus",
@@ -1738,11 +1700,9 @@
      10,
      18,
      4,
-     -57,
-     19,
-     136,
-     14,
-     "Raze"
+     -55,
+     20,
+     136
     ],
     [
      "Abyss",
@@ -1752,25 +1712,21 @@
      13,
      10,
      5,
-     12,
-     16,
-     220,
-     20,
-     "Raze"
+     10,
+     18,
+     220
     ],
     [
      "Summit",
      13,
      11,
-     "3rd",
+     "4th",
      20,
      19,
      7,
      20,
      20,
-     249,
-     19,
-     "Raze"
+     249
     ],
     [
      "Bind",
@@ -1780,81 +1736,69 @@
      5,
      19,
      7,
-     -68,
-     12,
-     103,
-     -20,
-     "Raze"
+     -66,
+     13,
+     103
     ],
     [
      "Corrode",
      13,
      11,
-     "6th",
+     "9th",
      15,
      20,
      6,
-     -27,
-     12,
-     202,
-     16,
-     "Raze"
+     -29,
+     13,
+     202
     ],
     [
      "Abyss",
      11,
      13,
-     "6th",
+     "10th",
      15,
      19,
      4,
      -25,
      16,
-     198,
-     -19,
-     "Jett"
+     198
     ],
     [
      "Lotus",
      14,
      12,
-     "8th",
+     "7th",
      17,
      24,
      6,
-     -54,
+     -55,
      15,
-     186,
-     13,
-     "Raze"
+     186
     ],
     [
      "Corrode",
      8,
      13,
-     "6th",
+     "8th",
      14,
      17,
      4,
      -5,
-     11,
-     223,
-     -16,
-     "Raze"
+     12,
+     223
     ],
     [
      "Abyss",
      13,
      5,
-     "9th",
+     "6th",
      10,
      10,
      2,
-     -26,
+     -28,
      16,
-     123,
-     17,
-     "Sova"
+     123
     ]
    ],
    "history": [
