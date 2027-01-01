@@ -1,7 +1,10 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { asset, rankPT, actLabel, ROLES_PT } from './data.js';
+import { daysSince } from './matches.js';
 import { CountUp, Corners, RankIcon } from './ui.jsx';
+import Idle, { canWarp } from './Idle.jsx';
+import Mood from './Mood.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 const SPRING = { stiffness: 220, damping: 22, mass: 0.6 };
@@ -32,7 +35,9 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
   const reset = () => { mx.set(0); my.set(0); onHover(null); };
 
   const d = p.d, ag = p.card || p.main;
-  const idle = asset.idle(ag.n);
+  const idle = asset.idle(ag.n), warp = !(idle && canIdle) && canWarp;
+  // Sequência atual: brasas a partir de 3 vitórias, gelo a partir de 3 derrotas. Quem não joga há dias fica com o aviso.
+  const mood = p.streak?.n >= 3 ? (p.streak.k === 'W' ? 'hot' : 'cold') : null, away = p.lastAt ? daysSince(p.lastAt) : 0;
   const artProps = {
     className: 'pcard-art' + (idle ? ' is-idle' : ''), draggable: 'false', style: { x: artX, y: artY },
     initial: { opacity: 0, scale: 1.08 }, animate: { opacity: 1, scale: 1 },
@@ -45,7 +50,7 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
   return (
     <motion.div
       role="listitem"
-      className={'pcard' + (locked ? ' is-locked' : '') + (dim ? ' is-dim' : '')}
+      className={'pcard' + (locked ? ' is-locked' : '') + (dim ? ' is-dim' : '') + (mood ? ' is-' + mood : '') + (away >= 5 ? ' is-away' : '')}
       style={{ '--pc': p.color, '--ac': ag.c }}
       initial={{ opacity: 0, y: 60, clipPath: 'inset(100% 0 0 0)' }}
       animate={{ opacity: 1, y: 0, clipPath: 'inset(-40% -10% 0 -10%)' }}
@@ -77,6 +82,7 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
 
         {idle && canIdle
           ? <motion.video {...artProps} src={idle} poster={asset.idlePoster(ag.n)} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
+          : warp ? <motion.span {...artProps} className="pcard-art is-idle is-warp"><Idle agent={ag.n} src={asset.pose(ag.n)} /></motion.span>
           : <motion.img {...artProps} src={idle ? asset.idlePoster(ag.n) : asset.pose(ag.n)} alt="" />}
 
         <span className="pcard-top">
@@ -86,8 +92,14 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
             {ag.n} · {ROLES_PT[ag.r] || ag.r}
           </span>
         </span>
+        {mood && <Mood kind={mood} n={p.streak.n} />}
 
         <span className="pcard-info">
+          <span className="pcard-tags">
+            {p.hot && <span>em alta: {p.hot.w}V {p.hot.l}D</span>}
+            {mood && <span className={mood}>{p.streak.n} {mood === 'hot' ? 'vitórias' : 'derrotas'} seguidas</span>}
+            {away >= 5 && <span>ausente há {away} dias</span>}
+          </span>
           <span className="pcard-rank">
             <RankIcon rank={p.rank} className="rank-ico" />
             <span>
@@ -108,8 +120,8 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
           <span className="pcard-stats">
             <span><b><CountUp value={d.kd} decimals={2} delay={0.9 + index * 0.13} /></b><small>K/D</small></span>
             <span><b><CountUp value={d.win} decimals={0} suffix="%" delay={0.9 + index * 0.13} /></b><small>Vitórias</small></span>
-            {d.trn != null
-              ? <span><b><CountUp value={d.trn} delay={0.9 + index * 0.13} /></b><small>Tracker Score</small></span>
+            {d.imp != null
+              ? <span title="De quantos % dos outros 9 jogadores da partida ele fica na frente, em média"><b><CountUp value={d.imp} suffix="%" delay={0.9 + index * 0.13} /></b><small>Impacto</small></span>
               : <span><b><CountUp value={d.acs} delay={0.9 + index * 0.13} /></b><small>ACS</small></span>}
           </span>
           <span className="pcard-cta">{locked ? 'Selecionado' : 'Selecionar'}<i aria-hidden="true">→</i></span>

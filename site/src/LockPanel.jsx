@@ -1,5 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { asset, rankPT, actNote, dayPT, ROLES_PT } from './data.js';
+import { asset, rankPT, actNote, ROLES_PT } from './data.js';
 import { CountUp, PctBar, Corners, RankIcon } from './ui.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -18,7 +19,9 @@ const METRICS = [
 // Painel que sobe quando um jogador é selecionado: prévia do que vira o perfil completo na próxima fase.
 export default function LockPanel({ p, squad, onClose, onOpen }) {
   const d = p.d, note = actNote(p, squad);
-  const w = p.weapons?.[0];
+  const w = p.weapons?.[0], go = useRef(null);
+  // Enter já abre o perfil; sem rolar, senão no celular o painel abriria no fim.
+  useEffect(() => { go.current?.focus({ preventScroll: true }); }, [p.id]);
   return (
     <>
       <motion.div className="scrim" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
@@ -52,13 +55,13 @@ export default function LockPanel({ p, squad, onClose, onOpen }) {
           </motion.div>
 
           <motion.div className="lock-metrics" variants={item}>
-            <h3>Desempenho {d.trnAt && <span className="muted">· percentil no Tracker.gg em {dayPT(d.trnAt)}</span>}</h3>
+            <h3>Desempenho {d.acsP != null && <span className="muted">· à frente de quantos % da sala</span>}</h3>
             {METRICS.map(([k, lab, dec, suf, pk, tip]) => (
               <div className="metric" key={k} data-tip={tip}>
                 <span className="metric-lab">{lab}</span>
                 <span className="metric-val"><CountUp value={d[k]} decimals={dec} suffix={suf} /></span>
                 <PctBar value={d[pk]} color="var(--pc)" />
-                <span className="metric-pct">{d[pk] ?? '—'}</span>
+                <span className="metric-pct">{d[pk] == null ? '—' : Math.round(d[pk]) + '%'}</span>
               </div>
             ))}
           </motion.div>
@@ -98,7 +101,7 @@ export default function LockPanel({ p, squad, onClose, onOpen }) {
                     <small>{p.lastRank ? `Terminou o ato anterior em ${rankPT(p.lastRank)}` : 'O elo sai depois das partidas de colocação'}</small>
                   </span>}
             </div>
-            <button className="btn-primary" onClick={onOpen} autoFocus>
+            <button className="btn-primary" onClick={onOpen} ref={go}>
               Abrir perfil completo <i aria-hidden="true">→</i>
             </button>
           </motion.div>

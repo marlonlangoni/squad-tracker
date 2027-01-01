@@ -135,12 +135,12 @@ function Viewer({ it, list, fav, onFav, onClose, onNav }) {
   );
 }
 
-export default function Lineups({ squad }) {
+export default function Lineups({ squad, start }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  const [agent, setAgent] = useState('all');
+  const [agent, setAgent] = useState(() => start?.get('agente')?.toLowerCase() || 'all');
   const [who, setWho] = useState('all');
-  const [map, setMap] = useState('all');
+  const [map, setMap] = useState(() => start?.get('mapa')?.toLowerCase() || 'all');
   const [side, setSide] = useState('all');
   const [ability, setAbility] = useState('all');
   const [sort, setSort] = useState('ranking');
@@ -196,7 +196,9 @@ export default function Lineups({ squad }) {
   }, [byAgent, map, side, ability, recent, onlyFavs, favs, q, sort]);
 
   useEffect(() => { setShown(PAGE); }, [agent, who, map, side, ability, sort, recent, onlyFavs, q]);
-  useEffect(() => { if (map !== 'all' && !maps.includes(map)) setMap('all'); }, [maps, map]);
+  // Veio de um link do pré-jogo: aplica os filtros do endereço, mesmo com a tela já aberta.
+  useEffect(() => { const a = start?.get('agente')?.toLowerCase(), m = start?.get('mapa')?.toLowerCase(); if (a) { setAgent(a); setWho('all'); } if (m) setMap(m); }, [start]);
+  useEffect(() => { if (data && map !== 'all' && !maps.includes(map)) setMap('all'); }, [data, maps, map]);
   useEffect(() => { if (ability !== 'all' && !abilities.includes(ability)) setAbility('all'); }, [abilities, ability]);
 
   const pickAgent = a => { setAgent(cur => (cur === a ? 'all' : a)); setWho('all'); };

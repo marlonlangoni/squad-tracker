@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useAnimate } from 'motion/react';
 import { asset, rankPT, actNote, METRICS, VS_GROUPS, cmp, fmt, go } from './data.js';
 import { CountUp, Corners, RankIcon } from './ui.jsx';
 import VsClash from './VsClash.jsx';
+import { Empty } from './parts.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -56,7 +57,13 @@ function Row({ k, a, b, onShow, index }) {
   );
 }
 
-export default function Versus({ squad, aId, bId }) {
+export default function Versus(props) {
+  const { squad, bar, onClear } = props;
+  if (squad.players.length < 2) return <motion.main className="versus" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><div className="vs-head"><p className="eyebrow"><span className="eyebrow-line" /> Versus 1×1</p></div>{bar}<Empty onClear={onClear}>Com esse filtro só {squad.players.length ? 'um de vocês tem' : 'não há'} partidas para comparar.</Empty></motion.main>;
+  return <Duel {...props} />;
+}
+
+function Duel({ squad, aId, bId, bar }) {
   const players = squad.players;
   const a = players.find(p => p.id === aId) || players[0];
   const b = players.find(p => p.id === bId && p.id !== a.id) || players.find(p => p.id !== a.id);
@@ -91,7 +98,8 @@ export default function Versus({ squad, aId, bId }) {
   }).sort((p, q) => q.gap - p.gap).slice(0, 3).map(e => METRICS[e.k].l);
 
   const winner = total.a > total.b ? a : total.b > total.a ? b : null;
-  const duo = [a, b].some(p => p.id === 'l4') ? squad.duos.find(d => d.with && [a.id, b.id].includes(d.with.id)) : null;
+  const both = (squad.matches || []).filter(m => m.act === squad.act && m.p[a.id] && m.p[b.id] && m.p[a.id].team === m.p[b.id].team);
+  const duo = both.length ? { m: both.length, wr: (both.filter(m => m.p[a.id].res === 'W').length / both.length) * 100 } : null;
 
   return (
     <motion.main className="versus" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.3 } }}
@@ -99,6 +107,7 @@ export default function Versus({ squad, aId, bId }) {
       <div className="vs-head">
         <p className="eyebrow"><span className="eyebrow-line" /> Versus 1×1 · métrica por métrica</p>
       </div>
+      {bar}
 
       <section className="vs-stage" ref={stage}>
         <Corners />

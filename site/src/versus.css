@@ -22,7 +22,9 @@
 .fighter-agent { position: absolute; top: 6%; left: 0; right: 0; text-align: center; font-family: var(--display); font-weight: 800; font-style: italic; font-size: clamp(80px, 11vw, 160px); line-height: 0.8; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ac) 50%, transparent); opacity: 0.5; white-space: nowrap; overflow: hidden; }
 .fighter-art { position: absolute; bottom: 40px; left: 50%; height: 96%; max-width: none; width: auto; transform: translateX(-50%); filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.6)); mask-image: linear-gradient(180deg, #000 78%, transparent 98%); pointer-events: none; }
 .fighter.a .fighter-art { transform: translateX(-50%) scaleX(-1); }
-.fighter-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 16px; background: linear-gradient(180deg, transparent, rgba(8, 11, 20, 0.92) 40%); display: flex; flex-direction: column; }
+.fighter-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 20px 16px; display: flex; flex-direction: column; isolation: isolate; }
+.fighter-info::before { content: ''; position: absolute; inset: -20px 0 -60px; z-index: -1; background: linear-gradient(180deg, transparent, rgba(8, 11, 20, 0.9) 45%); mask-image: linear-gradient(90deg, #000 45%, transparent 92%); }
+.fighter.b .fighter-info::before { mask-image: linear-gradient(270deg, #000 45%, transparent 92%); }
 .fighter.b .fighter-info { align-items: flex-end; text-align: right; }
 .fighter-rank { display: inline-flex; align-items: center; gap: 6px; font-family: var(--hud); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .fighter-rank img { width: 22px; height: 22px; }
