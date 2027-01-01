@@ -9,4 +9,5 @@ export const NAV = [
   ['ranking', '#/ranking', 'Ranking'],
   ['evolucao', '#/evolucao', 'Evolução'],
   ['lineups', '#/lineups', 'Lineups'],
+  ['retro', '#/retrospectiva', 'Retrospectiva'],
 ];

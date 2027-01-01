@@ -28,7 +28,6 @@ export default function TabBar({ page, me, visit, onGloss, inst, onInstall }) {
             <motion.div className="more" role="dialog" aria-modal="true" aria-label="Mais telas" onClick={e => e.stopPropagation()} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ duration: 0.4, ease: EASE }}>
               <div className="more-grid">
                 {rest.map(([p, h, t]) => <a key={p} href={h} className={page === p ? 'on' : ''}>{t}</a>)}
-                <a href="#/retrospectiva" className={page === 'retro' ? 'on' : ''}>Retrospectiva do ato</a>
                 <button type="button" onClick={() => { close(); onGloss(); }}>Glossário</button>
                 {!inst.installed && <button type="button" onClick={() => { close(); onInstall(); }}>Instalar o app</button>}
               </div>
