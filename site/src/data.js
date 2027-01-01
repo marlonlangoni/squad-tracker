@@ -37,6 +37,7 @@ export const asset = {
   map: m => `${BASE}assets/maps/${slug(m)}.webp`,
   idle: a => (IDLE.includes(slug(a)) ? `${BASE}assets/agents/idle/${slug(a)}.webm` : null),
   idlePoster: a => `${BASE}assets/agents/idle/${slug(a)}.webp`,
+  mini: m => `${BASE}assets/maps/mini/${slug(m)}.webp`,
   mapThumb: m => `${BASE}assets/maps/thumb/${slug(m)}.webp`,
   weapon: w => `${BASE}assets/weapons/${slug(w)}.webp`,
 };

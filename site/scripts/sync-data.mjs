@@ -45,12 +45,13 @@ fs.mkdirSync(pub('mapas'), { recursive: true });
 const slug = n => String(n).toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // O jogo escreve "A Torre" e "no Lado Atacante Base"; em português corrido fica "Torre A" e "Base do ataque".
 const place = n => n.replace(/^no Lado (Atacante|Defensor) (.+)$/, (_, s, r) => `${r} ${s === 'Atacante' ? 'do ataque' : 'da defesa'}`).replace(/^([ABC]) (.+)$/, '$2 $1');
+const mini = readJSON(pub('assets/maps/mini/mini.json')) || {}; // mapas com a imagem do jogo (npm run mapas)
 let drawn = 0;
 for (const name of new Set(order.filter(([id]) => details[id]).map(([, m]) => m.map))) {
   const here = order.filter(([id, m]) => m.map === name && details[id]), info = maps[name];
   const ev = Object.fromEntries(here.map(([id]) => [id, Object.fromEntries(Object.entries(details[id].p).map(([k, x]) => [k, { d: x.d, k: x.k }]))]));
   fs.writeFileSync(pub('mapas', slug(name) + '.json'), JSON.stringify({
-    map: name, g: info?.n || 0, path: info?.t ? silhouette(info.g, info.n) : '', c: (info?.c || []).map(([n, ...xy]) => [place(n), ...xy]),
+    map: name, mini: mini[slug(name)], g: info?.n || 0, path: info?.t ? silhouette(info.g, info.n) : '', c: (info?.c || []).map(([n, ...xy]) => [place(n), ...xy]),
     m: ev, lob: Object.fromEntries(here.map(([id]) => [id, details[id].lob])),
   }));
   drawn++;
