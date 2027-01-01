@@ -92,8 +92,6 @@ function estimateMMR(p, act, d) {
 
 function derive(p, act, lp) {
   const s = p.s, v = k => V(s[k]);
-  // O Tracker Score só existe no Tracker.gg: vem em p.trn, com a data, e vale para o ato em que foi lido.
-  const trn = p.trn && p.trn.act === act ? p.trn : null;
   // kdP, acsP…: de quantos % dos outros 9 jogadores da partida ele fica na frente, em média.
   const P = k => lp?.[k] ?? null;
   const d = {
@@ -106,7 +104,6 @@ function derive(p, act, lp) {
     kast: v('kAST'), kastP: P('kast'),
     acs: v('scorePerRound'), acsP: P('acs'),
     imp: P('all'),
-    trn: v('trnPerformanceScore') ?? trn?.score ?? null, trnAt: trn?.at || null,
     mvps: v('mVPs'), aces: v('aces'),
     kills: v('kills'), deaths: v('deaths'), assists: v('assists'),
     rounds: v('roundsPlayed'), rwin: v('roundsWinPct'),
@@ -144,7 +141,7 @@ function derive(p, act, lp) {
 }
 
 // Métricas usadas no perfil, nas comparações e no glossário.
-// low: menor é melhor. pk: chave do percentil no Tracker (quando existe).
+// low: menor é melhor. pk: chave da posição na sala (quando existe).
 export const METRICS = {
   imp: { l: 'Impacto', d: 0, u: '%', g: 'Em média, de quantos % dos outros 9 jogadores da partida ele fica na frente, juntando ACS, K/D, dano, saldo de dano, HS% e KAST. 50% é o meio da sala.' },
   win: { l: 'Vitórias', d: 1, u: '%', g: 'Porcentagem de partidas vencidas no ato.' },
@@ -298,7 +295,8 @@ export function makeSquad(raw, filter = DEFAULT_FILTER) {
     const d = derive(p, p.act, lobby(list, meta.id)), main = p.agents[0];
     const hot = ms ? hotAgent(ms, meta.id) : null, pick = hot?.list.find(a => a.m >= 3 && hasArt(a.n)) || hot?.list.find(a => hasArt(a.n)) || main;
     const card = { ...main, ...p.agents.find(a => a.n === pick.n), n: pick.n, r: info[pick.n]?.r || ROLE_OF[pick.n] || main.r, c: agentColor(pick.n, info[pick.n]?.c) };
-    return { ...meta, ...p, d, main, card, hot: hot && { ...hot, ...pick }, streak: ms ? streak(ms, meta.id) : null, lastAt: ms?.find(m => m.p[meta.id])?.at || null, photo: photos.includes(meta.id), read: j.reads?.[meta.id], bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
+    const read = j.reads?.[meta.id]; // um texto do ato passado não combina com os números do ato novo: some até o próximo
+    return { ...meta, ...p, d, main, card, hot: hot && { ...hot, ...pick }, streak: ms ? streak(ms, meta.id) : null, lastAt: ms?.find(m => m.p[meta.id])?.at || null, photo: photos.includes(meta.id), read: read && (!read.act || read.act === live.act) ? read : null, bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
   }).filter(Boolean);
 
   // mapa do squad: melhor win rate somando as partidas de quem já está no ato; no começo do ato vale o que acabou
@@ -356,7 +354,6 @@ export const GLOSSARY = [
   ['Ato / Episódio', 'As temporadas do competitivo. O elo é recalibrado a cada ato.'],
   ['Impacto', METRICS.imp.g],
   ['Sala', 'Os 10 jogadores de uma partida. "À frente de 60% da sala" quer dizer que, em média, ele supera 60% dos outros 9 naquela métrica.'],
-  ['Tracker Score (TRN)', 'Nota geral de desempenho do Tracker.gg (0 a 1000). Aparece no perfil quando a coleta do Tracker.gg rodou no ato.'],
   ['K/D', METRICS.kd.g],
   ['KAD', 'Abates mais assistências, divididos por mortes.'],
   ['ADR', METRICS.adr.g],
