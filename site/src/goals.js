@@ -91,6 +91,7 @@ export function weeks(ms, now = Date.now()) {
   }
   return out;
 }
-export const showGoal = (g, v) => { const m = GOALS[g.k]; return v == null ? '—' : (m.plus && v > 0 ? '+' : '') + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: m.d, maximumFractionDigits: m.d }) + m.u; };
-// Quanto falta, de 0 a 1, contando do normal da pessoa (base) até o alvo; abaixo do normal fica no zero.
-export const goalBar = g => { const m = GOALS[g.k], dir = m.low ? -1 : 1, gap = Math.abs(g.to - g.base) || 1, lo = g.base - dir * gap * 2, hi = g.to + dir * gap; const at = v => Math.max(0, Math.min(1, (v - lo) / (hi - lo))); return { now: g.now == null ? null : at(g.now), base: at(g.base), to: at(g.to) }; };
+export const showGoal = (g, v) => { const m = GOALS[g.k]; return v == null ? '—' : (m.plus && v > 0 ? '+' : '') + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: m.d, maximumFractionDigits: m.d }).replace('-', '−') + m.u; };
+// Quanto falta, de 0 a 1, contando do normal da pessoa (base) até o alvo. Meta batida sempre chega à marca do alvo,
+// mesmo quando foi o arredondamento da tela que a alcançou.
+export const goalBar = g => { const m = GOALS[g.k], dir = m.low ? -1 : 1, gap = Math.abs(g.to - g.base) || 1, lo = g.base - dir * gap * 2, hi = g.to + dir * gap; const at = v => Math.max(0, Math.min(1, (v - lo) / (hi - lo))); return { now: g.now == null ? null : g.ok ? Math.max(at(g.now), at(g.to)) : at(g.now), base: at(g.base), to: at(g.to) }; };
