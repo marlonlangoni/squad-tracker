@@ -1,14 +1,26 @@
-// Carrega squad-data.json e calcula tudo que as telas precisam.
+// Carrega squad-data.json e partidas.json e calcula tudo que as telas precisam.
+import { DEFAULT_FILTER, hotAgent, isDefault, loadMatches, lobby, playerFrom, select, streak, together } from './matches.js';
+import { recentRow } from './agg.js';
 const BASE = import.meta.env.BASE_URL;
 
 export const PLAYERS = [
-  // card: agente que aparece no card da tela inicial (escolha de cada um, não precisa ser o mais jogado).
-  { id: 'l4', name: 'Marlon', nick: 'L4ngoni', tag: '1989', color: '#ff8a3d', card: { n: 'Sova', r: 'Initiator' } },
-  { id: 'mt', name: 'Henrique', nick: 'Mattin', tag: '1993', color: '#4fb3ff', card: { n: 'Astra', r: 'Controller', c: '#9a6bff' } },
-  { id: 'sd', name: 'Douglas', nick: 'Snoop Dogglas', tag: '2908', color: '#c084fc', card: { n: 'Raze', r: 'Duelist' } },
+  // O agente do card e do perfil é o que está em alta nos últimos dias de cada um (ver hotAgent em matches.js).
+  { id: 'l4', name: 'Marlon', nick: 'L4ngoni', tag: '1989', color: '#ff8a3d' },
+  { id: 'mt', name: 'Henrique', nick: 'Mattin', tag: '1993', color: '#4fb3ff' },
+  { id: 'sd', name: 'Douglas', nick: 'Snoop Dogglas', tag: '2908', color: '#c084fc' },
 ];
+// Cor de destaque de agentes em que a cor oficial fica escura demais no fundo do app.
+const AGENT_COLOR = { Astra: '#9a6bff', Omen: '#8980eb', Vyse: '#8b6cff', Deadlock: '#7fa6ff', Iso: '#7a63ff', Fade: '#7f8cff', Hush: '#ff7ac7', Neon: '#6f8dff', Cypher: '#8ab4ff', Yoru: '#5f7bff', Viper: '#3fd08a', Veto: '#35c9d6', Chamber: '#e2b36a', Clove: '#e07be0', Reyna: '#d85bd0', Killjoy: '#ffd24a', Miks: '#f2a93b', Brimstone: '#e08a4a', 'KAY/O': '#7c93ff', Gekko: '#b8f04a', Breach: '#ff8a4a', Tejo: '#f0b04a', Waylay: '#c77bff', Harbor: '#3fc9a8', Skye: '#7fd07a', Sage: '#52ffd0', Jett: '#8fd8ff', Raze: '#ff7a45', Phoenix: '#ff6c40', Sova: '#3f8fff' };
 
-// Agentes com animação parada ("idle") para o card, geradas por tools/key-idle.py.
+// Função dos agentes que têm arte no app. Agente que acabou de sair no jogo e ainda não tem arte nunca vai para o card.
+const ROLE_OF = Object.fromEntries(Object.entries({
+  Duelist: 'Hush Iso Jett Neon Phoenix Raze Reyna Waylay Yoru', Initiator: 'Breach Fade Gekko KAY/O Skye Sova Tejo',
+  Controller: 'Astra Brimstone Clove Harbor Miks Omen Viper', Sentinel: 'Chamber Cypher Deadlock Killjoy Sage Veto Vyse',
+}).flatMap(([r, l]) => l.split(' ').map(n => [n, r])));
+export const hasArt = n => !!ROLE_OF[n];
+export const AGENTS = Object.keys(ROLE_OF);
+
+// Agentes com vídeo "idle" para o card, gerados por tools/key-idle.py. Os outros se mexem por código (Idle.jsx).
 const IDLE = ['sova', 'astra', 'raze'];
 
 export const slug = n => {
@@ -78,24 +90,26 @@ function estimateMMR(p, act, d) {
   };
 }
 
-function derive(p, act) {
+function derive(p, act, lp) {
   const s = p.s, v = k => V(s[k]);
-  // Percentis e Tracker Score só existem no Tracker.gg: vêm em p.trn, com a data, e valem para o ato em que foram lidos.
+  // O Tracker Score só existe no Tracker.gg: vem em p.trn, com a data, e vale para o ato em que foi lido.
   const trn = p.trn && p.trn.act === act ? p.trn : null;
-  const P = k => (Array.isArray(s[k]) ? s[k][1] : trn?.pct?.[k] ?? null);
+  // kdP, acsP…: de quantos % dos outros 9 jogadores da partida ele fica na frente, em média.
+  const P = k => lp?.[k] ?? null;
   const d = {
     matches: v('matchesPlayed'), wins: v('matchesWon'), losses: v('matchesLost'), ties: v('matchesTied'),
-    win: v('matchesWinPct'), winP: P('matchesWinPct'),
-    kd: v('kDRatio'), kdP: P('kDRatio'),
-    adr: v('damagePerRound'), adrP: P('damagePerRound'),
-    dd: v('damageDeltaPerRound'), ddP: P('damageDeltaPerRound'),
-    hs: v('headshotsPercentage'), hsP: P('headshotsPercentage'),
-    kast: v('kAST'), kastP: P('kAST'),
-    acs: v('scorePerRound'), acsP: P('scorePerRound'),
+    win: v('matchesWinPct'),
+    kd: v('kDRatio'), kdP: P('kd'),
+    adr: v('damagePerRound'), adrP: P('adr'),
+    dd: v('damageDeltaPerRound'), ddP: P('dd'),
+    hs: v('headshotsPercentage'), hsP: P('hs'),
+    kast: v('kAST'), kastP: P('kast'),
+    acs: v('scorePerRound'), acsP: P('acs'),
+    imp: P('all'),
     trn: v('trnPerformanceScore') ?? trn?.score ?? null, trnAt: trn?.at || null,
     mvps: v('mVPs'), aces: v('aces'),
     kills: v('kills'), deaths: v('deaths'), assists: v('assists'),
-    rounds: v('roundsPlayed'), rwin: v('roundsWinPct'), rwinP: P('roundsWinPct'),
+    rounds: v('roundsPlayed'), rwin: v('roundsWinPct'),
     kpr: v('killsPerRound'), fbpr: v('firstBloodsPerRound'), fdpr: v('firstDeathsPerRound'),
     fb: v('firstBloods'), fd: v('firstDeaths'),
     mostKills: v('mostKillsInMatch'), flawless: v('flawless'),
@@ -132,9 +146,9 @@ function derive(p, act) {
 // Métricas usadas no perfil, nas comparações e no glossário.
 // low: menor é melhor. pk: chave do percentil no Tracker (quando existe).
 export const METRICS = {
-  trn: { l: 'Tracker Score', d: 0, g: 'Nota geral de desempenho do Tracker.gg (0 a 1000).' },
-  win: { l: 'Vitórias', d: 1, u: '%', pk: 'winP', g: 'Porcentagem de partidas vencidas no ato.' },
-  rwin: { l: 'Rounds vencidos', d: 1, u: '%', pk: 'rwinP', g: 'Porcentagem de rounds vencidos.' },
+  imp: { l: 'Impacto', d: 0, u: '%', g: 'Em média, de quantos % dos outros 9 jogadores da partida ele fica na frente, juntando ACS, K/D, dano, saldo de dano, HS% e KAST. 50% é o meio da sala.' },
+  win: { l: 'Vitórias', d: 1, u: '%', g: 'Porcentagem de partidas vencidas no ato.' },
+  rwin: { l: 'Rounds vencidos', d: 1, u: '%', g: 'Porcentagem de rounds vencidos.' },
   kd: { l: 'K/D', d: 2, pk: 'kdP', g: 'Abates divididos por mortes.' },
   adr: { l: 'ADR', d: 1, pk: 'adrP', g: 'Dano médio causado por round.' },
   dd: { l: 'DDΔ', d: 1, pk: 'ddP', g: 'Dano causado menos dano recebido, por round. Positivo = ganha as trocas de dano.' },
@@ -152,31 +166,33 @@ export const METRICS = {
   defKD: { l: 'K/D na defesa', d: 2, g: 'K/D só nos rounds de defesa.' },
 };
 
-const pctText = p => (p >= 50 ? `top ${Math.max(1, 100 - p)}%` : `abaixo de ${100 - p}% dos jogadores`);
+const pctText = p => `fica na frente de ${Math.round(p)}% da sala`;
 export const fmt = (v, d = 0) => (v == null || Number.isNaN(v) ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }));
 
-const SW_KEYS = ['trn', 'win', 'kd', 'adr', 'dd', 'hs', 'kast', 'acs', 'fbpr', 'fdpr', 'esr', 'clutch', 'multi', 'surv', 'mvp'];
+const SW_KEYS = ['imp', 'win', 'kd', 'adr', 'dd', 'hs', 'kast', 'acs', 'fbpr', 'fdpr', 'esr', 'clutch', 'multi', 'surv', 'mvp'];
 
-// Pontos fortes e onde melhorar: percentil no Tracker + comparação com o trio.
+// Pontos fortes e onde melhorar: posição na sala (contra os outros 9 de cada partida) + comparação com o squad.
+// A média da sala é 50% por definição, e numa amostra grande quase todo mundo fica entre 35% e 65%.
+const ROOM_HI = 55, ROOM_LO = 45;
 function analyze(players, me) {
-  const strengths = [], weaknesses = [];
+  const strengths = [], weaknesses = [], many = players.length > 1, who = players.length > 2 ? 'do trio' : 'dos dois';
   for (const k of SW_KEYS) {
     const m = METRICS[k], v = me.d[k];
     if (v == null || Number.isNaN(v)) continue;
     const vals = players.map(p => p.d[k]).filter(x => x != null && !Number.isNaN(x));
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
-    const better = m.low ? v <= Math.min(...vals) : v >= Math.max(...vals);
-    const worse = m.low ? v >= Math.max(...vals) : v <= Math.min(...vals);
+    const better = many && (m.low ? v <= Math.min(...vals) : v >= Math.max(...vals));
+    const worse = many && (m.low ? v >= Math.max(...vals) : v <= Math.min(...vals));
     const rel = mean ? ((v - mean) / Math.abs(mean)) * (m.low ? -1 : 1) : 0;
-    const pc = m.pk ? me.d[m.pk] : null;
+    const pc = k === 'imp' ? v : m.pk ? me.d[m.pk] : null;
     const item = { k, label: m.l, val: fmt(v, m.d) + (m.u || ''), pc };
     if (pc != null) {
-      if (pc >= 70) strengths.push({ ...item, score: pc + (better ? 6 : 0), why: `${pctText(pc)} no Tracker.gg${better ? ' e o melhor do trio' : ''}.` });
-      else if (pc <= 38) weaknesses.push({ ...item, score: 100 - pc + (worse ? 6 : 0), why: `${pctText(pc)} no Tracker.gg${worse ? ' e o mais baixo do trio' : ''}.` });
-      else if (better && rel > 0.08) strengths.push({ ...item, score: 55 + rel * 100, why: `Melhor do trio (${pctText(pc)} no Tracker.gg).` });
-      else if (worse && rel < -0.08) weaknesses.push({ ...item, score: 55 - rel * 100, why: `O mais baixo do trio (${pctText(pc)} no Tracker.gg).` });
-    } else if (better && rel > 0.07) strengths.push({ ...item, score: 60 + Math.min(rel, 0.6) * 60, why: `Melhor do trio, ${Math.round(rel * 100)}% acima da média de vocês.` });
-    else if (worse && rel < -0.07) weaknesses.push({ ...item, score: 60 + Math.min(-rel, 0.6) * 60, why: `O mais baixo do trio, ${Math.round(-rel * 100)}% abaixo da média de vocês.` });
+      if (pc >= ROOM_HI) strengths.push({ ...item, score: 50 + (pc - 50) * 3 + (better ? 6 : 0), why: `Em média ${pctText(pc)}${better ? ` e é o melhor ${who}` : ''}.` });
+      else if (pc <= ROOM_LO) weaknesses.push({ ...item, score: 50 + (50 - pc) * 3 + (worse ? 6 : 0), why: `Em média ${pctText(pc)}${worse ? ` e é o mais baixo ${who}` : ''}.` });
+      else if (better && rel > 0.08) strengths.push({ ...item, score: 52 + rel * 60, why: `Melhor ${who} (${pctText(pc)}).` });
+      else if (worse && rel < -0.08) weaknesses.push({ ...item, score: 52 - rel * 60, why: `O mais baixo ${who} (${pctText(pc)}).` });
+    } else if (better && rel > 0.07) strengths.push({ ...item, score: 58 + Math.min(rel, 0.6) * 50, why: `Melhor ${who}, ${Math.round(rel * 100)}% acima da média de vocês.` });
+    else if (worse && rel < -0.07) weaknesses.push({ ...item, score: 58 + Math.min(-rel, 0.6) * 50, why: `O mais baixo ${who}, ${Math.round(-rel * 100)}% abaixo da média de vocês.` });
   }
   const roles = (me.roles || []).filter(r => r.m >= 8).sort((a, b) => b.wr - a.wr);
   if (roles.length > 1) {
@@ -184,11 +200,11 @@ function analyze(players, me) {
     if (best.wr >= 55) strengths.push({ k: 'role', label: `Função: ${ROLES_PT[best.n] || best.n}`, val: fmt(best.wr, 1) + '%', score: 58, why: `Melhor função em ${best.m} partidas (K/D ${fmt(best.kd, 2)}).` });
     if (worst.wr < 45) weaknesses.push({ k: 'role', label: `Função: ${ROLES_PT[worst.n] || worst.n}`, val: fmt(worst.wr, 1) + '%', score: 58, why: `Vitórias baixas em ${worst.m} partidas com essa função.` });
   }
+  if (weaknesses.length < 2 && me.d.atkKD < me.d.defKD * 0.93) weaknesses.push({ k: 'atkKD', label: 'K/D no ataque', val: fmt(me.d.atkKD, 2), score: 38, why: `Rende menos atacando do que defendendo (K/D ${fmt(me.d.defKD, 2)} na defesa).` });
   if (weaknesses.length < 2) {
-    const low = SW_KEYS.filter(k => METRICS[k].pk && me.d[METRICS[k].pk] != null && me.d[METRICS[k].pk] < 62 && !weaknesses.some(w => w.k === k) && !strengths.some(s => s.k === k))
+    const low = SW_KEYS.filter(k => METRICS[k].pk && me.d[METRICS[k].pk] != null && !weaknesses.some(w => w.k === k) && !strengths.some(s => s.k === k))
       .sort((a, b) => me.d[METRICS[a].pk] - me.d[METRICS[b].pk]).slice(0, 2 - weaknesses.length);
-    for (const k of low) weaknesses.push({ k, label: METRICS[k].l, val: fmt(me.d[k], METRICS[k].d) + (METRICS[k].u || ''), pc: me.d[METRICS[k].pk], score: 40, why: `Percentil mais baixo dele (${pctText(me.d[METRICS[k].pk])}): o próximo degrau.` });
-    if (me.d.atkKD < me.d.defKD * 0.93 && weaknesses.length < 3) weaknesses.push({ k: 'atkKD', label: 'K/D no ataque', val: fmt(me.d.atkKD, 2), score: 38, why: `Rende menos atacando do que defendendo (K/D ${fmt(me.d.defKD, 2)} na defesa).` });
+    for (const k of low) weaknesses.push({ k, label: METRICS[k].l, val: fmt(me.d[k], METRICS[k].d) + (METRICS[k].u || ''), pc: me.d[METRICS[k].pk], score: 36, why: `O próximo degrau dele: ${pctText(me.d[METRICS[k].pk])}.` });
   }
   strengths.sort((a, b) => b.score - a.score); weaknesses.sort((a, b) => b.score - a.score);
   return { strengths: strengths.slice(0, 4), weaknesses: weaknesses.slice(0, 4) };
@@ -196,7 +212,7 @@ function analyze(players, me) {
 
 // Grupos de métricas do Versus 1×1 (na ordem em que aparecem).
 export const VS_GROUPS = [
-  { t: 'Resultado', keys: ['win', 'rwin', 'trn'] },
+  { t: 'Resultado', keys: ['win', 'rwin', 'imp'] },
   { t: 'Combate', keys: ['kd', 'adr', 'dd', 'acs', 'hs', 'kast'] },
   { t: 'Duelos', keys: ['fbpr', 'fdpr', 'esr', 'clutch', 'atkKD', 'defKD'] },
   { t: 'Impacto', keys: ['multi', 'mvp', 'surv'] },
@@ -206,13 +222,14 @@ export const VS_GROUPS = [
 export function cmp(k, a, b) {
   const m = METRICS[k], va = a.d[k], vb = b.d[k];
   if (va == null || vb == null || Number.isNaN(va) || Number.isNaN(vb)) return 0;
-  if (Math.abs(va - vb) <= Math.max(Math.abs(va), Math.abs(vb)) * 0.005) return 0;
+  // empate também quando os dois aparecem iguais na tela
+  if (Math.abs(va - vb) <= Math.max(Math.abs(va), Math.abs(vb)) * 0.005 || fmt(va, m.d) === fmt(vb, m.d)) return 0;
   return (va > vb) !== !!m.low ? 1 : -1;
 }
 
 // Títulos do squad: cada um vai para quem lidera a métrica.
 export const TITLES = [
-  { k: 'trn', t: 'Motor do time', ico: '◆', why: 'Maior Tracker Score do trio' },
+  { k: 'imp', t: 'Motor do time', ico: '◆', why: 'Maior impacto na sala' },
   { k: 'kd', t: 'Exterminador', ico: '✕', why: 'Melhor K/D' },
   { k: 'hs', t: 'Rei do HS%', ico: '◎', why: 'Mais tiros na cabeça' },
   { k: 'adr', t: 'Canhão de dano', ico: '✹', why: 'Mais dano por round' },
@@ -229,14 +246,6 @@ export const TITLES = [
 ];
 
 const RANK_KEYS = [...new Set(VS_GROUPS.flatMap(g => g.keys))];
-
-// Na coleta pela HenrikDev API não existe Tracker Score (é do Tracker.gg): a métrica sai do Versus e do Ranking,
-// e o título "Motor do time" passa a ir para o maior ACS.
-function dropTrackerScore() {
-  for (const g of VS_GROUPS) { const i = g.keys.indexOf('trn'); if (i >= 0) g.keys.splice(i, 1); }
-  const i = RANK_KEYS.indexOf('trn'); if (i >= 0) RANK_KEYS.splice(i, 1);
-  const t = TITLES.find(x => x.k === 'trn'); if (t) Object.assign(t, { k: 'acs', why: 'Maior ACS do trio' });
-}
 
 // Classificação geral: 3 pontos para o 1º de cada métrica, 2 para o 2º, 1 para o 3º.
 export function standings(players) {
@@ -256,6 +265,7 @@ export function standings(players) {
 export const TIER_LIST = TIERS;
 export { rIdx, rName, actKey };
 
+const agentColor = (n, c) => AGENT_COLOR[n] || c || '#8d95a8';
 export async function loadSquad() {
   // ?t= fura também o cache da CDN do GitHub Pages (até 10 min), não só o do navegador.
   const r = await fetch(`${BASE}squad-data.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -263,42 +273,52 @@ export async function loadSquad() {
   const j = await r.json();
   // fotos de perfil dos jogadores (opcional; ver scripts/optimize-assets.mjs)
   const photos = await fetch(`${BASE}assets/players/manifest.json`).then(x => (x.ok ? x.json() : [])).catch(() => []);
-  const players = PLAYERS.map(meta => {
-    const p = j.players[meta.id];
-    p.act ||= j.act;
-    const d = derive(p, p.act);
-    const main = p.agents[0];
-    const card = meta.card ? { ...main, ...p.agents.find(a => a.n === meta.card.n), ...meta.card } : main;
-    return { ...meta, ...p, d, main, card, photo: photos.includes(meta.id), read: j.reads?.[meta.id], bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
-  });
-  if (!players.some(p => p.d.trn != null)) dropTrackerScore();
+  // Sem as partidas o app ainda abre com os números do ato; só os filtros e as telas novas ficam de fora.
+  const ms = await loadMatches(j.updatedAt).catch(() => null);
+  const info = Object.fromEntries(Object.entries({ ...Object.fromEntries(Object.entries(ROLE_OF).map(([n, role]) => [n, { r: role }])), ...j.agentInfo }).map(([n, x]) => [n, { r: x.r || ROLE_OF[n], c: agentColor(n, x.c) }]));
+  return makeSquad({ j, photos, ms, info });
+}
 
-  // mapa do squad: melhor win rate somando as partidas dos três
-  const agg = {};
-  for (const pl of players) for (const m of pl.maps) { const a = (agg[m.n] ||= { n: m.n, w: 0, l: 0 }); a.w += m.w; a.l += m.l; }
-  const squadMap = Object.values(agg).filter(m => m.w + m.l >= 8).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l))[0];
+// Monta o squad no recorte pedido. Sem filtro valem os números oficiais do ato (squad-data.json); com filtro, tudo é
+// recalculado das partidas guardadas, no mesmo formato, e as telas não precisam saber a diferença.
+export function makeSquad(raw, filter = DEFAULT_FILTER) {
+  const { j, photos, ms, info } = raw, def = isDefault(filter) || !ms;
+  const past = ms ? [...new Set(ms.map(m => m.act))].filter(a => actKey(a) < actKey(j.act)).sort((a, b) => actKey(b) - actKey(a))[0] : null;
+  const ctx = { act: j.act, prev: j.prev?.act || past || null };
+  const players = PLAYERS.map(meta => {
+    const live = { ...j.players[meta.id] };
+    live.act ||= j.act;
+    const list = ms ? select(ms, def ? DEFAULT_FILTER : filter, def ? { ...ctx, act: live.act } : ctx, meta.id) : [];
+    // A lista de partidas vem sempre das partidas guardadas: só elas têm o agente, o RR e o link de cada uma.
+    if (def && list.length) live.recent = list.slice(0, 20).map(m => recentRow(m, meta.id));
+    const snap = !def && filter.period === 'prev' && filter.form === 'all' ? j.prev?.players?.[meta.id] : null;
+    const p = def ? live : snap ? { ...live, ...snap } : playerFrom(meta.id, list, live, info);
+    if (!p?.agents?.length) return null;
+    p.agents = p.agents.map(a => ({ ...a, r: info[a.n]?.r || a.r, c: agentColor(a.n, a.c) }));
+    const d = derive(p, p.act, lobby(list, meta.id)), main = p.agents[0];
+    const hot = ms ? hotAgent(ms, meta.id) : null, pick = hot?.list.find(a => a.m >= 3 && hasArt(a.n)) || hot?.list.find(a => hasArt(a.n)) || main;
+    const card = { ...main, ...p.agents.find(a => a.n === pick.n), n: pick.n, r: info[pick.n]?.r || ROLE_OF[pick.n] || main.r, c: agentColor(pick.n, info[pick.n]?.c) };
+    return { ...meta, ...p, d, main, card, hot: hot && { ...hot, ...pick }, streak: ms ? streak(ms, meta.id) : null, lastAt: ms?.find(m => m.p[meta.id])?.at || null, photo: photos.includes(meta.id), read: j.reads?.[meta.id], bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
+  }).filter(Boolean);
+
+  // mapa do squad: melhor win rate somando as partidas de quem já está no ato; no começo do ato vale o que acabou
+  const best = rows => {
+    const g = {}; for (const m of rows) { const a = (g[m.n] ||= { n: m.n, w: 0, l: 0 }); a.w += m.w; a.l += m.l; }
+    return Object.values(g).filter(m => m.w + m.l >= 8).sort((a, b) => b.w / (b.w + b.l) - a.w / (a.w + a.l))[0];
+  };
+  const before = () => { const m = ms && ctx.prev && best(select(ms, { period: 'prev', form: 'all' }, ctx).map(x => { const r = x.p[together(x)[0]].res; return { n: x.map, w: +(r === 'W'), l: +(r === 'L') }; })); return m && { ...m, prev: true }; };
+  const squadMap = best(players.filter(p => p.act === j.act).flatMap(p => p.maps)) || before() || best(players.flatMap(p => p.maps)) || players[0]?.maps[0];
 
   for (const pl of players) pl.sw = analyze(players, pl);
   for (const pl of players) pl.form = recentForm(pl);
 
-  // metas: partem do retrato salvo em goalsBase (mesmo ato); sem ele, partem dos números de hoje
-  const base = j.goalsBase && j.goalsBase.act === j.act ? j.goalsBase : null;
-  const basePlayers = players.map(pl => {
-    const b = base?.players?.[pl.id];
-    return b ? { ...pl, ...b, d: derive({ ...pl, ...b }, pl.act) } : pl;
-  });
-  for (const bp of basePlayers) bp.sw = analyze(basePlayers, bp);
-  for (const pl of players) pl.goals = makeGoals(pl, basePlayers.find(b => b.id === pl.id), basePlayers);
-
-  const duos = (j.teammates?.l4 || []).map(t => ({ ...t, with: PLAYERS.find(x => x.nick === t.nick) }));
-  const bestDuo = [...duos].sort((a, b) => b.m - a.m)[0];
-
-  return { act: j.act, next: j.next || null, prev: j.prev || null, updatedAt: j.updatedAt, goalsSetAt: base?.setAt || null, players, squadMap, bestDuo, duos };
+  const ids = new Set(ms ? select(ms, filter, ctx).map(m => m.id) : []);
+  return { act: j.act, next: j.next || null, prevAct: ctx.prev, updatedAt: j.updatedAt, players, squadMap, filter, count: ids.size, matches: ms, ctx, raw };
 }
 
-/* ---------- forma recente (últimas partidas da página do Tracker) ---------- */
+/* ---------- forma recente ---------- */
 function recentForm(p) {
-  const rows = (p.recent || []).map(r => ({ map: r[0], us: r[1], them: r[2], place: r[3], k: r[4], dth: r[5], a: r[6], dd: r[7], hs: r[8], acs: r[9], agent: r[11] || null }))
+  const rows = (p.recent || []).map(r => ({ map: r[0], us: r[1], them: r[2], place: r[3], k: r[4], dth: r[5], a: r[6], dd: r[7], hs: r[8], acs: r[9], agent: r[11] || null, id: r[13] || null }))
     .map(r => ({ ...r, res: r.us > r.them ? 'w' : r.us < r.them ? 'l' : 't' }));
   if (!rows.length) return null;
   const sum = f => rows.reduce((a, r) => a + f(r), 0);
@@ -328,66 +348,15 @@ function bestAgent(rows, known = []) {
   return list.sort((a, b) => b.acs - a.acs || b.kd - a.kd)[0];
 }
 
-/* ---------- metas ---------- */
-const TIPS = {
-  hs: 'Mira na altura da cabeça o tempo todo. 10 minutos de Range antes de jogar e menos spray em distância longa.',
-  kd: 'Jogue os duelos com vantagem: busque trades, evite pegar o primeiro duelo sozinho e reposicione depois de cada abate.',
-  adr: 'Participe mais dos confrontos: use utilitária para dano e não fique tempo demais em ângulos sem ação.',
-  dd: 'Ganhe as trocas de dano: só aceite o duelo com escudo cheio e recue quando tomar dano primeiro.',
-  acs: 'Mais impacto por round: abates em momentos-chave, assistências com utilitária e presença nos retakes.',
-  kast: 'Seja útil todo round: jogue perto do time para ser trocado, use utilitária que gera assistência e evite mortes sem troca.',
-  fbpr: 'Abra mais rounds: entre com a utilitária do iniciador e pegue o primeiro duelo nos sites que você conhece melhor.',
-  fdpr: 'Morra menos na abertura: não pegue o primeiro peek sem informação e jogue o início do round mais recuado.',
-  esr: 'Escolha melhor os duelos de abertura: só entre com flash, drone ou informação do time.',
-  clutch: 'Nos clutches, isole os duelos um a um, use o som a seu favor e jogue com o tempo do spike.',
-  win: 'Comunicação e composição: feche o time com funções completas e jogue os mapas em que vocês vão melhor.',
-  rwin: 'Feche mais rounds: economia combinada com o time e retakes com utilitária guardada.',
-  multi: 'Busque rounds de impacto: posicione-se para pegar duelos seguidos e não recue depois do primeiro abate.',
-  surv: 'Sobreviva mais: saia do ângulo depois de atirar e não force duelos já perdidos.',
-  mvp: 'Seja o destaque mais vezes: combine dano alto com abates de abertura.',
-  atkKD: 'No ataque, entre em dupla e com utilitária: evite ser o primeiro a cruzar sem informação.',
-  defKD: 'Na defesa, varie os ângulos e recue depois do primeiro contato para buscar a troca.',
-};
-
-function makeGoals(pl, bp, basePlayers) {
-  // métricas que viram meta: os pontos fracos do retrato base (sem "função"), até 3
-  let keys = (bp.sw.weaknesses || []).map(w => w.k).filter(k => METRICS[k]);
-  if (keys.length < 2) {
-    const extra = ['hs', 'kast', 'adr', 'acs', 'dd', 'kd'].filter(k => !keys.includes(k) && METRICS[k].pk)
-      .sort((a, b) => (bp.d[METRICS[a].pk] ?? 50) - (bp.d[METRICS[b].pk] ?? 50));
-    keys = [...keys, ...extra].slice(0, 3);
-  }
-  keys = keys.slice(0, 3);
-  const recentKey = { kd: 'kd', hs: 'hs', dd: 'dd', acs: 'acs' };
-  return keys.map(k => {
-    const m = METRICS[k], from = bp.d[k];
-    const step = k === 'dd' ? 8 : Math.abs(from) * 0.08;
-    let target = m.low ? from - step : from + step;
-    // se um amigo está entre o valor atual e a meta, a meta vira "passar o amigo"
-    const rival = basePlayers.filter(o => o.id !== pl.id).map(o => ({ o, v: o.d[k] }))
-      .filter(x => (m.low ? x.v < from && x.v > target : x.v > from && x.v < target)).sort((a, b) => (m.low ? b.v - a.v : a.v - b.v))[0];
-    if (rival) target = rival.v + (m.low ? -1 : 1) * Math.pow(10, -m.d);
-    const r = Math.pow(10, m.d); target = Math.round(target * r) / r;
-    const now = pl.d[k];
-    const recent = recentKey[k] && pl.form ? pl.form[recentKey[k]] : null;
-    const prog = v => (v == null ? null : Math.max(0, Math.min(1, (m.low ? from - v : v - from) / Math.abs(target - from || 1))));
-    return {
-      k, label: m.l, d: m.d, u: m.u || '', low: !!m.low, from, target, now, recent,
-      rival: rival ? rival.o.nick : null,
-      progress: prog(now), recentProgress: prog(recent),
-      tip: TIPS[k] || m.g,
-    };
-  });
-}
-
 /* ---------- glossário ---------- */
 export const GLOSSARY = [
   ['Elo', 'O rank que aparece no jogo (Ferro, Bronze, Prata, Ouro, Platina, Diamante, Ascendente, Imortal, Radiante), cada um com divisões 1, 2 e 3.'],
   ['RR', 'Rank Rating: os pontos de 0 a 100 dentro da divisão. Ganha ao vencer, perde ao perder.'],
   ['MMR', 'Nota escondida de habilidade que o jogo usa para montar as partidas. Se está acima do elo, você ganha mais RR por vitória e sobe mais rápido.'],
   ['Ato / Episódio', 'As temporadas do competitivo. O elo é recalibrado a cada ato.'],
-  ['Percentil', 'Posição comparada aos jogadores do Tracker.gg. Percentil 80 = melhor que 80% (top 20%).'],
-  ['Tracker Score (TRN)', METRICS.trn.g],
+  ['Impacto', METRICS.imp.g],
+  ['Sala', 'Os 10 jogadores de uma partida. "À frente de 60% da sala" quer dizer que, em média, ele supera 60% dos outros 9 naquela métrica.'],
+  ['Tracker Score (TRN)', 'Nota geral de desempenho do Tracker.gg (0 a 1000). Aparece no perfil quando a coleta do Tracker.gg rodou no ato.'],
   ['K/D', METRICS.kd.g],
   ['KAD', 'Abates mais assistências, divididos por mortes.'],
   ['ADR', METRICS.adr.g],
@@ -429,4 +398,6 @@ export function actNote(p, squad) {
 }
 export const dayPT = iso => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
-export const actLabel = a => { const m = /^V(\d+):\s*A(\d+)/.exec(a || ''); return m ? `V${m[1]} · Ato ${m[2]}` : a; };
+// "V26: A6" e o formato do Tracker, "V26: ACT VI", viram "V26 · Ato 6".
+const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 };
+export const actLabel = a => { const m = /^([EV]\d+):\s*A(?:CT\s+)?(\d+|[IVX]+)$/i.exec(a || ''); return m ? `${m[1]} · Ato ${ROMAN[m[2].toUpperCase()] || m[2]}` : a; };

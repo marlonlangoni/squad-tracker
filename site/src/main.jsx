@@ -7,6 +7,7 @@ import './profile.css';
 import './versus.css';
 import './evo.css';
 import './lineups.css';
+import './novo.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

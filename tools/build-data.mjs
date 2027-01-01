@@ -7,6 +7,7 @@
 //   raw/performance-<id>.json  saída de tools/parse-page.js na página /performance
 //   raw/matches-l4.json     saída de tools/parse-page.js na página /matches do L4ngoni (parceiros de time)
 //   raw/reads.json          {"l4":{"role","text"},"mt":{...},"sd":{...}}  textos de leitura novos
+//   raw/agents.json         função e cor dos agentes (HenrikDev)
 //   match-cache.json        partidas já baixadas pela HenrikDev (RR, agente e horário de cada uma)
 //
 // Duas coletas gravam o mesmo arquivo, e nenhuma pode apagar o que só a outra sabe:
@@ -28,6 +29,7 @@ const MIN_ATO = 5;
 
 const data = readJSON('squad-data.json');
 if (!data) { console.error('squad-data.json não encontrado ou inválido'); process.exit(1); }
+delete data.goalsBase; // metas antigas: hoje o site calcula as da semana a partir das partidas (sai do arquivo na próxima gravação)
 const before = JSON.stringify({ ...data, updatedAt: null });
 const log = [];
 
@@ -141,6 +143,10 @@ for (const id of Object.keys(IDS)) {
 
 const mt = readJSON('raw/matches-l4.json');
 if (mt && mt.ok && !waiting.has('l4')) { data.teammates = { l4: mt.teammates.filter(t => ['Mattin', 'Snoop Dogglas'].includes(t.nick)) }; log.push('parceiros: atualizado'); }
+
+// Função e cor de cada agente: o site precisa delas para montar qualquer recorte (7 dias, só o duo…).
+const agentInfo = readJSON('raw/agents.json');
+if (agentInfo) data.agentInfo = { ...data.agentInfo, ...agentInfo };
 
 const reads = readJSON('raw/reads.json');
 if (reads && reads.l4 && reads.mt && reads.sd && JSON.stringify(reads) !== JSON.stringify(data.reads)) { data.reads = reads; data.readsAt = new Date().toISOString().slice(0, 10); log.push('textos de leitura: atualizados'); }

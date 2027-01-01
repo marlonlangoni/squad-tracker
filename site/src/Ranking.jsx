@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { asset, actNote, METRICS, TITLES, standings, fmt } from './data.js';
 import { CountUp } from './ui.jsx';
+import { Empty } from './parts.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 const PLACE = ['1º', '2º', '3º'];
@@ -61,7 +62,7 @@ function Title({ t, byKey, i }) {
   );
 }
 
-export default function Ranking({ squad }) {
+export default function Ranking({ squad, bar, onClear }) {
   const { table, byKey, keys } = standings(squad.players);
   const titlesOf = id => TITLES.filter(t => byKey[t.k]?.[0]?.id === id).length;
   return (
@@ -76,7 +77,8 @@ export default function Ranking({ squad }) {
         {new Set(squad.players.map(p => p.act)).size > 1 && <p className="act-note">{squad.players.map(p => [p.nick, actNote(p, squad)]).filter(x => x[1]).map(([n, t]) => `${n}: ${t}`).join(' · ')}</p>}
       </div>
 
-      <Podium table={table} />
+      {bar}
+      {table.length < 2 ? <Empty onClear={onClear}>Com esse filtro {table.length ? 'só um de vocês tem partidas' : 'não há partidas'}: não dá para montar o ranking.</Empty> : <Podium table={table} />}
 
       <section className="rk-section">
         <header className="panel-h"><h2>Títulos</h2><span>{TITLES.length} títulos · {table.map(r => `${r.p.nick} ${titlesOf(r.p.id)}`).join(' · ')}</span></header>

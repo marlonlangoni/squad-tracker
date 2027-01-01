@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { asset, rankPT, rIdx, rName, actKey, fmt } from './data.js';
-import { CountUp } from './ui.jsx';
+import { asset, rankPT, rIdx, rName, actKey, actLabel, fmt } from './data.js';
+import EloCurve from './EloCurve.jsx';
+import { Goals, Feats } from './Goals.jsx';
+import { Seg, useWidth } from './parts.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 const TIER_PT = ['Ferro', 'Bronze', 'Prata', 'Ouro', 'Platina', 'Diamante', 'Ascendente', 'Imortal', 'Radiante'];
@@ -27,11 +29,14 @@ function EloChart({ players }) {
   const series = players.map(p => ({ p, pts: (p.history || []).map(h => ({ act: h[0], r: rIdx(h[1]), rank: h[1], wr: h[2] })).filter(x => x.r != null && acts.includes(x.act)).sort((a, b) => actKey(a.act) - actKey(b.act)) }));
   const all = series.flatMap(s => s.pts.map(x => x.r));
   const lo = Math.max(0, Math.floor((Math.min(...all) - 1) / 3) * 3), hi = Math.min(24, Math.ceil((Math.max(...all) + 2) / 3) * 3);
-  const W = 1000, H = 380, L = 96, R = 24, T = 18, B = 44;
+  // Desenhado na largura real da tela: no celular some o nome do elo (fica o ícone) e os textos não encolhem.
+  const [ref, width] = useWidth(1000), small = width < 560, W = Math.max(width, showAll ? 640 : 0);
+  const H = small ? 270 : 380, L = small ? 40 : 146, R = small ? 16 : 24, T = 18, B = small ? 34 : 44, ico = small ? 26 : 32;
+  useEffect(() => { if (ref.current) ref.current.scrollLeft = ref.current.scrollWidth; }, [showAll, W, ref]);
   const x = a => L + (acts.length === 1 ? (W - L - R) / 2 : (acts.indexOf(a) / (acts.length - 1)) * (W - L - R));
   const y = r => T + (1 - (r + 0.5 - lo) / (hi - lo)) * (H - T - B);
   const ticks = []; for (let t = lo; t < hi; t += 3) ticks.push(t);
-  const labelEvery = Math.ceil(acts.length / 10);
+  const labelEvery = Math.ceil(acts.length / Math.max(2, Math.floor((W - L - R) / (small ? 54 : 92))));
 
   return (
     <div className="elo">
@@ -48,28 +53,28 @@ function EloChart({ players }) {
           </button>
         )}
       </div>
-      <div className={'elo-wrap' + (showAll ? ' all' : '')}>
-        <svg key={showAll ? 'all' : 'recent'} viewBox={`0 0 ${W} ${H}`} className="elo-svg" role="img" aria-label="Elo de cada jogador ao longo dos atos">
+      <div className="elo-wrap" ref={ref}>
+        <svg key={showAll ? 'all' : 'recent'} width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="elo-svg" role="img" aria-label="Elo de cada jogador ao longo dos atos">
           {ticks.map(t => (
             <g key={t}>
               <rect x={L} y={y(t + 2.5)} width={W - L - R} height={y(t - 0.5) - y(t + 2.5)} className={(t / 3) % 2 ? 'band b' : 'band'} />
-              <image href={asset.rank(rName(t))} x={8} y={(y(t - 0.5) + y(t + 2.5)) / 2 - 16} width="32" height="32" />
-              <text x={46} y={(y(t - 0.5) + y(t + 2.5)) / 2 + 4} className="elo-tier">{TIER_PT[t / 3]}</text>
+              <image href={asset.rank(rName(t))} x={small ? 2 : 8} y={(y(t - 0.5) + y(t + 2.5)) / 2 - ico / 2} width={ico} height={ico} />
+              {!small && <text x={46} y={(y(t - 0.5) + y(t + 2.5)) / 2 + 4} className="elo-tier">{TIER_PT[t / 3]}</text>}
             </g>
           ))}
-          {acts.map((a, i) => i % labelEvery === 0 || i === acts.length - 1 ? (
-            <text key={a} x={x(a)} y={H - 14} textAnchor="middle" className="elo-act">{a.replace(': ', ' ')}</text>
+          {acts.map((a, i) => (acts.length - 1 - i) % labelEvery === 0 ? (
+            <text key={a} x={Math.min(x(a), W - 22)} y={H - 12} textAnchor="middle" className="elo-act">{a.replace(': ', ' ')}</text>
           ) : null)}
           {series.map(({ p, pts }, si) => {
             if (hidden.has(p.id) || !pts.length) return null;
             const d = pts.map((q, i) => `${i ? 'L' : 'M'}${x(q.act).toFixed(1)} ${y(q.r).toFixed(1)}`).join(' ');
             return (
               <g key={p.id} style={{ color: p.color }}>
-                <motion.path d={d} fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"
+                <motion.path d={d} fill="none" stroke="currentColor" strokeWidth={small ? 2.5 : 3} strokeLinejoin="round" strokeLinecap="round"
                   initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: EASE, delay: si * 0.2 }}
                   style={{ filter: `drop-shadow(0 0 6px ${p.color})` }} />
                 {pts.map((q, i) => (
-                  <motion.circle key={q.act} cx={x(q.act)} cy={y(q.r)} r={i === pts.length - 1 ? 7 : 4.5} fill={i === pts.length - 1 ? 'currentColor' : '#0b0f1a'} stroke="currentColor" strokeWidth="2.5"
+                  <motion.circle key={q.act} cx={x(q.act)} cy={y(q.r)} r={i === pts.length - 1 ? (small ? 5.5 : 7) : small ? 3.5 : 4.5} fill={i === pts.length - 1 ? 'currentColor' : '#0b0f1a'} stroke="currentColor" strokeWidth="2.5"
                     className="elo-pt" tabIndex={0}
                     data-tip={`${p.nick} · ${q.act}: ${rankPT(q.rank)}${q.wr != null ? ` · ${fmt(q.wr, 0)}% de vitórias` : ''}`}
                     initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 + si * 0.2 + (i / pts.length) * 1.4, type: 'spring', stiffness: 300, damping: 18 }} />
@@ -104,7 +109,7 @@ function Form({ p }) {
       </div>
       <motion.div className="form-dots" initial="h" whileInView="s" viewport={{ once: true }} variants={{ s: { transition: { staggerChildren: 0.035 } } }}>
         {rows.map((r, i) => (
-          <motion.span key={i} className={'dot-' + r.res} tabIndex={0}
+          <motion.a key={i} className={'dot-' + r.res} href={r.id ? `#/partida/${r.id}` : undefined} aria-label={`${r.map}, ${r.us} a ${r.them}`}
             data-tip={`${r.map} ${r.us}:${r.them} · ${r.k}/${r.dth}/${r.a} · ACS ${r.acs}`}
             variants={{ h: { opacity: 0, scaleY: 0.2 }, s: { opacity: 1, scaleY: 1, transition: { duration: 0.35, ease: EASE } } }} />
         ))}
@@ -119,65 +124,30 @@ function Form({ p }) {
   );
 }
 
-/* ---------------- metas ---------------- */
-function GoalRing({ value, color }) {
-  const r = 30, c = 2 * Math.PI * r, v = value ?? 0;
-  return (
-    <div className="goal-ring">
-      <svg viewBox="0 0 72 72" aria-hidden="true">
-        <circle cx="36" cy="36" r={r} className="ring-track" />
-        <motion.circle cx="36" cy="36" r={r} stroke={color} strokeDasharray={c} className="ring-val"
-          initial={{ strokeDashoffset: c }} whileInView={{ strokeDashoffset: c * (1 - v) }} viewport={{ once: true }} transition={{ duration: 1.4, ease: EASE, delay: 0.3 }} />
-      </svg>
-      <b><CountUp value={Math.round(v * 100)} suffix="%" delay={0.3} /></b>
-    </div>
-  );
-}
-
-function Goals({ p, setAt }) {
-  return (
-    <Reveal className="goals" >
-      <header className="goals-h" style={{ '--pc': p.color }}>
-        <img src={asset.portrait(p.card.n)} alt="" />
-        <div><small>Metas de</small><h3>{p.nick}</h3></div>
-      </header>
-      <div className="goal-list">
-        {p.goals.map((g, i) => {
-          const val = v => (v == null ? '—' : fmt(v, g.d) + g.u);
-          const prog = g.recentProgress ?? g.progress;
-          return (
-            <motion.article key={g.k} className="goal" style={{ '--pc': p.color }} initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE, delay: i * 0.08 }}>
-              <GoalRing value={prog} color={p.color} />
-              <div className="goal-body">
-                <span className="goal-title" data-tip={g.tip}>{g.low ? 'Baixar' : 'Subir'} <b>{g.label}</b> de {val(g.from)} para <b className="goal-target">{val(g.target)}</b></span>
-                {g.rival && <small className="goal-rival">Meta: passar o {g.rival}</small>}
-                <span className="goal-now">
-                  <span>Ato agora: <b>{val(g.now)}</b></span>
-                  {g.recent != null && <span>Últimas partidas: <b>{val(g.recent)}</b></span>}
-                </span>
-                {g.recent == null && <small className="goal-wait">Essa métrica não aparece nas partidas recentes: o anel anda a cada atualização dos números do ato.</small>}
-                <p className="goal-tip">{g.tip}</p>
-              </div>
-            </motion.article>
-          );
-        })}
-      </div>
-      <p className="note">O anel mostra quanto do caminho até a meta já foi feito{p.goals.some(g => g.recent != null) ? ', usando as últimas partidas quando possível' : ''}.{setAt ? ` Metas definidas em ${new Date(setAt).toLocaleDateString('pt-BR')}.` : ''}</p>
-    </Reveal>
-  );
-}
-
-export default function Evolucao({ squad }) {
-  const { players } = squad;
+export default function Evolucao({ squad, visit }) {
+  const { players } = squad, [who, setWho] = useState('all');
+  const ids = who === 'all' ? players.map(p => p.id) : [who];
+  // Começo de ato, ainda sem RR: a curva continua sendo a do que acabou.
+  const act = !squad.prevAct || players.some(p => squad.matches.filter(m => m.act === squad.act && m.p[p.id]?.de != null).length > 2) ? squad.act : squad.prevAct;
   return (
     <motion.main className="evo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.3 } }}>
       <div className="rk-head">
-        <p className="eyebrow"><span className="eyebrow-line" /> Evolução · histórico, forma e metas</p>
+        <p className="eyebrow"><span className="eyebrow-line" /> Evolução · elo, metas da semana e conquistas</p>
         <h1 className="title rk-title">
           <span className="title-line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE }}>DE ONDE VIEMOS,</motion.span></span>
           <span className="title-line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}>PRA ONDE VAMOS</motion.span></span>
         </h1>
       </div>
+
+      {squad.matches && <Goals squad={squad} me={visit.me} />}
+
+      {squad.matches && (
+        <Reveal className="evo-curve">
+          <header className="panel-h"><h2>Elo no ato</h2><span>partida a partida, {actLabel(act)}</span></header>
+          <Seg label="Jogador" value={who} options={[['all', 'Todos'], ...players.map(p => [p.id, p.nick])]} onChange={setWho} />
+          <EloCurve matches={squad.matches} ids={ids} act={act} height={300} />
+        </Reveal>
+      )}
 
       <Reveal className="evo-elo">
         <header className="panel-h"><h2>Histórico de elo</h2><span>pico de cada ato</span></header>
@@ -189,13 +159,7 @@ export default function Evolucao({ squad }) {
         {players.map(p => <Form key={p.id} p={p} />)}
       </Reveal>
 
-      <div className="evo-goals-h">
-        <h2>Metas</h2>
-        <p className="muted">Tiradas dos pontos fracos de cada um. Quando um amigo está logo à frente, a meta vira passar ele.</p>
-      </div>
-      <div className="evo-goals">
-        {players.map(p => <Goals key={p.id} p={p} setAt={squad.goalsSetAt} />)}
-      </div>
+      {squad.matches && <Feats squad={squad} me={visit.me} />}
     </motion.main>
   );
 }

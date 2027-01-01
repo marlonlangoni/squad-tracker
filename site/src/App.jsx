@@ -1,6 +1,7 @@
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { loadSquad, ago, actLabel, go } from './data.js';
+import { loadSquad, makeSquad, ago, actLabel, go } from './data.js';
+import { DEFAULT_FILTER, isDefault } from './matches.js';
 import { LOGO_PATH } from './logo.js';
 import Background from './Background.jsx';
 import PlayerCard from './PlayerCard.jsx';
@@ -11,6 +12,17 @@ import Versus from './Versus.jsx';
 import Ranking from './Ranking.jsx';
 import Evolucao from './Evolucao.jsx';
 import Lineups from './Lineups.jsx';
+import Together from './Together.jsx';
+import Maps from './Maps.jsx';
+import Nights from './Nights.jsx';
+import Match from './Match.jsx';
+import Retro from './Retro.jsx';
+import Promo from './Promo.jsx';
+import TabBar from './TabBar.jsx';
+import Guard from './Guard.jsx';
+import { useVisit, Hello } from './Me.jsx';
+import { FilterBar } from './parts.jsx';
+import { NAV } from './nav.js';
 import { TipLayer, GlossaryDrawer } from './Glossary.jsx';
 import { useInstall, InstallButton, InstallDrawer } from './Install.jsx';
 
@@ -34,7 +46,8 @@ async function reloadIfNewVersion() {
 }
 
 // Rotas por hash (funciona no GitHub Pages sem configuração):
-// #/  ·  #/perfil/<id>  ·  #/versus/<a>/<b>  ·  #/ranking  ·  #/evolucao  ·  #/lineups
+// #/  ·  #/perfil/<id>  ·  #/juntos/<formação>  ·  #/mapas/<mapa>  ·  #/noites/<id>  ·  #/partida/<id>
+// #/versus/<a>/<b>  ·  #/ranking  ·  #/evolucao  ·  #/lineups?agente=&mapa=  ·  #/retrospectiva
 function parseHash() {
   const h = location.hash;
   let m = /^#\/perfil\/(\w+)/.exec(h);
@@ -43,18 +56,15 @@ function parseHash() {
   if (m) return { page: 'versus', a: m[1] || 'l4', b: m[2] || 'mt' };
   if (/^#\/ranking/.test(h)) return { page: 'ranking' };
   if (/^#\/evolucao/.test(h)) return { page: 'evolucao' };
-  if (/^#\/lineups/.test(h)) return { page: 'lineups' };
+  if (/^#\/lineups/.test(h)) return { page: 'lineups', q: new URLSearchParams(h.split('?')[1] || '') };
+  m = /^#\/juntos(?:\/([a-z0-9+]+))?/.exec(h); if (m) return { page: 'juntos', form: m[1] };
+  m = /^#\/mapas(?:\/([a-z0-9-]+))?/.exec(h); if (m) return { page: 'mapas', map: m[1] };
+  m = /^#\/noites(?:\/([\w-]+))?/.exec(h); if (m) return { page: 'noites', id: m[1] };
+  m = /^#\/partida\/([\w-]+)/.exec(h); if (m) return { page: 'partida', id: m[1] };
+  if (/^#\/retrospectiva/.test(h)) return { page: 'retro' };
   return { page: 'select' };
 }
 
-const NAV = [
-  ['select', '#/', 'Squad'],
-  ['perfil', '#/perfil/l4', 'Perfil'],
-  ['versus', '#/versus', 'Versus'],
-  ['ranking', '#/ranking', 'Ranking'],
-  ['evolucao', '#/evolucao', 'Evolução'],
-  ['lineups', '#/lineups', 'Lineups'],
-];
 
 export default function App() {
   const [squad, setSquad] = useState(null);
@@ -63,6 +73,7 @@ export default function App() {
   const [hover, setHover] = useState(null);
   const [locked, setLocked] = useState(null);
   const [gloss, setGloss] = useState(false);
+  const [filter, setFilter] = useState(DEFAULT_FILTER);
   const inst = useInstall();
   // Link de convite: ...?instalar abre a gaveta de instalação (menos quando já está aberto como app).
   const [instOpen, setInstOpen] = useState(() => new URLSearchParams(location.search).has('instalar') && !inst.installed);
@@ -113,10 +124,20 @@ export default function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
-  const players = squad?.players || [];
+  const visit = useVisit(squad);
+  // Quem está usando o app aparece primeiro na tela inicial.
+  const players = useMemo(() => [...(squad?.players || [])].sort((a, b) => (b.id === visit.me) - (a.id === visit.me)), [squad, visit.me]);
+  // Filtro de período e formação: vale para Perfil, Duo e trio, Mapas, Versus e Ranking. No perfil de quem não está
+  // na formação escolhida, a formação volta para "todas" em vez de mostrar uma tela vazia.
+  const eff = useMemo(() => (route.page === 'perfil' && !['all', 'solo'].includes(filter.form) && !filter.form.split('+').includes(route.id)) || (route.page !== 'perfil' && filter.form === 'solo') ? { ...filter, form: 'all' } : filter, [filter, route.page, route.id]);
+  const view = useMemo(() => (squad && !isDefault(eff) ? makeSquad(squad.raw, eff) : squad), [squad, eff]);
+  // A página de uma partida não está no menu: acende "Noites", que é de onde se chega nela.
+  const tab = route.page === 'partida' ? 'noites' : route.page;
   const profilePlayer = route.page === 'perfil' ? players.find(p => p.id === route.id) : null;
+  const shownPlayer = route.page === 'perfil' ? view?.players.find(p => p.id === route.id) : null;
   const focus = profilePlayer || players.find(p => p.id === (locked || hover));
-  const bgMap = focus ? focus.bestMap.n : squad?.squadMap?.n;
+  const matchOpen = route.page === 'partida' ? squad?.matches?.find(m => m.id === route.id) : null;
+  const bgMap = matchOpen ? matchOpen.map : focus ? focus.bestMap.n : squad?.squadMap?.n;
 
   const lock = useCallback(id => setLocked(cur => (cur === id ? null : id)), []);
 
@@ -159,16 +180,16 @@ export default function App() {
         </motion.a>
         <nav className="topnav" aria-label="Telas">
           {NAV.map(([page, href, label]) => (
-            <a key={page} href={page === 'perfil' && route.page === 'perfil' ? location.hash : href} className={route.page === page ? 'on' : ''} aria-current={route.page === page ? 'page' : undefined}>
+            <a key={page} href={page === 'perfil' ? (route.page === 'perfil' ? location.hash : `#/perfil/${visit.me || 'l4'}`) : href} className={tab === page ? 'on' : ''} aria-current={route.page === page ? 'page' : undefined}>
               {label}
-              {route.page === page && <motion.span layoutId="nav-ink" className="topnav-ink" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
+              {tab === page && <motion.span layoutId="nav-ink" className="topnav-ink" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
             </a>
           ))}
         </nav>
         {squad && (
           <motion.div className="topbar-meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }}>
-            <span className="chip" data-tip={squad.next ? `O ${actLabel(squad.next.act)} já começou. Os números de cada um viram quando ele fizer 5 partidas no ato novo.` : undefined}><span className="dot" /><span className="hide-sm">Competitivo · </span>{actLabel(squad.act)}</span>
-            <span className="muted">Dados {ago(squad.updatedAt)}</span>
+            <span className="chip" data-tip={squad.next ? `O ${actLabel(squad.next.act)} já começou. Os números de cada um viram quando ele fizer 5 partidas no ato novo.` : undefined}><span className="dot" />{actLabel(squad.act)}</span>
+            <span className="muted topbar-ago">Dados {ago(squad.updatedAt)}</span>
             <button type="button" className={'gloss-btn refresh-btn' + (refreshing ? ' is-busy' : '')} onClick={() => refresh()} disabled={refreshing} aria-label="Atualizar os dados" data-tip="Buscar partidas novas">
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
             </button>
@@ -178,10 +199,12 @@ export default function App() {
         )}
       </header>
 
+      <Guard resetOn={[route, squad, eff]}>
       <AnimatePresence mode="wait">
         {routeKey === 'select' ? (
           <motion.main key="select" className="select" exit={{ opacity: 0, y: -24, transition: { duration: 0.35, ease: [0.7, 0, 0.84, 0] } }}>
             <div className="select-head">
+              <div>
               <motion.p className="eyebrow" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.7, ease: EASE }}>
                 <span className="eyebrow-line" /> Squad de 3 · temporada atual
               </motion.p>
@@ -192,6 +215,8 @@ export default function App() {
                   </span>
                 ))}
               </h1>
+              </div>
+              {squad?.matches && <Hello squad={squad} visit={visit} />}
             </div>
 
             <div className={'cards' + (locked ? ' has-lock' : '')} role="list">
@@ -203,22 +228,35 @@ export default function App() {
               ))}
             </div>
 
-            {squad && <SquadBar squad={squad} onProfile={() => go(`#/perfil/${locked || hover || players[0].id}`)} />}
+            {squad && <SquadBar squad={squad} />}
           </motion.main>
         ) : squad && routeKey === 'perfil' && profilePlayer ? (
-          <Profile key="perfil" squad={squad} p={profilePlayer} />
+          <Profile key="perfil" squad={view} all={squad} p={shownPlayer} id={route.id} filter={eff} onFilter={setFilter} />
         ) : squad && routeKey === 'versus' ? (
-          <Versus key="versus" squad={squad} aId={route.a} bId={route.b} />
+          <Versus key="versus" squad={view} all={squad} aId={route.a} bId={route.b} bar={<FilterBar squad={view} filter={eff} onChange={setFilter} />} onClear={() => setFilter(DEFAULT_FILTER)} />
         ) : squad && routeKey === 'ranking' ? (
-          <Ranking key="ranking" squad={squad} />
+          <Ranking key="ranking" squad={view} bar={<FilterBar squad={view} filter={eff} onChange={setFilter} />} onClear={() => setFilter(DEFAULT_FILTER)} />
+        ) : squad?.matches && routeKey === 'juntos' ? (
+          <Together key="juntos" squad={squad} form={route.form} filter={eff} onFilter={setFilter} />
+        ) : squad?.matches && routeKey === 'mapas' ? (
+          <Maps key="mapas" squad={squad} slug={route.map} filter={eff} onFilter={setFilter} />
+        ) : squad?.matches && routeKey === 'noites' ? (
+          <Nights key="noites" squad={squad} id={route.id} />
+        ) : squad?.matches && routeKey === 'partida' ? (
+          <Match key={'partida-' + route.id} squad={squad} m={matchOpen} />
+        ) : squad?.matches && routeKey === 'retro' ? (
+          <Retro key="retro" squad={squad} />
+        ) : squad && ['juntos', 'mapas', 'noites', 'partida', 'retro'].includes(routeKey) ? (
+          <motion.main key="sem-partidas" className="state-msg">Não consegui carregar as partidas. Toque em ↻ para tentar de novo.</motion.main>
         ) : squad && routeKey === 'evolucao' ? (
-          <Evolucao key="evolucao" squad={squad} />
+          <Evolucao key="evolucao" squad={squad} visit={visit} />
         ) : squad && routeKey === 'lineups' ? (
-          <Lineups key="lineups" squad={squad} />
+          <Lineups key="lineups" squad={squad} start={route.q} />
         ) : squad ? (
           <motion.main key="404" className="state-msg">Jogador não encontrado. <a href="#/">Voltar</a></motion.main>
         ) : null}
       </AnimatePresence>
+      </Guard>
 
       {/* varredura diagonal a cada troca de tela */}
       <AnimatePresence initial={false}>
@@ -239,6 +277,8 @@ export default function App() {
         )}
       </AnimatePresence>
 
+      {squad && <Guard quiet resetOn={[squad]}><Promo squad={squad} /></Guard>}
+      {squad && <TabBar page={tab} me={visit.me} onGloss={() => setGloss(true)} inst={inst} onInstall={() => setInstOpen(true)} visit={visit} />}
       <GlossaryDrawer open={gloss} onClose={() => setGloss(false)} />
       <InstallDrawer open={instOpen} onClose={() => setInstOpen(false)} inst={inst} />
       <TipLayer />
