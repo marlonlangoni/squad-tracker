@@ -35,16 +35,12 @@ jobs:
 
       # Monta sempre: o build-data só regrava o arquivo quando algum número muda de verdade.
       - name: Montar squad-data.json
-        shell: bash
-        run: |
-          node tools/build-data.mjs | tee build.log
-          if grep -q 'ATO NOVO' build.log; then node tools/snapshot-goals.mjs --novo; else node tools/snapshot-goals.mjs; fi
-          rm build.log
+        run: node tools/build-data.mjs
 
       - name: Ver se algo mudou
         id: novo
         run: |
-          git add -A -- squad-data.json match-cache.json atos
+          git add -A -- squad-data.json match-cache.json match-details.json map-info.json atos
           if git diff --cached --quiet; then
             echo "mudou=false" >> "$GITHUB_OUTPUT"; echo "Nada novo."
           else

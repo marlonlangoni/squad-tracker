@@ -11,3 +11,9 @@ site/.claude/
 
 # app portátil baixado para testar (o oficial fica na Release do GitHub)
 /SquadTracker.exe
+
+# gerados por site/scripts/sync-data.mjs antes de cada build
+site/public/squad-data.json
+site/public/lineups.json
+site/public/partidas.json
+site/public/mapas/
