@@ -6,13 +6,14 @@
 //   raw/overview-<id>.json  saída de tools/parse-page.js na página /overview?...&season=<id>  (id = l4, mt, sd)
 //   raw/performance-<id>.json  saída de tools/parse-page.js na página /performance
 //   raw/matches-l4.json     saída de tools/parse-page.js na página /matches do L4ngoni (parceiros de time)
-//   raw/reads.json          {"l4":{"role","text"},"mt":{...},"sd":{...}}  textos de leitura novos
 //   raw/agents.json         função e cor dos agentes (HenrikDev)
 //   match-cache.json        partidas já baixadas pela HenrikDev (RR, agente e horário de cada uma)
 //
 // Duas coletas gravam o mesmo arquivo, e nenhuma pode apagar o que só a outra sabe:
 //   - Tracker Score e percentis ("top 20%") só existem no Tracker.gg: ficam em players[id].trn, com a data.
 //   - RR, agente, horário e id de cada partida só existem na HenrikDev: as últimas partidas saem sempre do cache.
+//
+// Os textos de análise (reads) passam por aqui sem mudar: quem grava é site/scripts/textos.mjs.
 //
 // Virada de ato: o ato novo só assume os números de um jogador depois de MIN_ATO partidas dele. Até lá os números
 // do ato anterior continuam valendo e players[id].novo conta como anda o começo do ato. Quando vira, os números
@@ -147,9 +148,6 @@ if (mt && mt.ok && !waiting.has('l4')) { data.teammates = { l4: mt.teammates.fil
 // Função e cor de cada agente: o site precisa delas para montar qualquer recorte (7 dias, só o duo…).
 const agentInfo = readJSON('raw/agents.json');
 if (agentInfo) data.agentInfo = { ...data.agentInfo, ...agentInfo };
-
-const reads = readJSON('raw/reads.json');
-if (reads && reads.l4 && reads.mt && reads.sd && JSON.stringify(reads) !== JSON.stringify(data.reads)) { data.reads = reads; data.readsAt = new Date().toISOString().slice(0, 10); log.push('textos de leitura: atualizados'); }
 
 // Só grava se algum número mudou: assim o "Dados há X" do site conta desde a última novidade e a coleta não faz commit à toa.
 if (JSON.stringify({ ...data, updatedAt: null }) === before) {

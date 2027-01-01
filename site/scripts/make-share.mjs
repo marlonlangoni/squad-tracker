@@ -1,5 +1,6 @@
 // Gera a imagem de prévia do link (WhatsApp, Discord…) e os ícones do app.
-// Uso: npm run share   (rodar de novo quando o elo de alguém mudar)
+// Uso: npm run share                                   tudo
+//      node site/scripts/make-share.mjs --so-previa   só a imagem do link (site/scripts/textos.mjs chama quando o elo muda)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,8 @@ const TIER_PT = { Iron: 'Ferro', Bronze: 'Bronze', Silver: 'Prata', Gold: 'Ouro'
 const rankPT = r => { const [t, d] = r.split(' '); return (TIER_PT[t] || t) + (d ? ' ' + d : ''); };
 // Os números vêm como valor puro (HenrikDev) ou como [valor, percentil] (Tracker.gg).
 const V = x => (Array.isArray(x) ? x[0] : x);
+// Nas partidas de colocação do ato novo ainda não há elo: vale o do fim do ato passado.
+const rankOf = p => (/unrated|unranked/i.test(p.rank || '') && p.lastRank) || p.rank;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const P = [
@@ -35,7 +38,7 @@ const cards = P.map((p, i) => {
       <polygon points="${x},${cardY} ${x + colW - 22},${cardY} ${x + colW},${cardY + 22} ${x + colW},${cardY + cardH} ${x + 22},${cardY + cardH} ${x},${cardY + cardH - 22}" fill="rgba(11,15,26,0.82)" stroke="${p.color}" stroke-width="2"/>
       <rect x="${x}" y="${cardY}" width="60" height="4" fill="${p.color}"/>
       <text x="${x + 24}" y="${cardY + 150}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-style="italic" font-size="${Math.min(44, Math.floor((colW - 48) / (p.nick.length * 0.76)))}" fill="#ece8e1">${esc(p.nick.toUpperCase())}</text>
-      <text x="${x + 24}" y="${cardY + 190}" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="${p.color}">${esc(rankPT(pl.rank).toUpperCase())}</text>
+      <text x="${x + 24}" y="${cardY + 190}" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="${p.color}">${esc(rankPT(rankOf(pl)).toUpperCase())}</text>
       <text x="${x + 24}" y="${cardY + 224}" font-family="Arial, sans-serif" font-size="20" fill="#9aa1b2">K/D ${(+V(pl.s.kDRatio)).toFixed(2).replace('.', ',')}  ·  ${Math.round(V(pl.s.matchesWinPct))}% vitórias</text>
     </g>`;
 }).join('');
@@ -56,12 +59,13 @@ const overlay = Buffer.from(`
 </svg>`);
 
 const icons = await Promise.all(P.map(async (p, i) => {
-  const r = await sharp(path.join(PUB, 'assets/ranks', slug(data.players[p.id].rank) + '.webp')).resize(84, 84, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  const r = await sharp(path.join(PUB, 'assets/ranks', slug(rankOf(data.players[p.id])) + '.webp')).resize(84, 84, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
   return { input: r, left: Math.round(x0 + i * (colW + gap) + colW - 108), top: cardY + 26 };
 }));
 
 await sharp(bg).composite([{ input: overlay }, ...icons]).png({ compressionLevel: 9 }).toFile(path.join(PUB, 'og.png'));
 console.log('og.png gerado');
+if (process.argv.includes('--so-previa')) process.exit(0);
 
 /* ---------- ícones do app ---------- */
 // k = tamanho da marca no quadro. O ícone de 512 é "maskable" (Android corta em círculo): a marca precisa caber
