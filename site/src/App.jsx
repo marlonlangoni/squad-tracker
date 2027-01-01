@@ -167,7 +167,7 @@ export default function App() {
         </nav>
         {squad && (
           <motion.div className="topbar-meta" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 0.8 }}>
-            <span className="chip"><span className="dot" /><span className="hide-sm">Competitivo · </span>{actLabel(squad.act)}</span>
+            <span className="chip" data-tip={squad.next ? `O ${actLabel(squad.next.act)} já começou. Os números de cada um viram quando ele fizer 5 partidas no ato novo.` : undefined}><span className="dot" /><span className="hide-sm">Competitivo · </span>{actLabel(squad.act)}</span>
             <span className="muted">Dados {ago(squad.updatedAt)}</span>
             <button type="button" className={'gloss-btn refresh-btn' + (refreshing ? ' is-busy' : '')} onClick={() => refresh()} disabled={refreshing} aria-label="Atualizar os dados" data-tip="Buscar partidas novas">
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
@@ -228,7 +228,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {lockedPlayer && routeKey === 'select' && <LockPanel key="panel" p={lockedPlayer} onClose={() => setLocked(null)} onOpen={() => go(`#/perfil/${lockedPlayer.id}`)} />}
+        {lockedPlayer && routeKey === 'select' && <LockPanel key="panel" p={lockedPlayer} squad={squad} onClose={() => setLocked(null)} onOpen={() => go(`#/perfil/${lockedPlayer.id}`)} />}
       </AnimatePresence>
 
       <AnimatePresence>
@@ -244,7 +244,7 @@ export default function App() {
       <TipLayer />
 
       <footer className="legal">
-        Squad Tracker é um projeto de fãs, sem fins lucrativos, e não é endossado pela Riot Games. Valorant e todas as artes relacionadas são marcas e propriedade da Riot Games, Inc. Dados: Tracker.gg.
+        Squad Tracker é um projeto de fãs, sem fins lucrativos, e não é endossado pela Riot Games. Valorant e todas as artes relacionadas são marcas e propriedade da Riot Games, Inc. Dados: HenrikDev API e Tracker.gg.
       </footer>
     </div>
   );

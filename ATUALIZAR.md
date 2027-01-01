@@ -12,8 +12,8 @@ Jogadores: Marlon `L4ngoni#1989` (id `l4`), Henrique `Mattin#1993` (id `mt`), Do
 
 ## Atualização automática (HenrikDev API)
 
-O workflow "Atualizar dados (HenrikDev)" (`.github/workflows/atualizar-dados.yml`) roda a cada 3 horas no GitHub:
-coleta com `tools/collect-henrik.mjs`, monta com `tools/build-data.mjs`, ajusta as metas e, se alguém jogou, faz commit e republica o site.
+O workflow "Atualizar dados (HenrikDev)" (`.github/workflows/atualizar-dados.yml`) roda a cada 30 minutos no GitHub (o cron-job.org dispara; o agendamento de 3 em 3 horas do próprio GitHub fica de reserva):
+coleta com `tools/collect-henrik.mjs`, monta com `tools/build-data.mjs`, ajusta as metas e, se algum número mudou, faz commit e republica o site.
 Ele precisa do segredo `HENRIK_API_KEY` no repositório. Para rodar na hora: aba Actions > "Atualizar dados (HenrikDev)" > Run workflow.
 
 Para rodar no PC: a chave fica no arquivo `.env` da raiz (`HENRIK_API_KEY=HDEV-...`, fora do git). Depois:
@@ -24,6 +24,19 @@ Para rodar no PC: a chave fica no arquivo `.env` da raiz (`HENRIK_API_KEY=HDEV-.
 `match-cache.json` guarda um resumo de cada partida já baixada, para cada execução só buscar as novas. Ele vai para o git.
 O resumo inclui o RR que cada um ganhou ou perdeu na partida (`rr`) e o elo depois dela (`elo`), vindos de duas fontes da API: o histórico ao vivo (`v2/mmr-history`, só as últimas 20 partidas) e o arquivo (`v1/stored-mmr-history`, que vai mais longe mas pode passar dias sem receber partida nova, sem dar erro). O ao vivo é o que vale; o arquivo só preenche o que falta. No cache o RR fica para sempre. Se a coleta parar por mais de 20 partidas, o RR das que ficaram para trás pode se perder. Quando falta RR nas últimas 20, o log da coleta mostra um aviso. O painel "Elo e MMR" usa a média de RR por vitória e por derrota do ato para estimar o MMR.
 
+### Duas coletas, um arquivo
+
+A HenrikDev (automática) e o Tracker.gg (pelo navegador, opcional) gravam o mesmo `squad-data.json`. O `tools/build-data.mjs` garante que nenhuma apague o que só a outra sabe:
+
+- **Só o Tracker.gg tem** o Tracker Score e os percentis. Ficam em `players[id].trn`, com a data, e o site mostra de quando são.
+- **Só a HenrikDev tem** o RR, o agente, o horário e o id de cada partida. As últimas partidas (`recent`) saem sempre do `match-cache.json`, qualquer que seja a coleta que rodou.
+
+O arquivo só é regravado quando algum número muda de verdade.
+
+### Virada de ato
+
+O ato novo só assume os números de um jogador depois de 5 partidas dele (`MIN_ATO` no `build-data.mjs`). Até lá o site continua com os números do ato anterior e mostra à parte como está o começo do ato (`players[id].novo`). Quando vira, os números finais ficam em `prev` (o site chama de ato passado) e em `atos/<ato>.json`, que vai para o git. Quem ainda não jogou o ato novo aparece com aviso de que os números são do anterior.
+
 `trn-baseline.json` é o ponto de partida do ato atual: os números do Tracker.gg de 25/11/2026. A lista de partidas da Riot não volta até o começo do ato, então a coleta soma só as partidas jogadas depois desse momento. No ato seguinte esse arquivo deixa de valer sozinho, e tudo passa a vir da HenrikDev.
 
 O que a HenrikDev não tem: percentis ("top 20%"), Tracker Score e HS% por arma. Sem eles, o site compara vocês três entre si e mostra ACS no lugar do Tracker Score.
@@ -31,7 +44,7 @@ Os textos de leitura (`reads`) continuam sendo escritos à mão (passo 7). A ima
 
 ## Coleta pelo navegador (Tracker.gg)
 
-Use só se quiser os percentis e o Tracker Score de volta. Depois do passo 6, rode `node tools/collect-henrik.mjs --base` e faça commit do `trn-baseline.json`: assim a coleta automática passa a somar as partidas novas em cima desses números.
+Não é mais necessária para o site funcionar: ela só acrescenta os percentis e o Tracker Score. Antes de começar, rode `git pull` na `main`, para partir das últimas partidas que a HenrikDev publicou. Depois do passo 6, rode `node tools/collect-henrik.mjs --base` e faça commit do `trn-baseline.json`: assim a coleta automática passa a somar as partidas novas em cima desses números.
 
 ## Passo a passo
 

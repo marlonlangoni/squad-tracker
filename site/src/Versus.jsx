@@ -1,7 +1,7 @@
 import { useMemo, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useAnimate } from 'motion/react';
-import { asset, rankPT, METRICS, VS_GROUPS, cmp, fmt, go } from './data.js';
-import { CountUp, Corners } from './ui.jsx';
+import { asset, rankPT, actNote, METRICS, VS_GROUPS, cmp, fmt, go } from './data.js';
+import { CountUp, Corners, RankIcon } from './ui.jsx';
 import VsClash from './VsClash.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -18,7 +18,7 @@ function Fighter({ p, side, others, onPick }) {
           <span className="fighter-agent" aria-hidden="true">{p.card.n}</span>
           <img className="fighter-art" src={asset.pose(p.card.n)} alt="" draggable="false" />
           <div className="fighter-info">
-            <span className="fighter-rank"><img src={asset.rank(p.rank)} alt="" />{rankPT(p.rank)}</span>
+            <span className="fighter-rank"><RankIcon rank={p.rank} width="22" height="22" />{rankPT(p.rank)}</span>
             <b className="fighter-nick">{p.nick}</b>
             <span className="fighter-name">{p.name} · {p.card.n}</span>
           </div>
@@ -113,6 +113,8 @@ export default function Versus({ squad, aId, bId }) {
         </div>
         <Fighter p={b} side="b" others={players.filter(p => p.id !== b.id)} onPick={id => pick('b', id)} />
       </section>
+
+      {a.act !== b.act && <p className="act-note is-wide">{[a, b].map(p => [p.nick, actNote(p, squad)]).filter(x => x[1]).map(([n, t]) => `${n}: ${t}`).join(' · ')}</p>}
 
       <div className="vs-sticky">
         <span style={{ color: a.color }}>{a.nick}</span>

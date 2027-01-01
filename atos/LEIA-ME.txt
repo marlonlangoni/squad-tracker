@@ -1,0 +1,1 @@
+Um arquivo por ato encerrado, com os números finais de cada jogador. Gravado por tools/build-data.mjs na virada do ato.

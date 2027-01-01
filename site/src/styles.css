@@ -180,6 +180,10 @@ button { font: inherit; color: inherit; }
 .pcard-nick { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(30px, 3vw, 40px); line-height: 0.95; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pcard-name { font-size: 13px; color: var(--muted); }
 .pcard-name span { color: var(--pc); font-family: var(--hud); font-weight: 600; }
+.pcard-novo { display: inline-block; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--line-2); font-style: normal; font-family: var(--hud); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--text); vertical-align: 1px; }
+/* aviso de números de outro ato (começo de ato) */
+.act-note { display: inline-block; margin: 8px 0 0; padding: 6px 12px; border-left: 2px solid var(--pc, var(--red)); background: rgba(255, 255, 255, 0.05); font-size: 12.5px; color: #c6c9d2; }
+.act-note.is-wide { display: block; margin: 14px 0 0; }
 .pcard-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 0 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .pcard-stats > span { padding: 9px 0 8px; display: flex; flex-direction: column; }
 .pcard-stats > span + span { padding-left: 12px; border-left: 1px solid var(--line); }
@@ -270,7 +274,7 @@ button { font: inherit; color: inherit; }
 .mini-weapon img { position: absolute; right: 8px; top: 8px; width: 56%; max-height: 44px; object-fit: contain; object-position: right top; opacity: 0.9; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); }
 .mini-weapon > span { z-index: 1; }
 .lock-mmr { align-items: center; gap: 14px; min-height: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 14%, transparent), transparent); }
-.lock-mmr img { width: 48px; height: 48px; }
+.lock-mmr img, .lock-mmr svg { width: 48px; height: 48px; flex: none; }
 .soon { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 
 .legal { padding: 18px clamp(16px, 4vw, 48px) 22px; font-size: 11px; color: #5d6578; text-align: center; max-width: 900px; margin: 0 auto; }

@@ -315,6 +315,10 @@ function mergeGroups(base, add) {
   }
   return [...map.values()].sort((x, y) => y.m - x.m);
 }
+// Elo em número, como a API manda: 100 pontos por divisão, a partir do Ferro 1. Até Ascendente 3 dá para voltar do número para o nome.
+const TIERS = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Ascendant', 'Immortal', 'Radiant'];
+const tierIdx = t => { const [n, d] = String(t || '').split(' '), i = TIERS.indexOf(n); return i < 0 ? -1 : n === 'Radiant' ? 24 : i * 3 + (+d || 1) - 1; };
+const tierOfElo = e => (typeof e === 'number' && e >= 0 && e < 2100 ? `${TIERS[Math.floor(e / 300)]} ${Math.floor(e / 100) % 3 + 1}` : null);
 const actKey = a => { const m = /^(E|V)(\d+):\s*A(\d+)/.exec(a || ''); if (!m) return 0; return m[1] === 'E' ? +m[2] * 10 + +m[3] : 100 + (+m[2] - 25) * 10 + +m[3]; };
 
 if (process.argv.includes('--base')) {
@@ -453,8 +457,10 @@ for (const [id, a] of Object.entries(accounts)) {
     s = fresh.s; ag = agNew; roles = rolesNew; agentCount = ag.length;
   }
   profile[a.riot] = {
-    season, seasonName: act, level: a.level,
+    source: 'henrikdev', season, seasonName: act, level: a.level,
     rank: mmr.current?.tier?.name, peak: mmr.peak?.tier?.name,
+    // Partidas de colocação que faltam para sair o elo do ato, e escudos que seguram a queda de elo.
+    need: mmr.current?.games_needed_for_rating || null, shields: mmr.current?.is_at_rank_protected_tier ? mmr.current.rank_protection_shields ?? null : null,
     // Mesmo pico que o site já mostra: mantém o ato de lá (as duas fontes às vezes discordam de qual ato foi).
     peakAct: existing?.players?.[id]?.peak === mmr.peak?.tier?.name && existing?.players?.[id]?.peakAct ? existing.players[id].peakAct : actName(mmr.peak?.season?.short),
     s, agentCount,
@@ -472,7 +478,9 @@ for (const [id, a] of Object.entries(accounts)) {
     if (!name || !tier || /unrated|unranked/i.test(tier) || !x.games || actKey(name) <= last || hist.has(name)) continue;
     hist.set(name, [name, tier, r1(div(x.wins, x.games) * 100)]);
   }
-  if (act && mmr.current?.tier?.name && !/unrated/i.test(mmr.current.tier.name)) hist.set(act, [act, mmr.current.tier.name, r1(V(s.matchesWinPct))]);
+  // O gráfico mostra o pico de cada ato: no ato atual vale o maior entre o que já estava, o elo de agora e o das partidas.
+  const top = [hist.get(act)?.[1], mmr.current?.tier?.name, ...all.map(({ s: x }) => tierOfElo(x.elo))].filter(t => tierIdx(t) >= 0).sort((x, y) => tierIdx(y) - tierIdx(x))[0];
+  if (act && top) hist.set(act, [act, top, r1(V(s.matchesWinPct))]);
   const history = [...hist.values()].sort((x, y) => actKey(x[0]) - actKey(y[0]));
   writeJSON(`raw/performance-${id}.json`, { ok: history.length > 0, kind: 'performance', source: 'henrikdev', history });
 

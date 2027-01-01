@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { asset, rankPT, ROLES_PT } from './data.js';
-import { CountUp, Corners } from './ui.jsx';
+import { asset, rankPT, actLabel, ROLES_PT } from './data.js';
+import { CountUp, Corners, RankIcon } from './ui.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 const SPRING = { stiffness: 220, damping: 22, mass: 0.6 };
@@ -38,7 +38,9 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
     initial: { opacity: 0, scale: 1.08 }, animate: { opacity: 1, scale: 1 },
     transition: { delay: 0.7 + index * 0.13, duration: 1.2, ease: EASE },
   };
-  const mmrUp = d.mmr.verdict === 'acima', mmrDown = d.mmr.verdict === 'abaixo';
+  const mmrUp = d.mmr?.verdict === 'acima', mmrDown = d.mmr?.verdict === 'abaixo';
+  // Começo de ato: quantas partidas já fez no ato novo e quantas faltam para sair o elo.
+  const need = p.novo?.need ?? (d.rated ? null : p.need);
 
   return (
     <motion.div
@@ -87,12 +89,12 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
 
         <span className="pcard-info">
           <span className="pcard-rank">
-            <img className="rank-ico" src={asset.rank(p.rank)} alt="" />
+            <RankIcon rank={p.rank} className="rank-ico" />
             <span>
               <span className="pcard-rank-name">{rankPT(p.rank)}</span>
-              <span className={'pcard-mmr' + (mmrUp ? ' up' : mmrDown ? ' down' : '')}>
-                MMR ≈ {d.mmr.rankPT}{mmrUp ? ' ▲' : mmrDown ? ' ▼' : ''}
-              </span>
+              {d.rated
+                ? d.mmr && <span className={'pcard-mmr' + (mmrUp ? ' up' : mmrDown ? ' down' : '')}>MMR ≈ {d.mmr.rankPT}{mmrUp ? ' ▲' : mmrDown ? ' ▼' : ''}</span>
+                : <span className="pcard-mmr">{need ? `${need === 1 ? 'falta 1 partida' : `faltam ${need} partidas`}` : 'em colocação'}{p.lastRank ? ` · antes, ${rankPT(p.lastRank)}` : ''}</span>}
               {d.prog && <>
                 <span className="rr-bar" aria-hidden="true">
                   <motion.i initial={{ scaleX: 0 }} animate={{ scaleX: d.prog.rr / 100 }} transition={{ delay: 1 + index * 0.13, duration: 1.2, ease: EASE }} />
@@ -102,7 +104,7 @@ export default function PlayerCard({ p, index, dim, locked, onHover, onLock }) {
             </span>
           </span>
           <span className="pcard-nick">{p.nick}</span>
-          <span className="pcard-name">{p.name} <span>#{p.tag}</span></span>
+          <span className="pcard-name">{p.name} <span>#{p.tag}</span>{p.novo && <em className="pcard-novo">{actLabel(p.novo.act)}: {p.novo.w}V {p.novo.l}D</em>}</span>
           <span className="pcard-stats">
             <span><b><CountUp value={d.kd} decimals={2} delay={0.9 + index * 0.13} /></b><small>K/D</small></span>
             <span><b><CountUp value={d.win} decimals={0} suffix="%" delay={0.9 + index * 0.13} /></b><small>Vitórias</small></span>

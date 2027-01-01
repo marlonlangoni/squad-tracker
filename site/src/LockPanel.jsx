@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { asset, rankPT, ROLES_PT } from './data.js';
-import { CountUp, PctBar, Corners } from './ui.jsx';
+import { asset, rankPT, actNote, dayPT, ROLES_PT } from './data.js';
+import { CountUp, PctBar, Corners, RankIcon } from './ui.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 const list = { hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.25 } } };
@@ -16,8 +16,8 @@ const METRICS = [
 ];
 
 // Painel que sobe quando um jogador é selecionado: prévia do que vira o perfil completo na próxima fase.
-export default function LockPanel({ p, onClose, onOpen }) {
-  const d = p.d;
+export default function LockPanel({ p, squad, onClose, onOpen }) {
+  const d = p.d, note = actNote(p, squad);
   const w = p.weapons?.[0];
   return (
     <>
@@ -47,11 +47,12 @@ export default function LockPanel({ p, onClose, onOpen }) {
               {d.ties ? <span className="t">{d.ties} E</span> : null}
               <span className="muted">em {d.matches} partidas</span>
             </div>
+            {note && <p className="act-note">{note}</p>}
             {p.read && <p className="lock-read"><b>{p.read.role}.</b> {p.read.text}</p>}
           </motion.div>
 
           <motion.div className="lock-metrics" variants={item}>
-            <h3>Desempenho <span className="muted">· percentil no Tracker</span></h3>
+            <h3>Desempenho {d.trnAt && <span className="muted">· percentil no Tracker.gg em {dayPT(d.trnAt)}</span>}</h3>
             {METRICS.map(([k, lab, dec, suf, pk, tip]) => (
               <div className="metric" key={k} data-tip={tip}>
                 <span className="metric-lab">{lab}</span>
@@ -84,12 +85,18 @@ export default function LockPanel({ p, onClose, onOpen }) {
               )}
             </div>
             <div className="lock-mmr">
-              <img src={asset.rank(d.mmr.rank)} alt="" />
-              <span>
-                <small>MMR estimado</small>
-                <b>{d.mmr.rankPT}</b>
-                <small>{d.mmr.pos} de {d.mmr.rankPT.replace(/ \d$/, '')} · elo atual {rankPT(p.rank)}</small>
-              </span>
+              <RankIcon rank={d.rated ? d.mmr?.rank : null} width="48" height="48" />
+              {d.rated && d.mmr
+                ? <span>
+                    <small>MMR estimado</small>
+                    <b>{d.mmr.rankPT}</b>
+                    <small>{d.mmr.pos} de {d.mmr.rankPT.replace(/ \d$/, '')} · elo atual {rankPT(p.rank)}</small>
+                  </span>
+                : <span>
+                    <small>Elo do ato</small>
+                    <b>Em colocação</b>
+                    <small>{p.lastRank ? `Terminou o ato anterior em ${rankPT(p.lastRank)}` : 'O elo sai depois das partidas de colocação'}</small>
+                  </span>}
             </div>
             <button className="btn-primary" onClick={onOpen} autoFocus>
               Abrir perfil completo <i aria-hidden="true">→</i>
