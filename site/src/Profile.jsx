@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { asset, rankPT, ROLES_PT, METRICS, fmt, rName, go } from './data.js';
-import { CountUp, PctBar, Corners } from './ui.jsx';
+import { asset, rankPT, rated, actNote, actLabel, dayPT, ROLES_PT, METRICS, fmt, rName, go } from './data.js';
+import { CountUp, PctBar, Corners, RankIcon } from './ui.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -21,7 +21,7 @@ function PanelHead({ title, hint }) {
 
 /* ---------------- topo ---------------- */
 function Hero({ p, squad }) {
-  const d = p.d;
+  const d = p.d, note = actNote(p, squad);
   return (
     <section className="hero" style={{ '--ac': p.card.c }}>
       <div className="hero-bg" style={{ backgroundImage: `url(${asset.map(p.bestMap.n)})` }} />
@@ -48,6 +48,7 @@ function Hero({ p, squad }) {
           <span className="title-line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}>{p.nick}</motion.span></span>
         </h1>
         <p className="hero-sub">{p.name} <b>#{p.tag}</b> · nível {p.level} · {p.playtime} h jogadas no ato</p>
+        {note && <p className="act-note">{note}</p>}
 
         <div className="hero-record">
           <div><b className="w"><CountUp value={d.wins} /></b><small>Vitórias</small></div>
@@ -99,7 +100,7 @@ function Overview({ p }) {
   const d = p.d, total = d.wins + d.losses + d.ties;
   return (
     <Reveal className="span-8 overview">
-      <PanelHead title="Visão geral competitiva" hint={`${d.matches} partidas · ${d.rounds} rounds`} />
+      <PanelHead title="Visão geral competitiva" hint={`${d.matches} partidas · ${d.rounds} rounds${d.kdP != null && d.trnAt ? ` · percentis do Tracker.gg em ${dayPT(d.trnAt)}` : ''}`} />
       <div className="ov-top">
         <Ring value={d.win} color={p.color} />
         <div className="ov-wl">
@@ -136,8 +137,31 @@ function Overview({ p }) {
 }
 
 /* ---------------- MMR ---------------- */
+function Placement({ p }) {
+  const need = p.need;
+  return (
+    <Reveal className="span-4 mmr" delay={0.1}>
+      <PanelHead title="Elo" hint={actLabel(p.act)} />
+      <div className="mmr-top">
+        <RankIcon rank={null} width="76" height="76" />
+        <div>
+          <small>Elo do ato</small>
+          <b>Em colocação</b>
+          <span className="verdict">{need ? (need === 1 ? 'Falta 1 partida para sair o elo' : `Faltam ${need} partidas para sair o elo`) : 'O elo sai depois das partidas de colocação'}</span>
+        </div>
+      </div>
+      <ul className="mmr-facts">
+        {rated(p.lastRank) && <li><span>Terminou o ato anterior em</span><b>{rankPT(p.lastRank)}</b></li>}
+        <li><span>Pico</span><b>{rankPT(p.peak)}</b><em>{p.peakAct}</em></li>
+      </ul>
+      <p className="note">A estimativa de MMR volta quando o elo novo sair e houver partidas com RR.</p>
+    </Reveal>
+  );
+}
+
 function MMR({ p }) {
   const d = p.d, m = d.mmr;
+  if (!d.rated || !m) return <Placement p={p} />;
   const lo = Math.max(0, Math.floor(Math.min(m.base, m.est)) - 2), hi = Math.min(24, Math.max(lo + 6, Math.ceil(Math.max(m.base, m.est)) + 2));
   const steps = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
   const pos = x => `${((x - lo) / (hi - lo + 1)) * 100}%`;

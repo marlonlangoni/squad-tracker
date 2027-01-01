@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { asset, METRICS, TITLES, standings, fmt } from './data.js';
+import { asset, actNote, METRICS, TITLES, standings, fmt } from './data.js';
 import { CountUp } from './ui.jsx';
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -73,6 +73,7 @@ export default function Ranking({ squad }) {
           <span className="title-line"><motion.span initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}>NO SQUAD</motion.span></span>
         </h1>
         <p className="muted rk-rule">Cada métrica vale 3 pontos para o 1º, 2 para o 2º e 1 para o 3º.</p>
+        {new Set(squad.players.map(p => p.act)).size > 1 && <p className="act-note">{squad.players.map(p => [p.nick, actNote(p, squad)]).filter(x => x[1]).map(([n, t]) => `${n}: ${t}`).join(' · ')}</p>}
       </div>
 
       <Podium table={table} />

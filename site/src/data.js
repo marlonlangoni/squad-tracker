@@ -30,14 +30,15 @@ export const asset = {
 };
 
 const V = x => (Array.isArray(x) ? x[0] : x);
-const P = x => (Array.isArray(x) ? x[1] : null);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 const TIERS = ['Iron', 'Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Ascendant', 'Immortal', 'Radiant'];
 const TIERS_PT = { Iron: 'Ferro', Bronze: 'Bronze', Silver: 'Prata', Gold: 'Ouro', Platinum: 'Platina', Diamond: 'Diamante', Ascendant: 'Ascendente', Immortal: 'Imortal', Radiant: 'Radiante' };
 export const ROLES_PT = { Duelist: 'Duelista', Initiator: 'Iniciador', Controller: 'Controlador', Sentinel: 'Sentinela' };
 
-export const rankPT = r => { const [t, d] = String(r || '').split(' '); return (TIERS_PT[t] || t) + (d ? ' ' + d : ''); };
+// Sem elo: durante as partidas de colocação do ato a Riot devolve "Unrated".
+export const rated = r => !!r && !/unrated|unranked/i.test(r);
+export const rankPT = r => { if (!rated(r)) return 'Sem elo'; const [t, d] = String(r).split(' '); return (TIERS_PT[t] || t) + (d ? ' ' + d : ''); };
 const rIdx = r => { const [t, d] = String(r || '').split(' '); const ti = TIERS.indexOf(t); if (ti < 0) return null; if (t === 'Radiant') return 24; return ti * 3 + (+d || 1) - 1; };
 const rName = i => { i = Math.floor(i); if (i >= 24) return 'Radiant'; i = Math.max(0, i); return TIERS[Math.floor(i / 3)] + ' ' + ((i % 3) + 1); };
 const actKey = a => { const m = /^(E|V)(\d+):\s*A(\d+)/.exec(a || ''); if (!m) return 0; return m[1] === 'E' ? +m[2] * 10 + +m[3] : 100 + (+m[2] - 25) * 10 + +m[3]; };
@@ -48,8 +49,11 @@ function estimateMMR(p, act, d) {
   // Com o RR por partida (HenrikDev): parte do RR de agora e anda pela diferença entre o que ganha e o que perde.
   // Com MMR igual ao elo, vitória e derrota valem parecido; cada 10 RR de diferença vale mais ou menos uma divisão.
   const rr = p.rr;
-  if (rr && rr.nw >= 5 && rr.nl >= 5 && rr.w && rr.l) {
-    const now = rIdx(p.rank) + clamp((rr.now ?? 50) / 100, 0, 0.99);
+  // Em colocação ainda não há elo: a conta parte do elo em que a pessoa terminou o ato anterior.
+  const rank = rated(p.rank) ? p.rank : p.lastRank;
+  if (!rated(rank)) return null;
+  if (rated(p.rank) && rr && rr.nw >= 5 && rr.nl >= 5 && rr.w && rr.l) {
+    const now = rIdx(rank) + clamp((rr.now ?? 50) / 100, 0, 0.99);
     const gap = clamp((rr.w - rr.l) / 10, -1.5, 1.5);
     const est = clamp(now + gap, 0, 24.99);
     return {
@@ -58,7 +62,7 @@ function estimateMMR(p, act, d) {
       src: 'rr', rrW: rr.w, rrL: rr.l, n: rr.nw + rr.nl, keep: rr.l / (rr.w + rr.l) * 100,
     };
   }
-  const base = rIdx(p.rank) + 0.5;
+  const base = rIdx(rank) + 0.5;
   const form = clamp((d.win - 50) * 0.15, -1, 1);
   const perf = clamp((((d.ddP ?? 50) + (d.kdP ?? 50)) / 2 - 50) / 50 * 0.6, -0.6, 0.6);
   const prev = (p.history || []).filter(h => h[0] !== act).sort((a, b) => actKey(a[0]) - actKey(b[0])).slice(-6)
@@ -76,19 +80,22 @@ function estimateMMR(p, act, d) {
 
 function derive(p, act) {
   const s = p.s, v = k => V(s[k]);
+  // Percentis e Tracker Score só existem no Tracker.gg: vêm em p.trn, com a data, e valem para o ato em que foram lidos.
+  const trn = p.trn && p.trn.act === act ? p.trn : null;
+  const P = k => (Array.isArray(s[k]) ? s[k][1] : trn?.pct?.[k] ?? null);
   const d = {
     matches: v('matchesPlayed'), wins: v('matchesWon'), losses: v('matchesLost'), ties: v('matchesTied'),
-    win: v('matchesWinPct'), winP: P(s.matchesWinPct),
-    kd: v('kDRatio'), kdP: P(s.kDRatio),
-    adr: v('damagePerRound'), adrP: P(s.damagePerRound),
-    dd: v('damageDeltaPerRound'), ddP: P(s.damageDeltaPerRound),
-    hs: v('headshotsPercentage'), hsP: P(s.headshotsPercentage),
-    kast: v('kAST'), kastP: P(s.kAST),
-    acs: v('scorePerRound'), acsP: P(s.scorePerRound),
-    trn: v('trnPerformanceScore'),
+    win: v('matchesWinPct'), winP: P('matchesWinPct'),
+    kd: v('kDRatio'), kdP: P('kDRatio'),
+    adr: v('damagePerRound'), adrP: P('damagePerRound'),
+    dd: v('damageDeltaPerRound'), ddP: P('damageDeltaPerRound'),
+    hs: v('headshotsPercentage'), hsP: P('headshotsPercentage'),
+    kast: v('kAST'), kastP: P('kAST'),
+    acs: v('scorePerRound'), acsP: P('scorePerRound'),
+    trn: v('trnPerformanceScore') ?? trn?.score ?? null, trnAt: trn?.at || null,
     mvps: v('mVPs'), aces: v('aces'),
     kills: v('kills'), deaths: v('deaths'), assists: v('assists'),
-    rounds: v('roundsPlayed'), rwin: v('roundsWinPct'), rwinP: P(s.roundsWinPct),
+    rounds: v('roundsPlayed'), rwin: v('roundsWinPct'), rwinP: P('roundsWinPct'),
     kpr: v('killsPerRound'), fbpr: v('firstBloodsPerRound'), fdpr: v('firstDeathsPerRound'),
     fb: v('firstBloods'), fd: v('firstDeaths'),
     mostKills: v('mostKillsInMatch'), flawless: v('flawless'),
@@ -110,11 +117,11 @@ function derive(p, act) {
     mvp: d.mvps / d.matches * 100,
     head: v('dealtHeadshots') / tot * 100, body: v('dealtBodyshots') / tot * 100, leg: v('dealtLegshots') / tot * 100,
   });
+  d.rated = rated(p.rank);
   d.mmr = estimateMMR(p, act, d);
-  d.mmr.base = rIdx(p.rank);
-  d.mmr.peak = rIdx(p.peak);
+  if (d.mmr) { d.mmr.base = rIdx(d.rated ? p.rank : p.lastRank); d.mmr.peak = rIdx(p.peak); }
   // Caminho até o próximo elo: cada divisão vai de 0 a 100 RR (de Imortal para cima a conta é outra).
-  const rrNow = p.rr?.now, cur = rIdx(p.rank);
+  const rrNow = p.rr?.now, cur = d.rated ? rIdx(p.rank) : null;
   if (typeof rrNow === 'number' && cur != null && cur < 21) {
     const left = Math.max(0, 100 - rrNow), win = p.rr.w || 20;
     d.prog = { rr: rrNow, left, next: rName(cur + 1), nextPT: rankPT(rName(cur + 1)), wins: Math.max(1, Math.ceil(left / win)) };
@@ -258,7 +265,8 @@ export async function loadSquad() {
   const photos = await fetch(`${BASE}assets/players/manifest.json`).then(x => (x.ok ? x.json() : [])).catch(() => []);
   const players = PLAYERS.map(meta => {
     const p = j.players[meta.id];
-    const d = derive(p, j.act);
+    p.act ||= j.act;
+    const d = derive(p, p.act);
     const main = p.agents[0];
     const card = meta.card ? { ...main, ...p.agents.find(a => a.n === meta.card.n), ...meta.card } : main;
     return { ...meta, ...p, d, main, card, photo: photos.includes(meta.id), read: j.reads?.[meta.id], bestMap: [...p.maps].sort((a, b) => b.wr - a.wr)[0] };
@@ -277,7 +285,7 @@ export async function loadSquad() {
   const base = j.goalsBase && j.goalsBase.act === j.act ? j.goalsBase : null;
   const basePlayers = players.map(pl => {
     const b = base?.players?.[pl.id];
-    return b ? { ...pl, ...b, d: derive({ ...pl, ...b }, j.act) } : pl;
+    return b ? { ...pl, ...b, d: derive({ ...pl, ...b }, pl.act) } : pl;
   });
   for (const bp of basePlayers) bp.sw = analyze(basePlayers, bp);
   for (const pl of players) pl.goals = makeGoals(pl, basePlayers.find(b => b.id === pl.id), basePlayers);
@@ -285,7 +293,7 @@ export async function loadSquad() {
   const duos = (j.teammates?.l4 || []).map(t => ({ ...t, with: PLAYERS.find(x => x.nick === t.nick) }));
   const bestDuo = [...duos].sort((a, b) => b.m - a.m)[0];
 
-  return { act: j.act, updatedAt: j.updatedAt, goalsSetAt: base?.setAt || null, players, squadMap, bestDuo, duos };
+  return { act: j.act, next: j.next || null, prev: j.prev || null, updatedAt: j.updatedAt, goalsSetAt: base?.setAt || null, players, squadMap, bestDuo, duos };
 }
 
 /* ---------- forma recente (últimas partidas da página do Tracker) ---------- */
@@ -410,5 +418,15 @@ export function ago(iso) {
 }
 
 export function go(hash) { if (location.hash !== hash) location.hash = hash; }
+
+// Aviso para quando os números de alguém não são do ato que está no topo do app (ainda não jogou o bastante no ato novo).
+export function actNote(p, squad) {
+  const n = p.novo;
+  if (n) return `${actLabel(n.act)}: ${n.w}V ${n.l}D${n.need ? `, ${n.need === 1 ? 'falta 1 partida' : `faltam ${n.need} partidas`} para sair o elo` : ''}`;
+  if (!rated(p.rank)) return p.need ? `Em colocação: ${p.need === 1 ? 'falta 1 partida' : `faltam ${p.need} partidas`} para sair o elo` : 'Em colocação no ato';
+  if (squad && p.act !== squad.act) return `Ainda não jogou o ${actLabel(squad.act)}: números do ${actLabel(p.act)}`;
+  return null;
+}
+export const dayPT = iso => new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
 export const actLabel = a => { const m = /^V(\d+):\s*A(\d+)/.exec(a || ''); return m ? `V${m[1]} · Ato ${m[2]}` : a; };
