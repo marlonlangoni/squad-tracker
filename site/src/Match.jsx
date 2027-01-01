@@ -48,7 +48,7 @@ function Rounds({ m, ids, rs, cur, onPick }) {
 
 function MatchMap({ ev, m, ids, cur }) {
   const [kind, setKind] = useState('both'), [off, setOff] = useState([]);
-  const box = useMemo(() => ev && boxOf(ev.path), [ev]), mine = ev?.m[m.id];
+  const box = useMemo(() => ev && boxOf(ev.path, 28, ev.mini), [ev]), mine = ev?.m[m.id];
   if (!ev) return <Reveal className="span-6"><PanelHead title="No mapa" /><div className="heat-skel" /></Reveal>;
   const show = ids.filter(id => !off.includes(id) && mine[id]), r = e => cur == null || e[0] === cur;
   const deaths = kind === 'k' ? [] : show.flatMap(id => mine[id].d.filter(e => e[2] >= 0 && r(e)).map(e => ({ id, e }))), kills = kind === 'd' ? [] : show.flatMap(id => mine[id].k.filter(e => e[2] >= 0 && r(e)).map(e => ({ id, e })));
@@ -61,7 +61,7 @@ function MatchMap({ ev, m, ids, cur }) {
         <Seg label="O que mostrar" value={kind} options={[['both', 'Tudo'], ['d', 'Mortes'], ['k', 'Abates']]} onChange={setKind} />
       </div>
       <svg className="mm" viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} role="img" aria-label={`Abates e mortes na ${m.map}`}>
-        <path d={ev.path} fillRule="evenodd" className="mm-land" strokeWidth={px * 0.35} />
+        {ev.mini ? <image href={asset.mini(ev.map)} width="1000" height="1000" className="mm-img" /> : <path d={ev.path} fillRule="evenodd" className="mm-land" strokeWidth={px * 0.35} />}
         {Object.entries(sites).map(([k, c]) => <text key={k} x={c[1]} y={c[2]} className="mm-site" fontSize={px * 8} dy={px * 2.8}>{k}</text>)}
         {kills.map(({ id, e }, i) => <g key={'k' + i} style={{ color: colorOf(id) }} data-tip={`${nickOf(id)} matou no round ${e[0] + 1}, aos ${e[1]} s`}>{e[4] >= 0 && <line x1={e[2]} y1={e[3]} x2={e[4]} y2={e[5]} stroke="currentColor" strokeWidth={px * (cur == null ? 0.22 : 0.45)} opacity={cur == null ? 0.28 : 0.7} />}{cur != null && e[4] >= 0 && <circle cx={e[4]} cy={e[5]} r={px * 0.9} fill="none" stroke="currentColor" strokeWidth={px * 0.4} />}<circle cx={e[2]} cy={e[3]} r={px * 1.25} fill="currentColor" stroke="#0b0f1a" strokeWidth={px * 0.3} /></g>)}
         {deaths.map(({ id, e }, i) => <g key={'d' + i} style={{ color: colorOf(id) }} data-tip={`${nickOf(id)} morreu no round ${e[0] + 1}, aos ${e[1]} s${e[7] ? ', e foi trocado' : ''}`}>{cur != null && e[4] >= 0 && <line x1={e[2]} y1={e[3]} x2={e[4]} y2={e[5]} stroke="#fff" strokeWidth={px * 0.3} strokeDasharray={`${px} ${px}`} opacity="0.5" />}<path d={`M${e[2] - px * 1.1} ${e[3] - px * 1.1}l${px * 2.2} ${px * 2.2}m0 ${-px * 2.2}l${-px * 2.2} ${px * 2.2}`} stroke="#0b0f1a" strokeWidth={px * 1.5} strokeLinecap="round" /><path d={`M${e[2] - px * 1.1} ${e[3] - px * 1.1}l${px * 2.2} ${px * 2.2}m0 ${-px * 2.2}l${-px * 2.2} ${px * 2.2}`} stroke="currentColor" strokeWidth={px * 0.75} strokeLinecap="round" /><circle cx={e[2]} cy={e[3]} r={px * 2.2} fill="transparent" /></g>)}

@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "assets": "node scripts/optimize-assets.mjs",
+    "mapas": "node scripts/baixar-mapas.mjs",
     "share": "node scripts/make-share.mjs"
   },
   "keywords": [],

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { actLabel, asset, fmt, slug } from './data.js';
 import { IDS, fairRate, formOf, loadMapEvents, select, together } from './matches.js';
 import { div } from './agg.js';
-import { boxOf, drawHeat, nearest } from './heat.js';
+import { boxOf, drawHeat, loadMini, nearest } from './heat.js';
 import { Empty, Face, FilterBar, Page, PageHead, PanelHead, Reveal, Seg, colorOf, formName, nickOf, plural, tone, useShowOn, useWidth } from './parts.jsx';
 
 const KINDS = [['d', 'Mortes'], ['f', 'Primeira morte', 'Quando ele foi o primeiro do round a morrer'], ['n', 'Sem troca', 'Mortes que ninguém do time vingou em 3 segundos'], ['k', 'Abates', 'Onde ele estava quando matou']];
@@ -48,15 +48,17 @@ function Strip({ squad, list, cur }) {
 
 function Heat({ ev, points, ids, games, focus, onFocus }) {
   const [ref, W] = useWidth(), cv = useRef(null), [tip, setTip] = useState(null);
-  const box = useMemo(() => boxOf(ev.path), [ev]);
+  const [img, setImg] = useState(null);
+  useEffect(() => { let on = true; setImg(null); if (ev.mini) loadMini(asset.mini(ev.map)).then(i => on && setImg(i)).catch(() => {}); return () => { on = false; }; }, [ev]);
+  const box = useMemo(() => boxOf(ev.path, 28, img && ev.mini), [ev, img]);
   const sites = useMemo(() => { const g = {}; for (const c of ev.c) { const k = /^Ponto ([ABC])$/.exec(c[0]); if (k) g[k[1]] = c; } return g; }, [ev]);
   const bases = ev.c.filter(c => /^Base/.test(c[0]));
   useEffect(() => {
     if (!W) return;
     const px = Math.round(W * Math.min(window.devicePixelRatio || 1, 2)), py = Math.round(px * box.h / box.w), c = cv.current;
     if (c.width !== px || c.height !== py) { c.width = px; c.height = py; }
-    drawHeat(c, { path: ev.path, box, points, colors: Object.fromEntries(IDS.map(i => [i, colorOf(i)])), weight: Object.fromEntries(IDS.map(i => [i, div(1, games[i] || 1)])) });
-  }, [W, ev, points, box]);
+    drawHeat(c, { path: ev.path, img, box, points, colors: Object.fromEntries(IDS.map(i => [i, colorOf(i)])), weight: Object.fromEntries(IDS.map(i => [i, div(1, games[i] || 1)])) });
+  }, [W, ev, points, box, img]);
   useEffect(() => setTip(null), [points]); // trocou o filtro: os números da caixinha já não valem
   const at = e => {
     const r = e.currentTarget.getBoundingClientRect(), x = box.x + ((e.clientX - r.left) / r.width) * box.w, y = box.y + ((e.clientY - r.top) / r.height) * box.h;
@@ -211,8 +213,8 @@ export default function Maps({ squad, slug: cur, filter, onFilter }) {
               <Seg label="Lado" value={side} options={SIDES} onChange={setSide} />
               <Seg label="Momento do round" value={when} options={WHEN} onChange={setWhen} />
             </div>
-            {err ? <p className="muted">Não consegui carregar o mapa. Toque em ↻ para tentar de novo.</p> : !ready ? <div className="heat-skel" /> : ev.g ? <Heat ev={ev} points={points} ids={sel} games={games} focus={focus} onFocus={setFocus} /> : <p className="muted">A {map} acabou de entrar no jogo e ainda não tem desenho. Ele aparece sozinho numa das próximas atualizações.</p>}
-            {ready && ev.g > 0 && ev.g < 12 && <p className="note">Mapa novo por aqui: o contorno se completa sozinho conforme vocês jogam nele.</p>}
+            {err ? <p className="muted">Não consegui carregar o mapa. Toque em ↻ para tentar de novo.</p> : !ready ? <div className="heat-skel" /> : ev.g || ev.mini ? <Heat ev={ev} points={points} ids={sel} games={games} focus={focus} onFocus={setFocus} /> : <p className="muted">A {map} acabou de entrar no jogo e ainda não tem desenho. Ele aparece sozinho numa das próximas atualizações.</p>}
+            {ready && !ev.mini && ev.g > 0 && ev.g < 12 && <p className="note">Mapa novo por aqui: o contorno se completa sozinho conforme vocês jogam nele.</p>}
             <p className="note">Quanto mais forte a mancha, {kind === 'k' ? 'mais abates' : 'mais mortes'}{sel.length > 1 ? `; a cor é de quem mais ${kind === 'k' ? 'mata' : 'morre'} ali, contando por partida` : ''}. Passe o mouse ou toque num lugar para ver os números.</p>
           </Reveal>
           <Picks squad={squad} list={pre} map={map} form={form} both={both} />

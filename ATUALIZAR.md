@@ -28,7 +28,9 @@ O resumo inclui o RR que cada um ganhou ou perdeu na partida (`rr`) e o elo depo
 
 `match-details.json` é o que as telas Mapas, Partida, Noites e Duo e trio usam: onde cada um morreu e matou, como terminou cada round e o placar da sala (sem o nome dos outros jogadores). O formato está explicado no começo de `tools/detail.mjs`. A coleta detalha as partidas novas sozinha. Se o formato mudar (`DETAIL_V`) ou o arquivo se perder, `node tools/backfill-detalhes.mjs` busca tudo de novo, umas 25 partidas por minuto; pode ser interrompido e continuado.
 
-`map-info.json` guarda a escala e o nome dos lugares de cada mapa (do valorant-api.com) e uma grade com os pontos por onde os jogadores já passaram. O contorno do mapa é desenhado a partir dessa grade, então um mapa novo se desenha sozinho com o uso e fica nítido depois de umas 12 partidas. Se a escala de um mapa novo ainda não tiver saído, a coleta refaz o detalhe das partidas dele quando ela chegar.
+O desenho do mapa nas telas Mapas e Partida é o minimapa do próprio jogo, em `site/public/assets/maps/mini/`. Quando sair um mapa novo, rode `npm run mapas` em `site/` e publique. Até lá, o app usa um contorno feito com as partidas.
+
+`map-info.json` guarda a escala e o nome dos lugares de cada mapa (do valorant-api.com) e uma grade com os pontos por onde os jogadores já passaram. Esse contorno é desenhado a partir dessa grade, então um mapa novo se desenha sozinho com o uso e fica nítido depois de umas 12 partidas. Se a escala de um mapa novo ainda não tiver saído, a coleta refaz o detalhe das partidas dele quando ela chegar.
 
 ### Duas coletas, um arquivo
 
@@ -96,7 +98,7 @@ As metas da tela Evolução são da semana (segunda a domingo) e não precisam d
 
 O agente do card e do perfil é o que mais rendeu nos últimos dias da pessoa, e troca sozinho (`hotAgent`, em `site/src/matches.js`): conta os 14 dias até a última partida dela, com no mínimo 15 partidas e 3 com o agente, e dá nota metade pelas vitórias, metade pelo desempenho na sala.
 
-Todos os agentes se mexem por código (`site/src/Idle.jsx`): a própria imagem da pose é deformada aos poucos pela placa de vídeo. A lista `RIG`, no mesmo arquivo, diz onde ficam a cabeça, o peito e a arma de cada um; quem não está nela usa uma posição média.
+Todos os agentes se mexem por código (`site/src/Idle.jsx`): a própria imagem da pose é presa a um esqueleto e articulada nas juntas. `site/src/rig.js` diz onde ficam a cabeça, o tronco, os braços, as pernas e a arma de cada um; quem não está lá usa um esqueleto médio.
 
 Agente novo no jogo: coloque a pose em `Assets/Agents Pose/` e o retrato em `Assets/Agents Portraits/`, rode `npm run assets` em `site/` e inclua o nome na lista `ROLE_OF` do `site/src/data.js`. Até lá o card mostra o próximo agente da pessoa que já tem arte.
 
